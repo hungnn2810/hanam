@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import { Image, getImage } from 'astro:assets';
+import SectionHead from './SectionHead.astro';
 
 const items = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const groups = [...new Set(items.map((i) => i.data.group))];
@@ -9,8 +10,7 @@ const withFull = await Promise.all(
 );
 ---
 <section class="band alt" id="du-an"><div class="wrap">
-  <h2 class="rv">Công trình &amp; năng lực thi công</h2>
-  <p class="lead rv">Hình ảnh thực tế từ xưởng sản xuất và các công trình đã hoàn thành, đưa vào sử dụng.</p>
+  <SectionHead no="04" label="Công trình" title="Công trình & năng lực thi công" lead="Hình ảnh thực tế từ xưởng sản xuất và các công trình đã hoàn thành, đưa vào sử dụng." />
   <div class="tabs" id="ptabs" role="group" aria-label="Lọc ảnh công trình">
     <button type="button" class="tab on" data-g="" aria-pressed="true">Tất cả</button>
     {groups.map((g) => <button type="button" class="tab" data-g={g} aria-pressed="false">{g}</button>)}
@@ -37,7 +37,6 @@ const withFull = await Promise.all(
       const big = k % 5 === 0;
       b.style.gridColumn = big ? 'span 2' : '';
       b.style.gridRow = big ? 'span 2' : '';
-      b.style.animationDelay = `${k * 30}ms`;
       k++;
     });
   };

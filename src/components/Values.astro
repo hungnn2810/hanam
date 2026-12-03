@@ -1,20 +1,20 @@
 ---
+import SectionHead from './SectionHead.astro';
 const values = [
-  { icon: 'eye', title: 'Tầm nhìn', intro: 'Trở thành đơn vị uy tín và tiên phong, không ngừng mở rộng quy mô, vươn tầm thị trường quốc tế trong các lĩnh vực:', items: ['Sản xuất, cung ứng vật tư và thiết bị ngành nước', 'Điện điều khiển – Tự động hóa', 'Nội thất, vật tư, hóa chất phòng thí nghiệm, công nghiệp'] },
-  { icon: 'flag', title: 'Sứ mệnh', items: ['Trở thành đối tác tin cậy của khách hàng', 'Hoạt động hiệu quả, tăng trưởng bền vững', 'Đóng góp tích cực cho sự phát triển của cộng đồng, xã hội'] },
-  { icon: 'gem', title: 'Giá trị cốt lõi', items: ['Chất lượng sản phẩm và dịch vụ là ưu tiên hàng đầu', 'Giữ chữ tín trong mọi hoạt động kinh doanh', 'Không ngừng đổi mới, chia sẻ cùng phát triển'] },
+  { title: 'Tầm nhìn', intro: 'Trở thành đơn vị uy tín và tiên phong, không ngừng mở rộng quy mô, vươn tầm thị trường quốc tế trong các lĩnh vực:', items: ['Sản xuất, cung ứng vật tư và thiết bị ngành nước', 'Điện điều khiển – Tự động hóa', 'Nội thất, vật tư, hóa chất phòng thí nghiệm, công nghiệp'] },
+  { title: 'Sứ mệnh', items: ['Trở thành đối tác tin cậy của khách hàng', 'Hoạt động hiệu quả, tăng trưởng bền vững', 'Đóng góp tích cực cho sự phát triển của cộng đồng, xã hội'] },
+  { title: 'Giá trị cốt lõi', items: ['Chất lượng sản phẩm và dịch vụ là ưu tiên hàng đầu', 'Giữ chữ tín trong mọi hoạt động kinh doanh', 'Không ngừng đổi mới, chia sẻ cùng phát triển'] },
 ];
 ---
 <section class="band alt"><div class="wrap">
-  <h2 class="rv">Tầm nhìn · Sứ mệnh · Giá trị cốt lõi</h2>
-  <p class="lead rv">Kết nối giá trị – Kiến tạo thịnh vượng.</p>
+  <SectionHead label="Định hướng" title="Tầm nhìn, sứ mệnh và giá trị cốt lõi" lead="Kết nối giá trị – Kiến tạo thịnh vượng." />
   <div class="vals">
-    {values.map((v) => (
-      <div class="val rv">
-        <div class="ico"><svg class="i"><use href={`#${v.icon}`} /></svg></div>
+    {values.map((v, i) => (
+      <div class="val">
+        <span class="no">{String(i + 1).padStart(2, '0')}</span>
         <h3>{v.title}</h3>
         {v.intro && <p>{v.intro}</p>}
-        <ul>{v.items.map((i) => <li>{i}</li>)}</ul>
+        <ul>{v.items.map((x) => <li>{x}</li>)}</ul>
       </div>
     ))}
   </div>

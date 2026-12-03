@@ -55,21 +55,21 @@ const jsonLd = [
         <Image src={p.image} alt={p.name} widths={[480, 800]} sizes="(max-width:860px) 92vw, 600px" loading="eager" />
       </div>
       <div>
-        <small style="color:var(--blueTxt);font-weight:600">{cat.data.name}</small>
+        <span class="cat">{cat.data.name}</span>
         <h1>{p.name}</h1>
         <p class="lead">{p.summary}</p>
         <SpecTable specs={p.specs} />
         <div class="prose"><Content /></div>
         <div class="cta-row">
           <a class="btn pri" href="#lien-he" data-need={cat.data.name}>Yêu cầu báo giá <svg class="i"><use href="#arrow"/></svg></a>
-          <a class="btn line" href={`tel:${site.hotlines[0].tel}`}><svg class="i"><use href="#phone"/></svg>{site.hotlines[0].label}</a>
+          <a class="link" href={`tel:${site.hotlines[0].tel}`}>Gọi {site.hotlines[0].label}</a>
         </div>
       </div>
     </div>
 
     {related.length > 0 && (
-      <>
-        <h2 style="margin-top:72px;font-size:28px">Sản phẩm cùng nhóm</h2>
+      <div class="related">
+        <h2>Sản phẩm cùng nhóm</h2>
         <div class="grid">
           {related.map((r) => (
             <a class="pc" href={productUrl(r)}>
@@ -78,7 +78,7 @@ const jsonLd = [
             </a>
           ))}
         </div>
-      </>
+      </div>
     )}
   </div></section>
   <Contact need={cat.data.name} />

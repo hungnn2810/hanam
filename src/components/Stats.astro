@@ -4,12 +4,12 @@ import { site } from '../config/site';
 const isoCount = (await getCollection('certificates')).filter((c) => c.data.name.startsWith('ISO')).length;
 const catCount = (await getCollection('categories')).length;
 const stats = [
-  { n: site.yearsExperience, s: '+', label: 'Năm kinh nghiệm' },
-  { n: isoCount, s: '', label: 'Chứng nhận ISO' },
-  { n: catCount, s: '', label: 'Nhóm sản phẩm chính' },
-  { n: site.partnerCount, s: '+', label: 'Đối tác tiêu biểu' },
+  { v: `${site.yearsExperience}+`, label: 'năm kinh nghiệm' },
+  { v: String(isoCount), label: 'chứng nhận ISO' },
+  { v: String(catCount), label: 'nhóm sản phẩm chính' },
+  { v: `${site.partnerCount}+`, label: 'đối tác tiêu biểu' },
 ];
 ---
-<div class="stats" id="stats">
-  {stats.map((x) => <div class="stat"><b data-n={x.n} data-s={x.s}>{x.n}{x.s}</b><span>{x.label}</span></div>)}
+<div class="stats">
+  {stats.map((x) => <div class="stat"><b>{x.v}</b><span>{x.label}</span></div>)}
 </div>

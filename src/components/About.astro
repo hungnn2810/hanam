@@ -5,15 +5,16 @@ import meeting from '../assets/img/meeting.jpg';
 import { site } from '../config/site';
 ---
 <section class="band" id="gioi-thieu"><div class="wrap two">
-  <div class="photo rv">
-    <Image src={office} alt="Văn phòng HANAM" widths={[480, 720, 1000]} sizes="(max-width:860px) 92vw, 600px" />
-    <Image class="sm" src={meeting} alt="Đội ngũ HANAM làm việc cùng đối tác" widths={[320, 560]} sizes="(max-width:860px) 44vw, 280px" />
+  <div class="photo">
+    <Image src={office} alt="Văn phòng HANAM" widths={[480, 720, 1000]} sizes="(max-width:860px) 92vw, 580px" />
+    <Image class="sm" src={meeting} alt="Đội ngũ HANAM làm việc cùng đối tác" widths={[320, 560]} sizes="(max-width:860px) 48vw, 300px" />
   </div>
-  <div class="rv">
+  <div>
+    <p class="eyebrow">01 — Giới thiệu</p>
     <h2>Lời ngỏ</h2>
     <p class="lead">{site.name} xin gửi lời chào trân trọng và lời cảm ơn chân thành đến Quý khách hàng, Quý đối tác đã luôn tin tưởng và đồng hành cùng chúng tôi.</p>
     <p>Chúng tôi cam kết không ngừng đổi mới, cải tiến công nghệ nhằm mang đến những giải pháp tối ưu, đáp ứng nhu cầu ngày càng cao của ngành nước nói riêng và ngành công nghiệp nói chung.</p>
-    <div class="quote">“{site.slogan}”</div>
+    <blockquote class="quote">{site.slogan}</blockquote>
     <dl class="info">
       <div><dt>Tên quốc tế</dt><dd>{site.intlName}</dd></div>
       <div><dt>Mã số thuế</dt><dd>{site.taxId}</dd></div>

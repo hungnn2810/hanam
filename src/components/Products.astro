@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import SpecTable from './SpecTable.astro';
+import SectionHead from './SectionHead.astro';
 import { getCategories, getProducts, productUrl } from '../lib/catalog';
 
 const categories = await getCategories();
@@ -8,8 +9,7 @@ const products = await getProducts();
 const catName = new Map(categories.map((c) => [c.id, c.data.name]));
 ---
 <section class="band alt" id="san-pham"><div class="wrap">
-  <h2 class="rv">Sản phẩm kinh doanh</h2>
-  <p class="lead rv">Chọn nhóm sản phẩm, bấm vào từng sản phẩm để xem thông số.</p>
+  <SectionHead no="03" label="Sản phẩm" title="Sản phẩm kinh doanh" lead="Chọn nhóm sản phẩm, bấm vào từng sản phẩm để xem thông số." />
   <div class="tabs" id="tabs" role="group" aria-label="Lọc theo nhóm sản phẩm">
     <button type="button" class="tab on" data-cat="" aria-pressed="true">Tất cả</button>
     {categories.map((c) => <button type="button" class="tab" data-cat={c.id} aria-pressed="false">{c.data.name}</button>)}
@@ -37,13 +37,13 @@ const catName = new Map(categories.map((c) => [c.id, c.data.name]));
     <button type="button" class="x" data-close aria-label="Đóng">×</button>
     <div class="mi"><Image src={p.data.image} alt={p.data.name} width={600} /></div>
     <div class="mt">
-      <small style="color:var(--blueTxt);font-weight:600">{catName.get(p.data.category.id)}</small>
-      <h3 style="font-size:24px;margin-top:6px">{p.data.name}</h3>
-      <p style="color:var(--mute)">{p.data.summary}</p>
+      <span class="cat">{catName.get(p.data.category.id)}</span>
+      <h3>{p.data.name}</h3>
+      <p class="sum">{p.data.summary}</p>
       <SpecTable specs={p.data.specs} class="" />
       <div class="cta-row">
         <a class="btn pri" href="#lien-he" data-need={catName.get(p.data.category.id)} data-close>Yêu cầu báo giá</a>
-        <a class="btn line" href={productUrl(p)}>Trang sản phẩm</a>
+        <a class="link" href={productUrl(p)}>Trang sản phẩm</a>
       </div>
     </div>
   </template>
@@ -63,17 +63,7 @@ const catName = new Map(categories.map((c) => [c.id, c.data.name]));
       t.classList.toggle('on', t === b);
       t.setAttribute('aria-pressed', String(t === b));
     });
-    let k = 0;
-    cards.forEach((c) => {
-      const show = !cat || c.dataset.cat === cat;
-      c.hidden = !show;
-      if (show) {
-        c.style.animation = 'none';
-        void c.offsetWidth; // chạy lại hiệu ứng fade
-        c.style.animation = '';
-        c.style.animationDelay = `${k++ * 40}ms`;
-      }
-    });
+    cards.forEach((c) => (c.hidden = !!cat && c.dataset.cat !== cat));
   });
 
   // Click thẻ sản phẩm: mở modal xem nhanh (vẫn là link thật cho SEO / mở tab mới).

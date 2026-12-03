@@ -1,6 +1,7 @@
 ---
 import { getCategories } from '../lib/catalog';
 import { site, extraNeeds } from '../config/site';
+import SectionHead from './SectionHead.astro';
 
 interface Props {
   /** Nhu cầu chọn sẵn (vd. trang chi tiết sản phẩm). */
@@ -11,17 +12,16 @@ const needs = [...(await getCategories()).map((c) => c.data.name), ...extraNeeds
 const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
 ---
 <section class="band alt" id="lien-he"><div class="wrap">
-  <h2 class="rv">Liên hệ với chúng tôi</h2>
-  <p class="lead rv">Gửi nhu cầu, đội ngũ kinh doanh HANAM sẽ liên hệ tư vấn và báo giá.</p>
+  <SectionHead no="06" label="Liên hệ" title="Liên hệ với chúng tôi" lead="Gửi nhu cầu, đội ngũ kinh doanh HANAM sẽ liên hệ tư vấn và báo giá." />
   <div class="contact">
-    <div class="cinfo rv">
+    <div class="cinfo">
       <h3>{site.name}</h3>
       <div class="ci"><svg class="i"><use href="#pin"/></svg><div><small>Văn phòng giao dịch</small>{site.tradingOffice}</div></div>
       <div class="ci"><svg class="i"><use href="#phone"/></svg><div><small>Hotline</small>{site.hotlines.map((h, k) => <>{k > 0 && ' / '}<a href={`tel:${h.tel}`}>{h.label}</a></>)}</div></div>
       <div class="ci"><svg class="i"><use href="#mail"/></svg><div><small>Email</small><a href={`mailto:${site.email}`}>{site.emailLabel}</a></div></div>
       <div class="ci"><svg class="i"><use href="#web"/></svg><div><small>Website</small><a href={site.website}>hanam.pro.vn</a></div></div>
     </div>
-    <form id="form" novalidate class="rv" action="https://api.web3forms.com/submit" method="POST" data-key={accessKey}>
+    <form id="form" novalidate action="https://api.web3forms.com/submit" method="POST" data-key={accessKey}>
       <input type="hidden" name="access_key" value={accessKey}>
       <input type="hidden" name="subject" value="[hanam.pro.vn] Yêu cầu tư vấn / báo giá mới">
       <input type="hidden" name="from_name" value="Website HANAM">

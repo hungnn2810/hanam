@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import SectionHead from './SectionHead.astro';
 import p5 from '../assets/img/p5.jpg';
 import labChem from '../assets/img/lab-chem.jpg';
 const fields = [
@@ -8,12 +9,13 @@ const fields = [
 ];
 ---
 <section class="band" id="linh-vuc"><div class="wrap">
-  <h2 class="rv">Lĩnh vực hoạt động</h2>
+  <SectionHead no="02" label="Lĩnh vực" title="Lĩnh vực hoạt động" />
   <div class="fields">
     {fields.map((f) => (
-      <div class="field rv">
-        <Image src={f.img} alt={f.alt} widths={[480, 720]} sizes="(max-width:860px) 92vw, 600px" />
-        <div class="tx"><h3>{f.title}</h3><ul class="chk">{f.items.map((i) => <li><svg class="i"><use href="#ok" /></svg>{i}</li>)}</ul></div>
+      <div class="field">
+        <Image src={f.img} alt={f.alt} widths={[480, 720]} sizes="(max-width:860px) 92vw, 580px" />
+        <h3>{f.title}</h3>
+        <ul class="chk">{f.items.map((x) => <li>{x}</li>)}</ul>
       </div>
     ))}
   </div>

@@ -1,0 +1,17 @@
+---
+// Tiêu đề section: nhãn số thứ tự + h2, mô tả ngắn (nếu có) đặt bên phải.
+interface Props {
+  no?: string;
+  label: string;
+  title: string;
+  lead?: string;
+}
+const { no, label, title, lead } = Astro.props;
+---
+<div class="head">
+  <div>
+    <p class="eyebrow">{no ? `${no} — ${label}` : label}</p>
+    <h2>{title}</h2>
+  </div>
+  {lead && <p class="lead">{lead}</p>}
+</div>
