@@ -1,0 +1,102 @@
+# Ảnh công trình. TODO(khách xác nhận): chú thích hiện do dev đặt, cần tên/địa điểm thật.
+# Thứ tự hiển thị theo `order` (Astro tự sắp xếp theo id nếu không có).
+- id: xuong-1
+  order: 10
+  group: Xưởng sản xuất
+  image: ../assets/img/p1.jpg
+  caption: Chế tạo bồn chứa inox
+- id: xuong-2
+  order: 20
+  group: Xưởng sản xuất
+  image: ../assets/img/p2.jpg
+  caption: Gia công bồn bể tại xưởng
+- id: xuong-3
+  order: 30
+  group: Xưởng sản xuất
+  image: ../assets/img/p3.jpg
+  caption: Ống thép đường kính lớn
+- id: lap-dat-1
+  order: 40
+  group: Lắp đặt
+  image: ../assets/img/p4.jpg
+  caption: Vận chuyển bồn bể đến công trình
+- id: lap-dat-2
+  order: 50
+  group: Lắp đặt
+  image: ../assets/img/p5.jpg
+  caption: Cẩu lắp bồn tại công trình
+- id: lap-dat-3
+  order: 60
+  group: Lắp đặt
+  image: ../assets/img/p6.jpg
+  caption: Lắp đặt silo, tháp xử lý
+- id: lap-dat-4
+  order: 70
+  group: Lắp đặt
+  image: ../assets/img/p7.jpg
+  caption: Bể chứa thép tráng men
+- id: lap-dat-5
+  order: 80
+  group: Lắp đặt
+  image: ../assets/img/p8.jpg
+  caption: Thi công tuyến ống
+- id: nha-may-1
+  order: 90
+  group: Nhà máy nước
+  image: ../assets/img/w1.jpg
+  caption: Nhà máy nước hoàn thành
+- id: nha-may-2
+  order: 100
+  group: Nhà máy nước
+  image: ../assets/img/w2.jpg
+  caption: Hệ thống định lượng hóa chất
+- id: nha-may-3
+  order: 110
+  group: Nhà máy nước
+  image: ../assets/img/w3.jpg
+  caption: Trạm bơm cấp nước
+- id: nha-may-4
+  order: 120
+  group: Nhà máy nước
+  image: ../assets/img/w4.jpg
+  caption: Tủ điện điều khiển
+- id: nha-may-5
+  order: 130
+  group: Nhà máy nước
+  image: ../assets/img/w5.jpg
+  caption: Bơm định lượng
+- id: nha-may-6
+  order: 140
+  group: Nhà máy nước
+  image: ../assets/img/w8.jpg
+  caption: Bể lắng ly tâm
+- id: nha-may-7
+  order: 150
+  group: Nhà máy nước
+  image: ../assets/img/scada.jpg
+  caption: SCADA giám sát, điều khiển nhà máy
+- id: nuoc-thai-1
+  order: 160
+  group: Xử lý nước thải
+  image: ../assets/img/m1.jpg
+  caption: Bể thép tráng men
+- id: nuoc-thai-2
+  order: 170
+  group: Xử lý nước thải
+  image: ../assets/img/m2.jpg
+  caption: Modul xử lý nước thải composite
+- id: nuoc-thai-3
+  order: 180
+  group: Xử lý nước thải
+  image: ../assets/img/m5.jpg
+  caption: Modul xử lý nước thải hợp khối
+- id: nuoc-thai-4
+  order: 190
+  group: Xử lý nước thải
+  image: ../assets/img/m6.jpg
+  caption: Cấu tạo modul xử lý
+- id: nuoc-thai-5
+  order: 200
+  group: Xử lý nước thải
+  image: ../assets/img/w7.jpg
+  caption: Hệ thống lọc áp lực

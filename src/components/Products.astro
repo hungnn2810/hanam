@@ -1,0 +1,105 @@
+---
+import { Image } from 'astro:assets';
+import SpecTable from './SpecTable.astro';
+import { getCategories, getProducts, productUrl } from '../lib/catalog';
+
+const categories = await getCategories();
+const products = await getProducts();
+const catName = new Map(categories.map((c) => [c.id, c.data.name]));
+---
+<section class="band alt" id="san-pham"><div class="wrap">
+  <h2 class="rv">Sản phẩm kinh doanh</h2>
+  <p class="lead rv">Chọn nhóm sản phẩm, bấm vào từng sản phẩm để xem thông số.</p>
+  <div class="tabs" id="tabs" role="group" aria-label="Lọc theo nhóm sản phẩm">
+    <button type="button" class="tab on" data-cat="" aria-pressed="true">Tất cả</button>
+    {categories.map((c) => <button type="button" class="tab" data-cat={c.id} aria-pressed="false">{c.data.name}</button>)}
+  </div>
+  <div class="grid" id="prods">
+    {products.map((p) => (
+      <a class="pc" href={productUrl(p)} data-cat={p.data.category.id} data-p={p.id}>
+        <div class:list={['im', { cov: p.data.cover }]}>
+          <Image src={p.data.image} alt="" widths={[300, 500]} sizes="(max-width:600px) 92vw, 300px" />
+        </div>
+        <div class="b">
+          <small>{catName.get(p.data.category.id)}</small>
+          <h3>{p.data.name}</h3>
+          <p>{p.data.summary}</p>
+          <span class="more">Xem chi tiết →</span>
+        </div>
+      </a>
+    ))}
+  </div>
+</div></section>
+
+<!-- Nội dung modal xem nhanh; ảnh trong <template> chỉ tải khi mở. -->
+{products.map((p) => (
+  <template id={`tpl-${p.id}`}>
+    <button type="button" class="x" data-close aria-label="Đóng">×</button>
+    <div class="mi"><Image src={p.data.image} alt={p.data.name} width={600} /></div>
+    <div class="mt">
+      <small style="color:var(--blueTxt);font-weight:600">{catName.get(p.data.category.id)}</small>
+      <h3 style="font-size:24px;margin-top:6px">{p.data.name}</h3>
+      <p style="color:var(--mute)">{p.data.summary}</p>
+      <SpecTable specs={p.data.specs} class="" />
+      <div class="cta-row">
+        <a class="btn pri" href="#lien-he" data-need={catName.get(p.data.category.id)} data-close>Yêu cầu báo giá</a>
+        <a class="btn line" href={productUrl(p)}>Trang sản phẩm</a>
+      </div>
+    </div>
+  </template>
+))}
+<div class="modal" id="pm" role="dialog" aria-modal="true" aria-label="Thông tin sản phẩm"><div class="box" id="pbox"></div></div>
+
+<script>
+  const tabs = document.getElementById('tabs')!;
+  const grid = document.getElementById('prods')!;
+  const cards = [...grid.querySelectorAll<HTMLAnchorElement>('.pc')];
+
+  tabs.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest<HTMLButtonElement>('.tab');
+    if (!b) return;
+    const cat = b.dataset.cat;
+    tabs.querySelectorAll<HTMLButtonElement>('.tab').forEach((t) => {
+      t.classList.toggle('on', t === b);
+      t.setAttribute('aria-pressed', String(t === b));
+    });
+    let k = 0;
+    cards.forEach((c) => {
+      const show = !cat || c.dataset.cat === cat;
+      c.hidden = !show;
+      if (show) {
+        c.style.animation = 'none';
+        void c.offsetWidth; // chạy lại hiệu ứng fade
+        c.style.animation = '';
+        c.style.animationDelay = `${k++ * 40}ms`;
+      }
+    });
+  });
+
+  // Click thẻ sản phẩm: mở modal xem nhanh (vẫn là link thật cho SEO / mở tab mới).
+  const pm = document.getElementById('pm')!;
+  const box = document.getElementById('pbox')!;
+  let lastFocus: HTMLElement | null = null;
+  const close = () => {
+    pm.classList.remove('open');
+    lastFocus?.focus();
+  };
+  grid.addEventListener('click', (e) => {
+    const me = e as MouseEvent;
+    if (me.ctrlKey || me.metaKey || me.shiftKey || me.button !== 0) return;
+    const a = (e.target as Element).closest<HTMLAnchorElement>('.pc');
+    const tpl = a && document.getElementById(`tpl-${a.dataset.p}`);
+    if (!(tpl instanceof HTMLTemplateElement)) return;
+    e.preventDefault();
+    lastFocus = a;
+    box.replaceChildren(tpl.content.cloneNode(true));
+    pm.classList.add('open');
+    box.querySelector<HTMLElement>('[data-close]')?.focus();
+  });
+  pm.addEventListener('click', (e) => {
+    if (e.target === pm || (e.target as Element).closest('[data-close]')) close();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && pm.classList.contains('open')) close();
+  });
+</script>

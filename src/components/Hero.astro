@@ -1,0 +1,15 @@
+---
+import { Image } from 'astro:assets';
+import hero from '../assets/img/hero.jpg';
+import { site } from '../config/site';
+---
+<section class="hero" id="top">
+  <Image src={hero} alt="Lắp đặt silo, bồn bể tại công trình" widths={[640, 960, 1400]} sizes="100vw" loading="eager" fetchpriority="high" />
+  <div class="in">
+    <span class="since">{site.name} · Since {site.foundingYear}</span>
+    <h1>Giải pháp tối ưu cho <em>ngành nước</em> &amp; công nghiệp</h1>
+    <p>Hơn {site.yearsExperience} năm sản xuất, cung cấp và lắp đặt thiết bị ngành nước, nội thất phòng thí nghiệm, điện điều khiển, hóa chất công nghiệp và đồng hồ nước chất lượng cao.</p>
+    <div class="cta"><a class="btn pri" href="#lien-he">Nhận tư vấn &amp; báo giá <svg class="i"><use href="#arrow"/></svg></a><a class="btn ghost" href="#san-pham">Xem sản phẩm</a></div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C240 10 480 10 720 55s480 60 720 0v65H0z" fill="var(--cyan)" opacity=".35"/><path d="M0 90C300 40 520 40 760 80s460 40 680 0v40H0z" fill="var(--bg)"/></svg>
+</section>

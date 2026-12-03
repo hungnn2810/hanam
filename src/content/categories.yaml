@@ -1,0 +1,15 @@
+- id: dong-ho-nuoc
+  name: Đồng hồ nước
+  order: 1
+- id: van-cong-nghiep
+  name: Van công nghiệp
+  order: 2
+- id: thiet-bi-phong-thi-nghiem
+  name: Thiết bị phòng thí nghiệm
+  order: 3
+- id: vat-tu-nganh-nuoc
+  name: Vật tư ngành nước
+  order: 4
+- id: hoa-chat
+  name: Hóa chất
+  order: 5

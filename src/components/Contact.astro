@@ -1,0 +1,86 @@
+---
+import { getCategories } from '../lib/catalog';
+import { site, extraNeeds } from '../config/site';
+
+interface Props {
+  /** Nhu cầu chọn sẵn (vd. trang chi tiết sản phẩm). */
+  need?: string;
+}
+const { need } = Astro.props;
+const needs = [...(await getCategories()).map((c) => c.data.name), ...extraNeeds];
+const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+---
+<section class="band alt" id="lien-he"><div class="wrap">
+  <h2 class="rv">Liên hệ với chúng tôi</h2>
+  <p class="lead rv">Gửi nhu cầu, đội ngũ kinh doanh HANAM sẽ liên hệ tư vấn và báo giá.</p>
+  <div class="contact">
+    <div class="cinfo rv">
+      <h3>{site.name}</h3>
+      <div class="ci"><svg class="i"><use href="#pin"/></svg><div><small>Văn phòng giao dịch</small>{site.tradingOffice}</div></div>
+      <div class="ci"><svg class="i"><use href="#phone"/></svg><div><small>Hotline</small>{site.hotlines.map((h, k) => <>{k > 0 && ' / '}<a href={`tel:${h.tel}`}>{h.label}</a></>)}</div></div>
+      <div class="ci"><svg class="i"><use href="#mail"/></svg><div><small>Email</small><a href={`mailto:${site.email}`}>{site.emailLabel}</a></div></div>
+      <div class="ci"><svg class="i"><use href="#web"/></svg><div><small>Website</small><a href={site.website}>hanam.pro.vn</a></div></div>
+    </div>
+    <form id="form" novalidate class="rv" action="https://api.web3forms.com/submit" method="POST" data-key={accessKey}>
+      <input type="hidden" name="access_key" value={accessKey}>
+      <input type="hidden" name="subject" value="[hanam.pro.vn] Yêu cầu tư vấn / báo giá mới">
+      <input type="hidden" name="from_name" value="Website HANAM">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label>Họ và tên *<input id="f-name" name="name" autocomplete="name" required maxlength="100"><span class="err"></span></label>
+      <label>Số điện thoại *<input id="f-phone" name="phone" type="tel" autocomplete="tel" required maxlength="20"><span class="err"></span></label>
+      <label>Email<input id="f-mail" name="email" type="email" autocomplete="email" maxlength="120"><span class="err"></span></label>
+      <label>Nhu cầu<select id="f-need" name="need">{needs.map((n) => <option selected={n === need}>{n}</option>)}</select></label>
+      <label class="full">Nội dung<textarea id="f-msg" name="message" maxlength="3000" placeholder="Mô tả số lượng, quy cách, địa điểm công trình…"></textarea></label>
+      <div class="full">
+        <button class="btn pri" type="submit">Gửi yêu cầu <svg class="i"><use href="#arrow"/></svg></button>
+        <p class="form-note">Hoặc gọi ngay hotline <a href={`tel:${site.hotlines[0].tel}`}>{site.hotlines[0].label}</a> để được tư vấn nhanh.</p>
+      </div>
+    </form>
+  </div>
+</div></section>
+
+<script>
+  import { toast } from '../scripts/site';
+
+  const form = document.getElementById('form') as HTMLFormElement;
+  const val = (id: string) => (document.getElementById(id) as HTMLInputElement).value.trim();
+  const check = (id: string, ok: boolean, msg: string) => {
+    const er = document.getElementById(id)!.nextElementSibling!;
+    er.textContent = ok ? '' : msg;
+    return ok;
+  };
+  const PHONE = /^(0|\+84)\d{9,10}$/;
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const mail = val('f-mail');
+    const ok = [
+      check('f-name', val('f-name').length > 1, 'Vui lòng nhập họ tên'),
+      check('f-phone', PHONE.test(val('f-phone').replace(/[\s.]/g, '')), 'Số điện thoại chưa hợp lệ'),
+      check('f-mail', !mail || /^\S+@\S+\.\S+$/.test(mail), 'Email chưa hợp lệ'),
+    ].every(Boolean);
+    if (!ok) return;
+
+    if (!form.dataset.key) {
+      toast('Form chưa được cấu hình. Vui lòng gọi hotline 0866 560 866.', true);
+      return;
+    }
+    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    btn.disabled = true;
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(form),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) throw new Error(data.message || res.statusText);
+      toast('Đã gửi yêu cầu. HANAM sẽ liên hệ lại sớm. Cảm ơn Quý khách!');
+      form.reset();
+    } catch {
+      toast('Gửi chưa thành công. Vui lòng thử lại hoặc gọi hotline 0866 560 866.', true);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+</script>

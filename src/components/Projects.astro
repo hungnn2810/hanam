@@ -1,0 +1,55 @@
+---
+import { getCollection } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+
+const items = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const groups = [...new Set(items.map((i) => i.data.group))];
+const withFull = await Promise.all(
+  items.map(async (i) => ({ ...i, full: (await getImage({ src: i.data.image, width: 1400 })).src })),
+);
+---
+<section class="band alt" id="du-an"><div class="wrap">
+  <h2 class="rv">Công trình &amp; năng lực thi công</h2>
+  <p class="lead rv">Hình ảnh thực tế từ xưởng sản xuất và các công trình đã hoàn thành, đưa vào sử dụng.</p>
+  <div class="tabs" id="ptabs" role="group" aria-label="Lọc ảnh công trình">
+    <button type="button" class="tab on" data-g="" aria-pressed="true">Tất cả</button>
+    {groups.map((g) => <button type="button" class="tab" data-g={g} aria-pressed="false">{g}</button>)}
+  </div>
+  <div class="gal" id="gal">
+    {withFull.map((i) => (
+      <button type="button" data-lb="gal" data-group={i.data.group} data-full={i.full} data-cap={i.data.caption}>
+        <Image src={i.data.image} alt={i.data.caption} widths={[360, 640]} sizes="(max-width:860px) 46vw, 300px" />
+        <span>{i.data.caption}</span>
+      </button>
+    ))}
+  </div>
+</div></section>
+
+<script>
+  const tabs = document.getElementById('ptabs')!;
+  const gal = document.getElementById('gal')!;
+  const items = [...gal.querySelectorAll<HTMLButtonElement>('button')];
+  // Ô lớn (2x2) theo vị trí trong danh sách đang hiển thị, giống demo (5n+1).
+  const layout = () => {
+    let k = 0;
+    items.forEach((b) => {
+      if (b.hidden) return;
+      const big = k % 5 === 0;
+      b.style.gridColumn = big ? 'span 2' : '';
+      b.style.gridRow = big ? 'span 2' : '';
+      b.style.animationDelay = `${k * 30}ms`;
+      k++;
+    });
+  };
+  tabs.addEventListener('click', (e) => {
+    const t = (e.target as Element).closest<HTMLButtonElement>('.tab');
+    if (!t) return;
+    tabs.querySelectorAll<HTMLButtonElement>('.tab').forEach((x) => {
+      x.classList.toggle('on', x === t);
+      x.setAttribute('aria-pressed', String(x === t));
+    });
+    items.forEach((b) => (b.hidden = !!t.dataset.g && b.dataset.group !== t.dataset.g));
+    layout();
+  });
+  layout();
+</script>

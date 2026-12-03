@@ -1,0 +1,39 @@
+---
+import { getCollection } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import partners from '../assets/img/partners.jpg';
+
+const certs = await Promise.all(
+  (await getCollection('certificates')).sort((a, b) => a.data.order - b.data.order).map(async (c) => ({
+    ...c,
+    full: (await getImage({ src: c.data.image, width: 990 })).src,
+  })),
+);
+const depts = ['Phòng Tài chính kế toán', 'Phòng Hành chính – Nhân sự', 'Phòng Dự án – Kinh doanh', 'Phòng Kỹ thuật', 'Phòng Nghiên cứu & Phát triển sản phẩm'];
+const teams = ['Đội thi công lắp đặt', 'Xưởng cơ khí chế tạo', 'Đội bảo hành bảo trì'];
+---
+<section class="band" id="nang-luc"><div class="wrap">
+  <h2 class="rv">Sơ đồ tổ chức</h2>
+  <p class="lead rv">Đội ngũ giàu kinh nghiệm, tận tâm và trách nhiệm, đặt lợi ích khách hàng lên hàng đầu.</p>
+  <div class="org rv">
+    <div class="node top">Chủ tịch HĐQT</div><div class="vline"></div>
+    <div class="node">Thành viên HĐQT · Ban kiểm soát</div><div class="vline"></div>
+    <div class="node top">Tổng giám đốc</div><div class="vline"></div>
+    <div class="row">{depts.map((d) => <div class="node">{d}</div>)}</div>
+    <div class="vline"></div>
+    <div class="row sub">{teams.map((d) => <div class="node">{d}</div>)}</div>
+  </div>
+
+  <h2 class="rv" style="margin-top:72px">Hồ sơ pháp lý &amp; chứng nhận</h2>
+  <div class="certs" id="certs">
+    {certs.map((c) => (
+      <button type="button" class="rv" data-lb="certs" data-full={c.full} data-cap={c.data.name}>
+        <Image src={c.data.image} alt={c.data.name} widths={[300, 500]} sizes="(max-width:760px) 44vw, 280px" />
+        {c.data.name}
+      </button>
+    ))}
+  </div>
+
+  <h2 class="rv" style="margin-top:72px">Đối tác tiêu biểu</h2>
+  <div class="partners rv"><Image src={partners} alt="Logo các đối tác: ABO, bkv, Quawaco, auma, Siemens, Hanna, Hach, Vitrichem, Vietchem, Aichi Tokei, Daehan, System, ETD, Phúc An, Sawavico, ABB" widths={[600, 1015]} sizes="(max-width:1240px) 90vw, 1015px" /></div>
+</div></section>

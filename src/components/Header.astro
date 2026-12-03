@@ -1,0 +1,13 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/img/logo.png';
+import { nav, site } from '../config/site';
+---
+<header id="hd"><div class="nav">
+  <a href="/" class="logo" aria-label="HANAM trang chủ"><Image src={logo} alt="HANAM Since 2010" height={40} densities={[1, 2]} loading="eager" /></a>
+  <nav class="menu" id="menu" aria-label="Menu chính">
+    {nav.map((n) => <a href={`/#${n.id}`}>{n.label}</a>)}
+  </nav>
+  <button class="burger" id="burger" aria-label="Mở menu" aria-controls="menu" aria-expanded="false"><svg class="i"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="hot" href={`tel:${site.hotlines[0].tel}`}><svg class="i"><use href="#phone"/></svg><span>{site.hotlines[0].label}</span></a>
+</div></header>

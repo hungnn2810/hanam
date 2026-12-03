@@ -1,0 +1,16 @@
+- id: iso-9001
+  order: 10
+  name: ISO 9001:2015
+  image: ../assets/img/iso9001.jpg
+- id: iso-14001
+  order: 20
+  name: ISO 14001:2015
+  image: ../assets/img/iso14001.jpg
+- id: iso-45001
+  order: 30
+  name: ISO 45001:2018
+  image: ../assets/img/iso45001.jpg
+- id: chung-chi-nang-luc
+  order: 40
+  name: Chứng chỉ năng lực xây dựng
+  image: ../assets/img/chungchi.jpg

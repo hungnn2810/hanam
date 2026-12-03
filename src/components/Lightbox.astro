@@ -1,0 +1,55 @@
+---
+// Lightbox dùng chung: mọi phần tử [data-lb] cùng giá trị là một bộ ảnh (bỏ qua phần tử đang ẩn).
+---
+<div class="modal" id="lb" role="dialog" aria-modal="true" aria-label="Xem ảnh"><div class="lb">
+  <button type="button" class="x" id="lbx" aria-label="Đóng">×</button>
+  <img id="lbi" alt="" />
+  <p id="lbc"></p>
+  <button type="button" class="nv pv" id="lbp" aria-label="Ảnh trước">‹</button>
+  <button type="button" class="nv nx" id="lbn" aria-label="Ảnh sau">›</button>
+</div></div>
+
+<script>
+  const lb = document.getElementById('lb')!;
+  const img = document.getElementById('lbi') as HTMLImageElement;
+  const cap = document.getElementById('lbc')!;
+  let list: HTMLElement[] = [];
+  let i = 0;
+  let opener: HTMLElement | null = null;
+
+  const show = () => {
+    const el = list[i];
+    img.src = el.dataset.full!;
+    img.alt = el.dataset.cap ?? '';
+    cap.textContent = `${el.dataset.cap} · ${i + 1}/${list.length}`;
+  };
+  const step = (d: number) => {
+    i = (i + d + list.length) % list.length;
+    show();
+  };
+  const close = () => {
+    lb.classList.remove('open');
+    opener?.focus();
+  };
+
+  document.addEventListener('click', (e) => {
+    const el = (e.target as Element).closest<HTMLElement>('[data-lb]');
+    if (!el) return;
+    list = [...document.querySelectorAll<HTMLElement>(`[data-lb="${el.dataset.lb}"]`)].filter((x) => !x.hidden);
+    i = list.indexOf(el);
+    opener = el;
+    show();
+    lb.classList.add('open');
+    document.getElementById('lbx')!.focus();
+  });
+  document.getElementById('lbp')!.addEventListener('click', () => step(-1));
+  document.getElementById('lbn')!.addEventListener('click', () => step(1));
+  document.getElementById('lbx')!.addEventListener('click', close);
+  lb.addEventListener('click', (e) => e.target === lb && close());
+  document.addEventListener('keydown', (e) => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'ArrowRight') step(1);
+  });
+</script>
