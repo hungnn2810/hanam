@@ -29,4 +29,9 @@ Dùng [Web3Forms](https://web3forms.com): tạo access key bằng email nhận y
 
 ## Deploy (Cloudflare Pages)
 
-Build command `npm run build`, output `dist`, Node 22. Thêm biến `PUBLIC_WEB3FORMS_KEY` trong Settings → Environment variables.
+Build command `npm run build`, output `dist`, Node 22. Biến **build** (Settings → Build → Variables):
+
+- `PUBLIC_WEB3FORMS_KEY` – key form liên hệ.
+- `SITE_URL` – URL gốc site đang chạy (canonical, OG, sitemap, robots). Bỏ trống = `https://hanam.pro.vn`. Khi chưa gắn domain thật: `https://hanam.hungnn2810.workers.dev`.
+
+Đổi biến xong phải build lại (Deployments → Retry/Redeploy) vì giá trị được ghi vào HTML lúc build.

@@ -26,15 +26,16 @@ const fullTitle = title ? `${title} | HANAM` : 'HANAM – Thiết bị ngành n�
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = await getImage({ src: image, width: 1200, format: 'jpg' });
 const ogUrl = new URL(og.src, Astro.site).href;
+const home = new URL(Astro.site!).origin;
 const logoUrl = new URL((await getImage({ src: logoImg, format: 'png' })).src, Astro.site).href;
 
 const org = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  '@id': `${site.website}/#org`,
+  '@id': `${home}/#org`,
   name: site.name,
   alternateName: [site.shortName, site.intlName],
-  url: site.website,
+  url: home,
   logo: logoUrl,
   email: site.email,
   taxID: site.taxId,

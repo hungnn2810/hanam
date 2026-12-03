@@ -22,6 +22,7 @@ export const site = {
   // TODO(khách xác nhận): PDF ghi cả Sales@ và Sale@hanam.pro.vn
   email: 'sales@hanam.pro.vn',
   emailLabel: 'Sales@hanam.pro.vn',
+  // Website chính thức hiển thị trong thông tin liên hệ (không phụ thuộc domain đang deploy – xem SITE_URL).
   website: 'https://hanam.pro.vn',
   zalo: 'https://zalo.me/0866560866',
 } as const;

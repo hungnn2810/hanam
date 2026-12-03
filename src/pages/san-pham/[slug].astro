@@ -20,6 +20,7 @@ const cat = categories.find((c) => c.id === p.category.id)!;
 const related = (await getProducts()).filter((x) => x.data.category.id === cat.id && x.id !== product.id).slice(0, 4);
 const { Content } = await render(product);
 
+const home = new URL(Astro.site!).origin;
 const url = new URL(productUrl(product), Astro.site).href;
 const imgUrl = new URL((await getImage({ src: p.image, width: 1200, format: 'jpg' })).src, Astro.site).href;
 const jsonLd = [
@@ -33,14 +34,14 @@ const jsonLd = [
     category: cat.data.name,
     brand: p.specs.find((s) => s.label === 'Thương hiệu')?.value,
     additionalProperty: p.specs.map((s) => ({ '@type': 'PropertyValue', name: s.label, value: s.value })),
-    manufacturer: { '@id': `${site.website}/#org` },
+    manufacturer: { '@id': `${home}/#org` },
   },
   {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: site.website },
-      { '@type': 'ListItem', position: 2, name: 'Sản phẩm', item: `${site.website}/#san-pham` },
+      { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: home },
+      { '@type': 'ListItem', position: 2, name: 'Sản phẩm', item: `${home}/#san-pham` },
       { '@type': 'ListItem', position: 3, name: p.name, item: url },
     ],
   },
