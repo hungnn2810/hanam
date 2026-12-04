@@ -1,0 +1,209 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import Base from '@/layouts/Base.astro';
+import SpecTable from '@/components/ui/SpecTable.astro';
+import ProductCard from '@/components/ui/ProductCard.astro';
+import SectionHead from '@/components/ui/SectionHead.astro';
+import { getCategories, getProducts, categoryUrl, productUrl, breadcrumbLd, type Product } from '@/lib/catalog';
+import { site } from '@/config/site';
+
+export const getStaticPaths = (async () =>
+  (await getProducts()).map((product) => ({
+    params: { cat: product.data.category.id, slug: product.id },
+    props: { product },
+  }))) satisfies GetStaticPaths;
+
+const { product } = Astro.props as { product: Product };
+const p = product.data;
+const cat = (await getCategories()).find((c) => c.id === p.category.id)!;
+// Link tới form "Gửi lời nhắn" ở trang Liên hệ, điền sẵn tên sản phẩm vào nội dung.
+const askHref = `/lien-he?${new URLSearchParams({ ve: p.name })}#gui-loi-nhan`;
+const related = (await getProducts()).filter((x) => x.data.category.id === cat.id && x.id !== product.id).slice(0, 4);
+const { Content } = await render(product);
+
+const home = new URL(Astro.site!).origin;
+const url = productUrl(product);
+const imgUrl = new URL((await getImage({ src: p.image, width: 1200, format: 'jpg' })).src, Astro.site).href;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: p.name,
+    description: p.summary,
+    image: imgUrl,
+    url: new URL(url, Astro.site).href,
+    category: cat.data.name,
+    brand: p.specs.find((s) => s.label === 'Thương hiệu')?.value,
+    additionalProperty: p.specs.map((s) => ({ '@type': 'PropertyValue', name: s.label, value: s.value })),
+    manufacturer: { '@id': `${home}/#org` },
+  },
+  breadcrumbLd(Astro.site!, [['Trang chủ', '/'], ['Sản phẩm', '/san-pham'], [cat.data.name, categoryUrl(cat.id)], [p.name, url]]),
+];
+---
+<Base title={p.name} description={`${p.name} – ${p.summary} Cung cấp bởi ${site.name}. Hotline ${site.hotlines[0].label}.`} image={p.image} jsonLd={jsonLd}>
+  <section class="band pd-band"><div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="/">Trang chủ</a><span aria-hidden="true">/</span><a href="/san-pham">Sản phẩm</a><span aria-hidden="true">/</span><a href={categoryUrl(cat.id)}>{cat.data.name}</a><span aria-hidden="true">/</span><span aria-current="page">{p.name}</span>
+    </nav>
+    <div class="pd">
+      <div class:list={['pd-img', { cov: p.cover }]}>
+        <Image src={p.image} alt={p.name} widths={[480, 800]} sizes="(max-width:860px) 92vw, 600px" loading="eager" fetchpriority="high" />
+      </div>
+      <div>
+        <a class="cat" href={categoryUrl(cat.id)}>{cat.data.name}</a>
+        <h1>{p.name}</h1>
+        <p class="lead">{p.summary}</p>
+        <SpecTable specs={p.specs} />
+        <div class="prose"><Content /></div>
+        <div class="cta-row pd-cta">
+          <a class="btn pri" href={`tel:${site.hotlines[0].tel}`}><svg class="i"><use href="#phone"/></svg>Gọi tư vấn {site.hotlines[0].label}</a>
+          {site.zalo
+            ? <a class="btn line" href={site.zalo} target="_blank" rel="noopener">Chat Zalo</a>
+            : <a class="btn line" href={askHref}><svg class="i"><use href="#mail"/></svg>Gửi câu hỏi</a>}
+        </div>
+        {p.tempImage && <p class="note">Ảnh minh họa – sản phẩm thực tế có thể khác.</p>}
+      </div>
+    </div>
+  </div></section>
+
+  {related.length > 0 && (
+    <section class="band"><div class="wrap">
+      <SectionHead title="Sản phẩm cùng nhóm" link={{ href: categoryUrl(cat.id), label: `Tất cả ${cat.data.name.toLowerCase()}` }} />
+      <div class="grid">{related.map((r) => <ProductCard product={r} />)}</div>
+    </div></section>
+  )}
+
+
+  {/* Thanh gọi + Zalo/email dính đáy màn hình trên điện thoại. */}
+  <div class="mbar">
+    <a href={`tel:${site.hotlines[0].tel}`}><svg class="i"><use href="#phone"/></svg>Gọi tư vấn</a>
+    {site.zalo
+      ? <a class="za" href={site.zalo} target="_blank" rel="noopener">Chat Zalo</a>
+      : <a class="em" href={askHref}><svg class="i"><use href="#mail"/></svg>Gửi câu hỏi</a>}
+  </div>
+</Base>
+
+<style>
+  .pd-band {
+    padding-top: clamp(32px, 4vw, 48px);
+  }
+  .pd {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .pd {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .pd-img {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 32px;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    overflow: hidden;
+    position: sticky;
+    top: 96px;
+  }
+  .pd-img :global(img) {
+    max-height: 100%;
+    width: auto;
+    object-fit: contain;
+  }
+  .pd-img.cov {
+    padding: 0;
+  }
+  .pd-img.cov :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  @media (max-width: 860px) {
+    .pd-img {
+      position: static;
+      aspect-ratio: 4/3;
+    }
+  }
+  .pd a.cat {
+    display: inline-block;
+    color: var(--brandTxt);
+    font-weight: 500;
+    font-size: 15px;
+    text-decoration: none;
+    margin-bottom: 8px;
+  }
+  .pd a.cat:hover {
+    text-decoration: underline;
+  }
+  .pd h1 {
+    font-size: clamp(30px, 3.6vw, 42px);
+    margin-bottom: 12px;
+  }
+  .prose {
+    margin: 0 0 28px;
+    max-width: 62ch;
+    color: var(--ink);
+  }
+  .prose :global(ul) {
+    padding-left: 20px;
+  }
+  .note {
+    font-size: 14px;
+    color: var(--mute);
+    margin-top: 16px;
+  }
+  .mbar {
+    display: none;
+  }
+  @media (max-width: 700px) {
+    .mbar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: var(--z-float);
+      background: var(--card);
+      border-top: 1px solid var(--line);
+      box-shadow: 0 -4px 16px rgba(15, 29, 43, 0.08);
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+      gap: 8px;
+    }
+    .mbar a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      border-radius: var(--r-sm);
+      text-decoration: none;
+      font-weight: 600;
+      color: #fff;
+    }
+    .mbar a:first-child {
+      background: var(--brand);
+    }
+    .mbar a.za {
+      background: #0068ff;
+    }
+    .mbar a.em {
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--line2);
+    }
+    :global(body:has(.mbar) .float) {
+      display: none;
+    }
+    :global(body:has(.mbar) .foot) {
+      padding-bottom: 96px;
+    }
+  }
+</style>

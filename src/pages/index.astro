@@ -1,27 +1,46 @@
 ---
-import Base from '../layouts/Base.astro';
-import Hero from '../components/Hero.astro';
-import Stats from '../components/Stats.astro';
-import About from '../components/About.astro';
-import Values from '../components/Values.astro';
-import Fields from '../components/Fields.astro';
-import Products from '../components/Products.astro';
-import MeterFeature from '../components/MeterFeature.astro';
-import Projects from '../components/Projects.astro';
-import Capability from '../components/Capability.astro';
-import Contact from '../components/Contact.astro';
-import Lightbox from '../components/Lightbox.astro';
+// Trang chủ: 7 khối, mỗi khối một ý, dẫn sang trang con (định luật Hick – ít lựa chọn, rõ hướng đi).
+import Base from '@/layouts/Base.astro';
+import Hero from '@/components/sections/Hero.astro';
+import Stats from '@/components/sections/Stats.astro';
+import SectionHead from '@/components/ui/SectionHead.astro';
+import CategoryCards from '@/components/sections/CategoryCards.astro';
+import SolutionCards from '@/components/sections/SolutionCards.astro';
+import Gallery from '@/components/sections/Gallery.astro';
+import Certificates from '@/components/sections/Certificates.astro';
+import Partners from '@/components/sections/Partners.astro';
+import Lightbox from '@/components/ui/Lightbox.astro';
+import { getProjects } from '@/lib/catalog';
+
+// Dự án tiêu biểu: ảnh đầu mỗi nhóm trước, bổ sung cho đủ 6.
+const projects = await getProjects();
+const firsts = [...new Map(projects.map((p) => [p.data.group, p])).values()];
+const featured = [...firsts, ...projects.filter((p) => !firsts.includes(p))].slice(0, 6);
 ---
 <Base>
   <Hero />
   <Stats />
-  <About />
-  <Values />
-  <Fields />
-  <Products />
-  <MeterFeature />
-  <Projects />
-  <Capability />
-  <Contact />
+
+  <section class="band"><div class="wrap">
+    <SectionHead eyebrow="Sản phẩm" title="Thiết bị và vật tư cho ngành nước" lead="Năm nhóm sản phẩm cho ngành nước, phòng thí nghiệm và công nghiệp." link={{ href: '/san-pham', label: 'Tất cả sản phẩm' }} />
+    <CategoryCards />
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <SectionHead eyebrow="Giải pháp" title="Trọn gói từ khảo sát đến bàn giao" lead="Xưởng cơ khí và đội thi công riêng – một đầu mối từ khảo sát, thiết kế đến lắp đặt, bảo hành." link={{ href: '/giai-phap', label: 'Tất cả giải pháp' }} />
+    <SolutionCards />
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <SectionHead eyebrow="Dự án" title="Công trình đã thực hiện" lead="Hình ảnh thực tế từ xưởng sản xuất và công trình đã bàn giao." link={{ href: '/du-an', label: 'Xem tất cả dự án' }} />
+    <Gallery items={featured} />
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <SectionHead eyebrow="Uy tín" title="Chứng nhận & đối tác" lead="Quản lý theo tiêu chuẩn ISO, đồng hành cùng các thương hiệu và đơn vị cấp nước uy tín." link={{ href: '/gioi-thieu', label: 'Về HANAM' }} />
+    <Certificates />
+    <div class="gap-lg"><Partners /></div>
+  </div></section>
+
   <Lightbox />
 </Base>

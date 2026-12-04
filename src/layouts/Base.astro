@@ -1,17 +1,16 @@
 ---
-import '@fontsource/ibm-plex-sans/400.css';
-import '@fontsource/ibm-plex-sans/500.css';
-import '@fontsource/ibm-plex-sans/600.css';
-import '@fontsource/ibm-plex-mono/400.css';
-import '@fontsource/ibm-plex-mono/500.css';
-import '../styles/global.css';
+import '@fontsource/be-vietnam-pro/400.css';
+import '@fontsource/be-vietnam-pro/500.css';
+import '@fontsource/be-vietnam-pro/600.css';
+import '@fontsource/be-vietnam-pro/700.css';
+import '@/styles/global.css';
 import { getImage } from 'astro:assets';
-import Icons from '../components/Icons.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import heroImg from '../assets/img/hero.jpg';
-import logoImg from '../assets/img/logo.png';
-import { site } from '../config/site';
+import Icons from '@/components/layout/Icons.astro';
+import Header from '@/components/layout/Header.astro';
+import Footer from '@/components/layout/Footer.astro';
+import heroImg from '@/assets/img/hero.jpg';
+import logoImg from '@/assets/img/logo.png';
+import { site } from '@/config/site';
 
 interface Props {
   title?: string;
@@ -56,7 +55,9 @@ const org = {
 <title>{fullTitle}</title>
 <meta name="description" content={description}>
 <link rel="canonical" href={canonical}>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="sitemap" href="/sitemap-index.xml">
 <meta name="theme-color" content="#0f2740">
 <meta property="og:type" content="website">
@@ -75,9 +76,8 @@ const org = {
 <Header />
 <main id="main"><slot /></main>
 <Footer />
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-  import '../scripts/site';
+  import '@/scripts/site';
 </script>
 </body>
 </html>

@@ -1,0 +1,20 @@
+---
+// Tiêu đề khối: H2 + mô tả ngắn bên dưới; link "Xem tất cả" (nếu có) canh phải cùng hàng.
+interface Props {
+  title: string;
+  /** Nhãn nhỏ phía trên tiêu đề (tuỳ chọn). */
+  eyebrow?: string;
+  lead?: string;
+  link?: { href: string; label: string };
+  center?: boolean;
+}
+const { title, eyebrow, lead, link, center = false } = Astro.props;
+---
+<div class:list={['head', { center }]}>
+  <div>
+    {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+    <h2>{title}</h2>
+    {lead && <p class="lead">{lead}</p>}
+  </div>
+  {link && <a class="arrow-link" href={link.href}>{link.label}<svg class="i"><use href="#arrow"/></svg></a>}
+</div>

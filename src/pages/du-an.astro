@@ -1,0 +1,14 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/ui/PageHead.astro';
+import Gallery from '@/components/sections/Gallery.astro';
+import Lightbox from '@/components/ui/Lightbox.astro';
+import { getProjects, breadcrumbLd } from '@/lib/catalog';
+const items = await getProjects();
+const lead = 'Hình ảnh thực tế từ xưởng sản xuất và các công trình nhà máy nước, xử lý nước thải đã hoàn thành, đưa vào sử dụng.';
+---
+<Base title="Dự án" description={lead} image={items[0]?.data.image} jsonLd={[breadcrumbLd(Astro.site!, [['Trang chủ', '/'], ['Dự án', '/du-an']])]}>
+  <PageHead title="Dự án & công trình" lead={lead} />
+  <section class="band tight"><div class="wrap"><Gallery items={items} filter /></div></section>
+  <Lightbox />
+</Base>

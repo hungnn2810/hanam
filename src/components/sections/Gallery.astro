@@ -1,0 +1,90 @@
+---
+// Lưới ảnh công trình đồng đều, chú thích dưới ảnh; bấm để xem lớn (cần <Lightbox /> trên trang).
+import { Image, getImage } from 'astro:assets';
+import type { Project } from '@/lib/catalog';
+interface Props {
+  items: Project[];
+  filter?: boolean;
+}
+const { items, filter = false } = Astro.props;
+const groups = [...new Set(items.map((i) => i.data.group))];
+const list = await Promise.all(items.map(async (i) => ({ ...i, full: (await getImage({ src: i.data.image, width: 1400 })).src })));
+---
+<div class="gwrap">
+  {filter && groups.length > 1 && (
+    <div class="chips filter" role="group" aria-label="Lọc ảnh công trình">
+      <button type="button" class="on" data-g="" aria-pressed="true">Tất cả</button>
+      {groups.map((g) => <button type="button" data-g={g} aria-pressed="false">{g}</button>)}
+    </div>
+  )}
+  <div class="gal">
+    {list.map((i) => (
+      <figure data-group={i.data.group}>
+        <button type="button" data-lb="gal" data-full={i.full} data-cap={i.data.caption} aria-label={`Xem lớn: ${i.data.caption}`}>
+          <Image src={i.data.image} alt={i.data.caption} widths={[400, 640]} sizes="(max-width:860px) 46vw, 380px" />
+        </button>
+        <figcaption>{i.data.caption}</figcaption>
+      </figure>
+    ))}
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.gwrap').forEach((wrap) => {
+    const figs = [...wrap.querySelectorAll<HTMLElement>('.gal > figure')];
+    wrap.querySelector('.filter')?.addEventListener('click', (e) => {
+      const t = (e.target as Element).closest<HTMLButtonElement>('button');
+      if (!t) return;
+      wrap.querySelectorAll<HTMLButtonElement>('.filter button').forEach((x) => {
+        x.classList.toggle('on', x === t);
+        x.setAttribute('aria-pressed', String(x === t));
+      });
+      figs.forEach((f) => (f.hidden = !!t.dataset.g && f.dataset.group !== t.dataset.g));
+    });
+  });
+</script>
+
+<style>
+  .gal {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px var(--gap);
+  }
+  .gal figure {
+    margin: 0;
+  }
+  .gal button {
+    display: block;
+    width: 100%;
+    border: 0;
+    padding: 0;
+    border-radius: var(--r);
+    overflow: hidden;
+    cursor: zoom-in;
+    background: var(--line);
+  }
+  .gal :global(img) {
+    width: 100%;
+    aspect-ratio: 3/2;
+    object-fit: cover;
+    transition: transform 0.5s;
+  }
+  .gal button:hover :global(img) {
+    transform: scale(1.04);
+  }
+  .gal figcaption {
+    margin-top: 12px;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  @media (max-width: 860px) {
+    .gal {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px 12px;
+    }
+    .gal figcaption {
+      font-size: 14px;
+      margin-top: 8px;
+    }
+  }
+</style>

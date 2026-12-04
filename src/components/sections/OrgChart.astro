@@ -1,0 +1,58 @@
+---
+// Sơ đồ tổ chức theo hồ sơ năng lực (chỉ chức danh, không tên cá nhân).
+const depts = ['Phòng Tài chính kế toán', 'Phòng Hành chính – Nhân sự', 'Phòng Dự án – Kinh doanh', 'Phòng Kỹ thuật', 'Phòng Nghiên cứu & Phát triển sản phẩm'];
+const teams = ['Đội thi công lắp đặt', 'Xưởng cơ khí chế tạo', 'Đội bảo hành bảo trì'];
+---
+<div class="org">
+  <div class="node top">Chủ tịch HĐQT</div><div class="vline"></div>
+  <div class="node">Thành viên HĐQT · Ban kiểm soát</div><div class="vline"></div>
+  <div class="node top">Tổng giám đốc</div><div class="vline"></div>
+  <div class="row">{depts.map((d) => <div class="node">{d}</div>)}</div>
+  <div class="vline"></div>
+  <div class="row sub">{teams.map((d) => <div class="node">{d}</div>)}</div>
+</div>
+
+<style>
+  .org {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .node {
+    background: var(--card);
+    border: 1px solid var(--line2);
+    border-radius: var(--r-sm);
+    padding: 14px 20px;
+    font-weight: 500;
+    text-align: center;
+    font-size: 15px;
+  }
+  .node.top {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+  }
+  .vline {
+    width: 1px;
+    height: 28px;
+    background: var(--line2);
+  }
+  .org .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    border-top: 1px solid var(--line2);
+    padding-top: 28px;
+    max-width: 1040px;
+    width: 100%;
+  }
+  .org .row .node {
+    flex: 1 1 170px;
+  }
+  .org .row.sub .node {
+    background: var(--brand50);
+    border-color: transparent;
+    color: var(--brandTxt);
+  }
+</style>

@@ -1,0 +1,220 @@
+---
+// Trang Liên hệ – bố cục theo khảo sát (nguồn trong README, mục "Trang Liên hệ & form"):
+// 1) Kênh liên hệ trực tiếp luôn hiển thị đầu trang, số chính đứng đầu (NN/g – Contact Us pages; Tingee, Base)
+// 2) Form là kênh phụ, đặt cạnh thông tin liên hệ, ít ô (NN/g; Stripe, MISA)
+// 3) Mỗi văn phòng một khối có địa chỉ + bản đồ + chỉ đường (Base, Tingee)
+// 4) Thông tin pháp lý (tên, MST, người đại diện) nằm ở footer chung, không lặp lại ở đây
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/ui/PageHead.astro';
+import SectionHead from '@/components/ui/SectionHead.astro';
+import ContactForm from '@/components/sections/ContactForm.astro';
+import { breadcrumbLd } from '@/lib/catalog';
+import { site, offices } from '@/config/site';
+
+const lead = 'HANAM sẵn sàng trao đổi với Quý khách hàng và đối tác về sản phẩm, giải pháp kỹ thuật và cơ hội hợp tác.';
+const mapSrc = (q: string) => `https://www.google.com/maps?q=${encodeURIComponent(q)}&output=embed`;
+const dirUrl = (q: string) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}`;
+---
+<Base title="Liên hệ" description={`${site.name} – ${site.tradingOffice}. Hotline ${site.hotlines.map((h) => h.label).join(' / ')}.`} jsonLd={[breadcrumbLd(Astro.site!, [['Trang chủ', '/'], ['Liên hệ', '/lien-he']])]}>
+  <PageHead title="Liên hệ" lead={lead} />
+
+  {/* 1 khối duy nhất (thông tin + form, bản đồ bên dưới): sau đầu trang xám là khối trắng, sát footer xám vẫn trắng. */}
+  <section class="band contact-sec"><div class="wrap">
+   <div class="contact">
+    <div class="channels">
+      <h2>Thông tin liên hệ</h2>
+      <ul>
+        <li>
+          <span class="ch-ico"><svg class="i" aria-hidden="true"><use href="#phone"/></svg></span>
+          <div>
+            <h3>Điện thoại</h3>
+            <p class="ch-val ch-tels">{site.hotlines.map((h) => <a href={`tel:${h.tel}`}>{h.label}</a>)}</p>
+            <p class="ch-desc">Trao đổi trực tiếp với bộ phận kỹ thuật – kinh doanh{site.hours && ` (${site.hours})`}.</p>
+          </div>
+        </li>
+        {site.zalo && (
+          <li>
+            <span class="ch-ico zl" aria-hidden="true">Zalo</span>
+            <div>
+              <h3>Zalo</h3>
+              <p class="ch-val"><a href={site.zalo} target="_blank" rel="noopener">Nhắn tin Zalo</a></p>
+            </div>
+          </li>
+        )}
+        <li>
+          <span class="ch-ico"><svg class="i" aria-hidden="true"><use href="#mail"/></svg></span>
+          <div>
+            <h3>Email</h3>
+            <p class="ch-val"><a href={`mailto:${site.email}`}>{site.emailLabel}</a></p>
+            <p class="ch-desc">Gửi tài liệu, hồ sơ kỹ thuật hoặc đề xuất hợp tác.</p>
+          </div>
+        </li>
+        {offices.map((o) => (
+          <li>
+            <span class="ch-ico"><svg class="i" aria-hidden="true"><use href={o.label === 'Trụ sở chính' ? '#building' : '#pin'}/></svg></span>
+            <div>
+              <h3>{o.label}</h3>
+              <p class="ch-addr">{o.address}</p>
+              <a class="arrow-link" href={dirUrl(o.map)} target="_blank" rel="noopener">Chỉ đường<svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="form-col" id="gui-loi-nhan">
+      <h2>Gửi lời nhắn</h2>
+      <p class="form-lead">Để lại họ tên và số điện thoại, HANAM sẽ liên hệ lại với Quý khách.</p>
+      <ContactForm />
+    </div>
+   </div>
+
+   <div class="gap-lg">
+    <SectionHead title="Bản đồ văn phòng" />
+    <div class="offices">
+      {offices.map((o) => (
+        <article class="office">
+          <iframe src={mapSrc(o.map)} title={`Bản đồ ${o.label}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <div class="b">
+            <h3>{o.label}</h3>
+            <p class="addr">{o.address}</p>
+            <a class="link" href={dirUrl(o.map)} target="_blank" rel="noopener">Chỉ đường</a>
+          </div>
+        </article>
+      ))}
+    </div>
+   </div>
+  </div></section>
+</Base>
+
+<style>
+  /* khối đầu: thông tin liên hệ (trái) + form (phải); mobile: thông tin trước, form sau */
+  .contact-sec {
+    padding-top: clamp(40px, 5vw, 64px);
+  }
+  .contact {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(32px, 6vw, 80px);
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .contact {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .contact h2 {
+    font-size: clamp(22px, 1rem + 1vw, 28px);
+    margin-bottom: 8px;
+  }
+  .channels ul {
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+  }
+  .channels li {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .channels li:last-child {
+    border-bottom: 0;
+  }
+  .ch-ico {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--brand50);
+    color: var(--brandTxt);
+  }
+  .ch-ico.zl {
+    background: #0068ff;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .channels h3 {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--mute);
+    letter-spacing: 0;
+  }
+  .ch-val {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .ch-val a {
+    white-space: nowrap; /* không ngắt giữa số điện thoại */
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .ch-val a:hover {
+    color: var(--brandTxt);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  /* 2 số trên 1 dòng nếu đủ chỗ, không thì xuống dòng nguyên số */
+  .ch-tels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+  }
+  .ch-desc {
+    margin: 4px 0 0;
+    font-size: 15px;
+    color: var(--mute);
+  }
+  .ch-addr {
+    margin: 0 0 6px;
+    font-weight: 500;
+  }
+  .form-lead {
+    margin: 0 0 20px;
+    color: var(--mute);
+  }
+
+  .offices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap);
+  }
+  @media (max-width: 860px) {
+    .offices {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .office {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .office iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16/10;
+    border: 0;
+    background: var(--bg2);
+  }
+  .office .b {
+    padding: 24px;
+  }
+  .office h3 {
+    font-size: 14px;
+    color: var(--mute);
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+  .office .addr {
+    font-weight: 500;
+    font-size: 17px;
+  }
+</style>

@@ -1,0 +1,104 @@
+---
+import { getCollection } from 'astro:content';
+import { site } from '@/config/site';
+const isoCount = (await getCollection('certificates')).filter((c) => c.data.name.startsWith('ISO')).length;
+const catCount = (await getCollection('categories')).length;
+
+// Icon nét mảnh 24x24 (stroke = currentColor), vẽ tay để không phải thêm thư viện.
+const icons = {
+  years: '<path d="M3 21h18M5 21V10m14 11V10M2 10l10-6 10 6M9 21v-6h6v6"/>',
+  cert: '<circle cx="12" cy="9" r="6"/><path d="m9.5 9 1.8 1.8L14.8 7.3M8.5 14 7 22l5-3 5 3-1.5-8"/>',
+  products: '<path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/>',
+  partners: '<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6 1.5 0 2.9.6 4 1.5 1.1-.9 2.5-1.5 4-1.5 3.3 0 6 2.7 6 6"/>',
+};
+const stats = [
+  { n: site.yearsExperience, suffix: '+', label: 'năm kinh nghiệm', icon: icons.years },
+  { n: isoCount, suffix: '', label: 'chứng nhận ISO', icon: icons.cert },
+  { n: catCount, suffix: '', label: 'nhóm sản phẩm chính', icon: icons.products },
+  { n: site.partnerCount, suffix: '+', label: 'đối tác tiêu biểu', icon: icons.partners },
+];
+---
+<div class="stats">
+  {stats.map((x) => (
+    <div class="stat">
+      <svg class="stat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={x.icon} />
+      {/* HTML có sẵn số cuối cùng (SEO, không JS vẫn đúng); script chỉ chạy hiệu ứng đếm. */}
+      <b><span class="count" data-to={x.n}>{x.n}</span>{x.suffix}</b>
+      <span>{x.label}</span>
+    </div>
+  ))}
+</div>
+{/* Chạy đồng bộ ngay sau HTML: đưa số về 0 trước khi trình duyệt vẽ, tránh nháy "10 → 0 → 10". */}
+<script is:inline>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window)
+    document.querySelectorAll('.stats .count').forEach((el) => { el.textContent = '0'; el.dataset.anim = '1'; });
+</script>
+
+<script>
+  // Đếm từ 0 lên số thật khi khối số liệu lọt vào màn hình (chạy 1 lần).
+  const nums = [...document.querySelectorAll<HTMLElement>('.stats .count[data-anim]')];
+  if (nums.length) {
+    const run = (el: HTMLElement) => {
+      const to = Number(el.dataset.to);
+      const dur = 1400;
+      const t0 = performance.now();
+      const step = (t: number) => {
+        const p = Math.min((t - t0) / dur, 1);
+        el.textContent = String(Math.round(to * (1 - Math.pow(1 - p, 3)))); // ease-out
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+      // Dự phòng: tab chạy nền có thể dừng requestAnimationFrame → vẫn chốt số cuối, không kẹt ở 0.
+      setTimeout(() => { el.textContent = String(to); }, dur + 50);
+    };
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); run(e.target as HTMLElement); }
+    }, { threshold: 0.6 });
+    for (const el of nums) io.observe(el);
+  }
+</script>
+
+<style>
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--gap);
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: clamp(40px, 5vw, 56px) var(--pad);
+    border-bottom: 1px solid var(--line);
+  }
+  .stats .stat {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 16px;
+    align-items: center;
+  }
+  .stat-ico {
+    grid-row: span 2;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    border-radius: 12px;
+    background: var(--brand50);
+    color: var(--brandTxt);
+  }
+  .stat b {
+    font-size: clamp(28px, 3vw, 36px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat > span {
+    font-size: 15px;
+    color: var(--mute);
+  }
+  @media (max-width: 860px) {
+    .stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 32px;
+    }
+  }
+</style>

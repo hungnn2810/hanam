@@ -1,0 +1,334 @@
+/* Thành phần dùng chung ở nhiều nơi (nút, thẻ, lưới, chip, bảng…). Thành phần chỉ dùng một chỗ đặt CSS trong file .astro của nó. */
+.eyebrow {
+  display: block;
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--brandTxt);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: var(--r-sm);
+  border: 1px solid transparent;
+  font: 600 16px var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+.btn.lg {
+  min-height: 52px;
+  padding: 0 28px;
+}
+.btn.pri {
+  background: var(--brand);
+  color: #fff;
+}
+.btn.pri:hover {
+  background: var(--brandDk);
+}
+.btn.light {
+  background: #fff;
+  color: var(--navy);
+}
+.btn.light:hover {
+  background: #e8eef6;
+}
+.btn.line {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line2);
+}
+.btn.line:hover {
+  border-color: var(--brand);
+  color: var(--brandTxt);
+}
+.btn.ghost {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.4);
+}
+.btn.ghost:hover {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.link {
+  color: var(--brandTxt);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.link:hover {
+  text-decoration-thickness: 2px;
+}
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--brandTxt);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.arrow-link svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.2s;
+}
+a.arrow-link:hover svg,
+.card:hover .arrow-link svg {
+  transform: translateX(3px);
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--shadow);
+  transition:
+    box-shadow 0.25s var(--ease),
+    transform 0.25s var(--ease),
+    border-color 0.25s;
+}
+a.card:hover {
+  box-shadow: var(--shadow-h);
+  transform: translateY(-3px);
+  border-color: var(--line2);
+}
+a.card:hover h3 {
+  color: var(--brandTxt);
+}
+.card .im {
+  background: #fff;
+  aspect-ratio: 4/3;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  overflow: hidden;
+}
+.card .im img {
+  max-height: 100%;
+  width: auto;
+  object-fit: contain;
+}
+.card .im.cov {
+  padding: 0;
+}
+.card .im.cov img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.card .b {
+  padding: 20px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  border-top: 1px solid var(--line);
+}
+.card h3 {
+  margin: 0 0 6px;
+  transition: color 0.2s;
+}
+.card p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--mute);
+}
+.card small {
+  color: var(--brandTxt);
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: var(--gap);
+}
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+.ticks {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+.ticks li {
+  position: relative;
+  padding: 10px 0 10px 32px;
+  border-bottom: 1px solid var(--line);
+}
+.ticks li:last-child {
+  border-bottom: 0;
+}
+.ticks li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 14px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--brand50)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231557b0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
+    center/12px no-repeat;
+}
+
+/* chip: chuyển nhóm / lọc */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.phead .chips {
+  margin-top: 28px;
+}
+.chips a,
+.chips button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--line2);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font: 500 15px var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    color 0.2s,
+    background-color 0.2s;
+}
+.chips a:hover,
+.chips button:hover {
+  border-color: var(--brand);
+  color: var(--brandTxt);
+}
+.chips .on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+.chips .on:hover {
+  color: var(--bg);
+}
+.chips span {
+  font-size: 13px;
+  color: var(--mute);
+}
+.chips.filter {
+  margin-bottom: 32px;
+}
+@media (max-width: 600px) {
+  .chips.filter,
+  .phead .chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-left: calc(-1 * var(--pad));
+    margin-right: calc(-1 * var(--pad));
+    padding: 0 var(--pad);
+  }
+  .chips a,
+  .chips button {
+    flex: none;
+  }
+}
+.info {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 32px;
+  margin: 32px 0 0;
+}
+.info > div {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.info dt {
+  font-size: 14px;
+  color: var(--mute);
+  margin-bottom: 2px;
+}
+.info dd {
+  margin: 0;
+  font-weight: 500;
+}
+@media (max-width: 560px) {
+  .info {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.crumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 14px;
+  color: var(--mute);
+  margin-bottom: 24px;
+}
+.crumb a {
+  text-decoration: none;
+  color: var(--mute);
+}
+.crumb a:hover {
+  color: var(--brandTxt);
+  text-decoration: underline;
+}
+.crumb [aria-current] {
+  color: var(--ink);
+}
+.crumb span[aria-hidden] {
+  color: var(--line2);
+}
+.specs {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 28px 0;
+  font-size: 15px;
+}
+.specs th,
+.specs td {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  text-align: left;
+}
+.specs tr:first-child th,
+.specs tr:first-child td {
+  border-top: 1px solid var(--line);
+}
+.specs th {
+  font-weight: 400;
+  color: var(--mute);
+  width: 38%;
+  padding-right: 16px;
+}
+.specs td {
+  font-weight: 500;
+}

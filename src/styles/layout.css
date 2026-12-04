@@ -1,0 +1,71 @@
+/* Bố cục dùng chung: khung trang, dải nền, lưới 2 cột, tiêu đề khối. */
+.wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+/* Khoảng trên/dưới mỗi khối: 48px (mobile) → 88px (desktop) – khoảng cách giữa 2 khối ~130 / ~210px,
+   ngang Tingee/MISA/Base (đo 12/2026). */
+.band {
+  padding: clamp(48px, 6vw, 88px) var(--pad);
+}
+/* Nền xen kẽ trắng/xám TỰ ĐỘNG, đếm từ khối .band cuối lên: khối cuối luôn trắng (footer xám).
+   Không gán màu bằng tay. Trang có đầu trang xám (.phead) cần số .band lẻ để khối đầu là trắng –
+   chạy `npm run check:bands` sau khi build để kiểm tra. */
+main > .band:nth-last-child(even of .band) {
+  background: var(--bg2);
+}
+.lead {
+  font-size: clamp(17px, 1rem + 0.3vw, 19px);
+  line-height: 1.6;
+  color: var(--text2);
+  max-width: 60ch;
+}
+.two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 80px);
+  align-items: start;
+}
+.two.center-y {
+  align-items: center;
+}
+@media (max-width: 860px) {
+  .two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.gap-lg {
+  margin-top: clamp(40px, 5vw, 64px);
+}
+.sub-h {
+  margin-top: 32px;
+  font-size: 16px;
+  color: var(--mute);
+  font-weight: 500;
+}
+
+/* tiêu đề khối: H2 + một câu mô tả; link "xem tất cả" canh phải */
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px 40px;
+  margin-bottom: clamp(28px, 3.5vw, 40px);
+}
+.head h2 {
+  margin: 0;
+}
+.head .lead {
+  margin: 12px 0 0;
+}
+.head.center {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+@media (max-width: 700px) {
+  .head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

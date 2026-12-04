@@ -1,0 +1,57 @@
+---
+// Chứng nhận & hồ sơ pháp lý, bấm để xem lớn (cần <Lightbox /> trên trang).
+import { getCollection } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+const certs = await Promise.all(
+  (await getCollection('certificates')).sort((a, b) => a.data.order - b.data.order).map(async (c) => ({
+    ...c,
+    full: (await getImage({ src: c.data.image, width: 990 })).src,
+  })),
+);
+---
+<div class="certs">
+  {certs.map((c) => (
+    <button type="button" data-lb="certs" data-full={c.full} data-cap={c.data.name}>
+      <Image src={c.data.image} alt={c.data.name} widths={[300, 500]} sizes="(max-width:760px) 44vw, 280px" />
+      {c.data.name}
+    </button>
+  ))}
+</div>
+
+<style>
+  .certs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--gap);
+  }
+  .certs button {
+    border: 0;
+    background: none;
+    padding: 0;
+    cursor: zoom-in;
+    color: inherit;
+    font: 500 15px var(--sans);
+    text-align: left;
+  }
+  .certs :global(img) {
+    width: 100%;
+    aspect-ratio: 1/1.41;
+    object-fit: cover;
+    border: 1px solid var(--line);
+    border-radius: var(--r-sm);
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    transition:
+      box-shadow 0.25s,
+      transform 0.25s;
+  }
+  .certs button:hover :global(img) {
+    box-shadow: var(--shadow-h);
+    transform: translateY(-2px);
+  }
+  @media (max-width: 760px) {
+    .certs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

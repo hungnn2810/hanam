@@ -1,0 +1,111 @@
+/* Nền tảng: reset nhẹ, chữ, phần tử HTML gốc, tiện ích truy cập. */
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.65 var(--sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+a {
+  color: inherit;
+}
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 0.5em;
+  text-wrap: balance;
+  letter-spacing: -0.02em;
+}
+/* Thang tiêu đề theo GOV.UK Type scale (H1 48/32, H2 36/27) và USWDS (tối đa 48px);
+   H2 lấy mức của Tingee/MISA/Stripe (30–32px). Nguồn: README, mục "Kích thước & khoảng cách". */
+h1 {
+  font-size: clamp(32px, 1.25rem + 2.4vw, 48px);
+  letter-spacing: -0.022em;
+  line-height: 1.12;
+}
+h2 {
+  font-size: clamp(24px, 1.1rem + 1vw, 32px);
+  letter-spacing: -0.022em;
+  line-height: 1.18;
+}
+h3 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+p {
+  margin: 0 0 1em;
+  text-wrap: pretty;
+}
+small {
+  font-size: 14px;
+}
+ul {
+  padding-left: 20px;
+}
+[hidden] {
+  display: none !important;
+}
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+svg.i {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+html.menu-open {
+  overflow: hidden;
+}
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: var(--z-skip);
+  background: var(--brand);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: var(--r-sm);
+}
+.skip:focus {
+  left: 8px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets';
+import { productUrl, type Product } from '@/lib/catalog';
+interface Props {
+  product: Product;
+  category?: string;
+}
+const { product: p, category } = Astro.props;
+---
+<a class="card pc" href={productUrl(p)} data-cat={p.data.category.id}>
+  <div class:list={['im', { cov: p.data.cover }]}>
+    <Image src={p.data.image} alt="" widths={[300, 500]} sizes="(max-width:600px) 46vw, 280px" />
+  </div>
+  <div class="b">
+    {category && <small>{category}</small>}
+    <h3>{p.data.name}</h3>
+    <p>{p.data.summary}</p>
+  </div>
+</a>
+
+<style>
+  .pc p {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  @media (max-width: 600px) {
+    .pc .im:not(.cov) {
+      padding: 12px;
+    }
+    .pc .b {
+      padding: 12px 14px 14px;
+    }
+    .pc h3 {
+      font-size: 15px;
+    }
+    .pc p {
+      display: none;
+    }
+  }
+</style>

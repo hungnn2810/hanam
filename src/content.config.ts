@@ -8,7 +8,31 @@ const categories = defineCollection({
   schema: z.object({
     name: z.string(),
     order: z.number(),
+    /** Đoạn giới thiệu đầu trang nhóm (cũng dùng làm meta description). */
+    intro: z.string(),
+    /** Mô tả một dòng trong mega menu. */
+    tagline: z.string(),
   }),
+});
+
+// Giải pháp (/giai-phap/<id>): mảng HANAM tự thiết kế, sản xuất, thi công.
+const solutions = defineCollection({
+  loader: file('src/content/solutions.yaml'),
+  schema: ({ image }) =>
+    z.object({
+      order: z.number(),
+      name: z.string(),
+      /** Mô tả ngắn trên thẻ (trang chủ, trang danh sách). */
+      short: z.string(),
+      /** Mô tả một dòng trong mega menu. */
+      tagline: z.string(),
+      intro: z.string(),
+      image: image(),
+      scope: z.array(z.string()),
+      products: z.array(reference('categories')).default([]),
+      /** Tên nhóm ảnh trong projects.yaml (trường `group`). */
+      projects: z.array(z.string()).default([]),
+    }),
 });
 
 // Mỗi sản phẩm là một file .md; tên file = slug URL (/san-pham/<slug>).
@@ -52,4 +76,4 @@ const certificates = defineCollection({
     }),
 });
 
-export const collections = { categories, products, projects, certificates };
+export const collections = { categories, products, projects, certificates, solutions };

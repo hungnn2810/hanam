@@ -1,0 +1,74 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { Image } from 'astro:assets';
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/ui/PageHead.astro';
+import SectionHead from '@/components/ui/SectionHead.astro';
+import Process from '@/components/sections/Process.astro';
+import Gallery from '@/components/sections/Gallery.astro';
+import SolutionCards from '@/components/sections/SolutionCards.astro';
+import Lightbox from '@/components/ui/Lightbox.astro';
+import {
+  getSolutions, getCategories, getProducts, getProjects, categoryUrl, solutionUrl, breadcrumbLd, type Solution,
+} from '@/lib/catalog';
+
+export const getStaticPaths = (async () =>
+  (await getSolutions()).map((solution) => ({ params: { slug: solution.id }, props: { solution } }))) satisfies GetStaticPaths;
+
+const { solution } = Astro.props as { solution: Solution };
+const s = solution.data;
+const others = (await getSolutions()).filter((x) => x.id !== solution.id);
+const products = await getProducts();
+const cats = (await getCategories())
+  .filter((c) => s.products.some((r) => r.id === c.id))
+  .map((c) => ({ c, count: products.filter((p) => p.data.category.id === c.id).length }));
+const projects = (await getProjects()).filter((p) => s.projects.includes(p.data.group));
+const url = solutionUrl(solution.id);
+---
+<Base title={s.name} description={s.intro} image={s.image} jsonLd={[breadcrumbLd(Astro.site!, [['Trang chủ', '/'], ['Giải pháp', '/giai-phap'], [s.name, url]])]}>
+  <PageHead title={s.name} crumbs={[['Giải pháp', '/giai-phap']]} lead={s.intro} />
+
+  <section class="band"><div class="wrap two center-y">
+    <Image class="sol-hero" src={s.image} alt={s.name} widths={[640, 960, 1200]} sizes="(max-width:860px) 92vw, 600px" loading="eager" />
+    <div>
+      <h2>Hạng mục thực hiện</h2>
+      <ul class="ticks">{s.scope.map((x) => <li>{x}</li>)}</ul>
+      {cats.length > 0 && (
+        <>
+          <h3 class="sub-h">Sản phẩm sử dụng</h3>
+          <div class="chips">{cats.map(({ c, count }) => <a href={categoryUrl(c.id)}>{c.data.name} <span>{count}</span></a>)}</div>
+        </>
+      )}
+    </div>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <SectionHead eyebrow="Cách HANAM làm việc" title="Quy trình triển khai" />
+    <Process />
+  </div></section>
+
+  {/* Công trình (nếu có) + giải pháp khác chung 1 khối: giữ số khối lẻ để nền xen kẽ đúng (xem layout.css). */}
+  <section class="band"><div class="wrap">
+    {projects.length > 0 && (
+      <>
+        <SectionHead title="Công trình đã thực hiện" link={{ href: '/du-an', label: 'Xem tất cả dự án' }} />
+        <Gallery items={projects} filter />
+      </>
+    )}
+    <div class:list={{ 'gap-lg': projects.length > 0 }}>
+      <SectionHead title="Giải pháp khác" />
+      <SolutionCards items={others} />
+    </div>
+  </div></section>
+
+  {projects.length > 0 && <Lightbox />}
+</Base>
+
+<style>
+  :global(.sol-hero) {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    border-radius: var(--r);
+  }
+</style>

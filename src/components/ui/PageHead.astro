@@ -1,0 +1,33 @@
+---
+// Đầu trang con: breadcrumb + H1 + mô tả. `crumbs` không gồm "Trang chủ" (tự thêm) và trang hiện tại (= title).
+interface Props {
+  title: string;
+  lead?: string;
+  crumbs?: [name: string, href: string][];
+}
+const { title, lead, crumbs = [] } = Astro.props;
+---
+<section class="phead"><div class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/">Trang chủ</a>
+    {crumbs.map(([n, h]) => <><span aria-hidden="true">/</span><a href={h}>{n}</a></>)}
+    <span aria-hidden="true">/</span><span aria-current="page">{title}</span>
+  </nav>
+  <h1>{title}</h1>
+  {lead && <p class="lead">{lead}</p>}
+  <slot />
+</div></section>
+
+<style>
+  .phead {
+    background: var(--bg2);
+    padding: clamp(28px, 3.5vw, 40px) var(--pad) clamp(40px, 5vw, 56px);
+  }
+  .phead h1 {
+    margin: 0 0 16px;
+    max-width: 20ch;
+  }
+  .phead .lead {
+    margin: 0;
+  }
+</style>

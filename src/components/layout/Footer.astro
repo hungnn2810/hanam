@@ -1,0 +1,272 @@
+---
+// Footer: cột thương hiệu (liên hệ nhanh + chứng nhận) · 4 cột liên kết · dải thông tin pháp lý.
+import { Image } from 'astro:assets';
+import logo from '@/assets/img/logo.png';
+import { site } from '@/config/site';
+import { getCategories, getSolutions, categoryUrl, solutionUrl } from '@/lib/catalog';
+const cats = await getCategories();
+const sols = await getSolutions();
+const year = new Date().getFullYear();
+
+const cols = [
+  { title: 'Sản phẩm', links: [...cats.map((c) => ({ href: categoryUrl(c.id), label: c.data.name })), { href: '/san-pham', label: 'Tất cả sản phẩm' }] },
+  { title: 'Giải pháp', links: [...sols.map((s) => ({ href: solutionUrl(s.id), label: s.data.name })), { href: '/du-an', label: 'Dự án đã thực hiện' }] },
+  {
+    title: 'Về HANAM',
+    links: [
+      { href: '/gioi-thieu', label: 'Giới thiệu' },
+      { href: '/gioi-thieu#dinh-huong', label: 'Tầm nhìn & giá trị' },
+      { href: '/gioi-thieu#to-chuc', label: 'Sơ đồ tổ chức' },
+      { href: '/gioi-thieu#chung-nhan', label: 'Chứng nhận' },
+      { href: '/gioi-thieu#doi-tac', label: 'Đối tác' },
+    ],
+  },
+  {
+    title: 'Hỗ trợ',
+    links: [
+      { href: '/lien-he', label: 'Liên hệ & bản đồ' },
+      { href: `tel:${site.hotlines[0].tel}`, label: 'Gọi tư vấn' },
+      ...(site.zalo ? [{ href: site.zalo, label: 'Chat Zalo', ext: true }] : []),
+      { href: `mailto:${site.email}`, label: 'Gửi email' },
+    ],
+  },
+];
+---
+<footer class="foot">
+  <div class="in">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="foot-logo" href="/" aria-label="HANAM – Trang chủ"><Image src={logo} alt="HANAM Since 2010" height={40} densities={[1, 2]} /></a>
+        <p class="foot-tag">Thiết bị ngành nước, phòng thí nghiệm, hóa chất và giải pháp thi công trọn gói từ năm {site.foundingYear}.</p>
+        <ul class="foot-contact">
+          <li><svg class="i" aria-hidden="true"><use href="#phone"/></svg><span>{site.hotlines.map((h, i) => <>{i > 0 && ' · '}<a href={`tel:${h.tel}`}>{h.label}</a></>)}</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#mail"/></svg><a href={`mailto:${site.email}`}>{site.emailLabel}</a></li>
+          <li><svg class="i" aria-hidden="true"><use href="#pin"/></svg><span>{site.tradingOffice}</span></li>
+        </ul>
+        <div class="foot-badges">
+          {site.zalo && <a href={site.zalo} target="_blank" rel="noopener"><span class="zl" aria-hidden="true">Zalo</span>Zalo HANAM</a>}
+          <a href="/gioi-thieu#chung-nhan"><svg class="i" aria-hidden="true"><use href="#badge"/></svg>ISO 9001 · 14001 · 45001</a>
+        </div>
+      </div>
+      {cols.map((c) => (
+        <nav aria-label={c.title}>
+          <h2>{c.title}</h2>
+          <ul class="foot-links">
+            {c.links.map((l) => (
+              <li><a href={l.href} {...('ext' in l && l.ext ? { target: '_blank', rel: 'noopener' } : {})}>{l.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+    </div>
+
+    <div class="foot-legal">
+      <address>
+        <strong>{site.name.toUpperCase()}</strong>
+        <span>Tên quốc tế: {site.intlName} · Mã số thuế: {site.taxId}</span>
+        <span>Người đại diện theo pháp luật: {site.legalRep}</span>
+        <span>Trụ sở: {site.headOffice}</span>
+      </address>
+      <span>© {year} HANAM. Bảo lưu mọi quyền.</span>
+    </div>
+  </div>
+</footer>
+
+{site.zalo && <div class="float"><a class="za" href={site.zalo} target="_blank" rel="noopener" aria-label="Chat Zalo">Zalo</a></div>}
+
+<style>
+  .foot {
+    background: var(--bg2);
+    border-top: 1px solid var(--line);
+    padding: clamp(48px, 6vw, 72px) var(--pad) 32px;
+    font-size: 15px;
+    color: var(--text2);
+  }
+  .foot .in {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .foot-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 1fr));
+    gap: 32px;
+  }
+  .foot-logo :global(img) {
+    height: 40px;
+    width: auto;
+  }
+  .foot-tag {
+    margin: 16px 0 0;
+    max-width: 34ch;
+    font-weight: 500;
+    color: var(--text2);
+  }
+  .foot-contact {
+    display: grid;
+    gap: 10px;
+    list-style: none;
+    margin: 20px 0 0;
+    padding: 0;
+  }
+  .foot-contact li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .foot-contact svg {
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    color: var(--mute);
+  }
+  .foot-contact a {
+    text-decoration: none;
+  }
+  .foot a:hover {
+    color: var(--brandTxt);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .foot-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+  }
+  .foot-badges a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 12px;
+    border: 1px solid var(--line2);
+    border-radius: var(--r-sm);
+    background: var(--card);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+    transition:
+      border-color 0.15s var(--ease),
+      color 0.15s var(--ease);
+  }
+  .foot-badges a:hover {
+    border-color: var(--brand);
+    color: var(--brandTxt);
+    text-decoration: none;
+  }
+  .foot-badges svg {
+    width: 16px;
+    height: 16px;
+    color: var(--brandTxt);
+  }
+  .foot-badges .zl {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    background: #0068ff;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+  }
+  .foot h2 {
+    margin: 0 0 14px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--ink);
+  }
+  .foot-links {
+    display: grid;
+    gap: 10px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .foot-links a {
+    text-decoration: none;
+    color: var(--text2);
+  }
+  .foot-legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px 40px;
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    font-size: 13.5px;
+    color: var(--mute);
+  }
+  .foot-legal address {
+    display: grid;
+    gap: 6px;
+    max-width: 90ch;
+    font-style: normal;
+  }
+  .foot-legal strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  @media (max-width: 1080px) {
+    .foot-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .foot-brand {
+      grid-column: 1/-1;
+    }
+  }
+  @media (max-width: 760px) {
+    .foot-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 420px) {
+    .foot-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  :global(:root[data-theme="dark"]) .foot-logo :global(img) {
+    filter: brightness(0) invert(1);
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .foot-logo :global(img) {
+      filter: brightness(0) invert(1);
+    }
+  }
+  /* nút nổi Zalo (chỉ hiện khi site.zalo có link) */
+  .float {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: var(--z-float);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .float a {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(11, 29, 48, 0.25);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 12px;
+    transition: transform 0.2s;
+  }
+  .float a:hover {
+    transform: scale(1.06);
+  }
+  .float .za {
+    background: #0068ff;
+  }
+  :global(html.menu-open) .float {
+    display: none;
+  }
+</style>

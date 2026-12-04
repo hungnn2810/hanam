@@ -1,22 +1,43 @@
 ---
 import { Image } from 'astro:assets';
-import SectionHead from './SectionHead.astro';
-import p5 from '../assets/img/p5.jpg';
-import labChem from '../assets/img/lab-chem.jpg';
+import SectionHead from '@/components/ui/SectionHead.astro';
+import p5 from '@/assets/img/p5.jpg';
+import labChem from '@/assets/img/lab-chem.jpg';
 const fields = [
   { img: p5, alt: 'Thi công lắp đặt bồn chứa', title: 'Sản xuất và thi công xây lắp', items: ['Sản xuất thiết bị ngành nước', 'Thiết kế, sản xuất nội thất phòng thí nghiệm, phòng làm việc và kho hóa chất', 'Sản xuất thang máng cáp điện, vỏ tủ điện', 'Thi công xây dựng, lắp đặt hệ thống xử lý nước cấp, nước thải dân dụng và công nghiệp'] },
   { img: labChem, alt: 'Hóa chất và dụng cụ phòng thí nghiệm', title: 'Kinh doanh sản phẩm và thiết bị', items: ['Đồng hồ đo lưu lượng nước sạch', 'Van công nghiệp', 'Hóa chất công nghiệp & hóa chất thí nghiệm', 'Thiết bị & dụng cụ đo phòng thí nghiệm, phòng hóa chất', 'Vật tư & thiết bị ngành nước, ngành điện & tự động hóa'] },
 ];
+const { id } = Astro.props as { id?: string };
 ---
-<section class="band" id="linh-vuc"><div class="wrap">
-  <SectionHead no="02" label="Lĩnh vực" title="Lĩnh vực hoạt động" />
+<section class="band" id={id}><div class="wrap">
+  <SectionHead title="Lĩnh vực hoạt động" />
   <div class="fields">
     {fields.map((f) => (
       <div class="field">
         <Image src={f.img} alt={f.alt} widths={[480, 720]} sizes="(max-width:860px) 92vw, 580px" />
         <h3>{f.title}</h3>
-        <ul class="chk">{f.items.map((x) => <li>{x}</li>)}</ul>
+        <ul class="ticks">{f.items.map((x) => <li>{x}</li>)}</ul>
       </div>
     ))}
   </div>
 </div></section>
+
+<style>
+  .fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(32px, 4vw, 56px);
+  }
+  .field :global(img) {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    border-radius: var(--r);
+    margin-bottom: 24px;
+  }
+  @media (max-width: 860px) {
+    .fields {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

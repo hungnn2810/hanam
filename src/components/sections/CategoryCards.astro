@@ -1,0 +1,71 @@
+---
+// 5 nhóm sản phẩm: ảnh + tên + số sản phẩm. Mô tả dài để ở trang nhóm, không nhồi vào thẻ.
+import { Image } from 'astro:assets';
+import { getCategories, getProducts, categoryUrl } from '@/lib/catalog';
+const products = await getProducts();
+const cats = (await getCategories()).map((c) => {
+  const items = products.filter((p) => p.data.category.id === c.id);
+  return { c, count: items.length, cover: items[0] };
+});
+---
+<div class="cats">
+  {cats.map(({ c, count, cover }) => (
+    <a class="card cat-card" href={categoryUrl(c.id)}>
+      <div class:list={['im', { cov: cover?.data.cover }]}>
+        {cover && <Image src={cover.data.image} alt="" widths={[320, 520]} sizes="(max-width:600px) 46vw, 230px" />}
+      </div>
+      <div class="b">
+        <h3>{c.data.name}</h3>
+        <small>{count} sản phẩm</small>
+      </div>
+    </a>
+  ))}
+</div>
+
+<style>
+  .cats {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--gap);
+  }
+  .cat-card .im {
+    aspect-ratio: 1;
+  }
+  .cat-card .b {
+    padding: 16px 20px 20px;
+  }
+  .cat-card h3 {
+    font-size: 17px;
+  }
+  .cat-card small {
+    color: var(--mute);
+    font-weight: 400;
+    margin: 0;
+  }
+  @media (max-width: 1060px) {
+    .cats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 600px) {
+    .cats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .cat-card:last-child:nth-child(odd) {
+      grid-column: span 2;
+    }
+    .cat-card:last-child:nth-child(odd) .im {
+      aspect-ratio: 2/1;
+    }
+    .cat-card .im:not(.cov) {
+      padding: 16px;
+    }
+    .cat-card .b {
+      padding: 12px 14px 14px;
+    }
+    .cat-card h3 {
+      font-size: 15px;
+    }
+  }
+</style>

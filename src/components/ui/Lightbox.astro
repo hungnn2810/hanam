@@ -35,7 +35,7 @@
   document.addEventListener('click', (e) => {
     const el = (e.target as Element).closest<HTMLElement>('[data-lb]');
     if (!el) return;
-    list = [...document.querySelectorAll<HTMLElement>(`[data-lb="${el.dataset.lb}"]`)].filter((x) => !x.hidden);
+    list = [...document.querySelectorAll<HTMLElement>(`[data-lb="${el.dataset.lb}"]`)].filter((x) => !x.closest('[hidden]'));
     i = list.indexOf(el);
     opener = el;
     show();
@@ -53,3 +53,70 @@
     if (e.key === 'ArrowRight') step(1);
   });
 </script>
+
+<style>
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-modal);
+    background: rgba(8, 20, 34, 0.88);
+    display: none;
+    place-items: center;
+    padding: 20px;
+  }
+  .modal.open {
+    display: grid;
+  }
+  .lb {
+    max-width: min(1200px, 96vw);
+    position: relative;
+  }
+  .lb img {
+    max-height: 80vh;
+    margin: 0 auto;
+    border-radius: var(--r-sm);
+  }
+  .lb p {
+    color: #d4deea;
+    text-align: center;
+    margin-top: 14px;
+    font-size: 15px;
+  }
+  .x {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 0;
+    background: rgba(8, 20, 34, 0.6);
+    color: #fff;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 2;
+  }
+  .x:hover {
+    background: rgba(8, 20, 34, 0.85);
+  }
+  .lb .nv {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 0;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--navy);
+    font-size: 24px;
+    cursor: pointer;
+  }
+  .lb .pv {
+    left: 8px;
+  }
+  .lb .nx {
+    right: 8px;
+  }
+</style>

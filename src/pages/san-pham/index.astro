@@ -1,0 +1,47 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/ui/PageHead.astro';
+import SectionHead from '@/components/ui/SectionHead.astro';
+import CategoryCards from '@/components/sections/CategoryCards.astro';
+import ProductCard from '@/components/ui/ProductCard.astro';
+import { getCategories, getProducts, breadcrumbLd } from '@/lib/catalog';
+
+const categories = await getCategories();
+const products = await getProducts();
+const catName = new Map(categories.map((c) => [c.id, c.data.name]));
+const lead = 'Đồng hồ nước DAEHAN, van công nghiệp, thiết bị phòng thí nghiệm, vật tư ngành nước và hóa chất xử lý nước.';
+---
+<Base title="Sản phẩm" description={`Sản phẩm HANAM: ${lead}`} jsonLd={[breadcrumbLd(Astro.site!, [['Trang chủ', '/'], ['Sản phẩm', '/san-pham']])]}>
+  <PageHead title="Sản phẩm" lead={lead} />
+
+  <section class="band"><div class="wrap">
+    <SectionHead title="Nhóm sản phẩm" />
+    <CategoryCards />
+
+    <div class="gap-lg">
+      <SectionHead title={`Tất cả ${products.length} sản phẩm`} />
+      <div class="chips filter" id="filter" role="group" aria-label="Lọc theo nhóm sản phẩm">
+        <button type="button" class="on" data-cat="" aria-pressed="true">Tất cả</button>
+        {categories.map((c) => <button type="button" data-cat={c.id} aria-pressed="false">{c.data.name}</button>)}
+      </div>
+      <div class="grid" id="prods">
+        {products.map((p) => <ProductCard product={p} category={catName.get(p.data.category.id)} />)}
+      </div>
+    </div>
+  </div></section>
+
+</Base>
+
+<script>
+  const filter = document.getElementById('filter')!;
+  const cards = [...document.querySelectorAll<HTMLElement>('#prods .pc')];
+  filter.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest<HTMLButtonElement>('button');
+    if (!b) return;
+    filter.querySelectorAll<HTMLButtonElement>('button').forEach((t) => {
+      t.classList.toggle('on', t === b);
+      t.setAttribute('aria-pressed', String(t === b));
+    });
+    cards.forEach((c) => (c.hidden = !!b.dataset.cat && c.dataset.cat !== b.dataset.cat));
+  });
+</script>

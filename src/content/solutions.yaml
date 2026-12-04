@@ -1,0 +1,49 @@
+# Giải pháp = những gì HANAM tự thiết kế / sản xuất / thi công (khác với "Sản phẩm" là hàng kinh doanh).
+# id = URL /giai-phap/<id>. Nội dung theo hồ sơ năng lực (mục Lĩnh vực hoạt động, Năng lực sản xuất).
+# products: id nhóm sản phẩm liên quan. projects: nhóm ảnh trong projects.yaml hiển thị kèm.
+- id: xu-ly-nuoc
+  order: 1
+  name: Hệ thống xử lý nước
+  short: Thi công, lắp đặt hệ thống xử lý nước cấp, nước thải dân dụng và công nghiệp.
+  tagline: Thi công hệ thống xử lý nước cấp, nước thải
+  intro: HANAM thi công xây dựng và lắp đặt hệ thống xử lý nước cấp, nước thải dân dụng và công nghiệp – từ bồn bể, tuyến ống, thiết bị định lượng hóa chất đến tủ điện điều khiển và SCADA giám sát nhà máy.
+  image: ../assets/img/w1.jpg
+  scope:
+    - Nhà máy nước, trạm xử lý nước cấp
+    - Modul xử lý nước thải hợp khối, composite
+    - Bể lắng, hệ thống lọc áp lực
+    - Bồn bể thép tráng men, bồn inox, silo
+    - Hệ thống định lượng hóa chất, trạm bơm
+    - Thi công tuyến ống cấp thoát nước
+  products: [hoa-chat, van-cong-nghiep, vat-tu-nganh-nuoc, dong-ho-nuoc]
+  projects: [Nhà máy nước, Xử lý nước thải, Lắp đặt]
+- id: phong-thi-nghiem
+  order: 2
+  name: Phòng thí nghiệm
+  short: Thiết kế, sản xuất nội thất phòng thí nghiệm, kho hóa chất; cung cấp thiết bị và hóa chất thí nghiệm.
+  tagline: Thiết kế, sản xuất nội thất và kho hóa chất
+  intro: HANAM thiết kế, sản xuất nội thất phòng thí nghiệm, phòng làm việc và kho hóa chất, đồng thời cung cấp thiết bị đo, dụng cụ và hóa chất thí nghiệm – giúp phòng thí nghiệm ngành nước đi vào vận hành trọn gói.
+  image: ../assets/img/lab-room.jpg
+  scope:
+    - Bàn thí nghiệm trung tâm, bàn áp tường
+    - Tủ đựng hóa chất, kho hóa chất
+    - Nội thất phòng làm việc
+    - Thiết bị đo – máy quang phổ, máy đo pH, máy Jar-test
+    - Dụng cụ, thuốc thử và hóa chất thí nghiệm
+  products: [thiet-bi-phong-thi-nghiem, hoa-chat]
+  projects: []
+- id: co-khi-dien
+  order: 3
+  name: Cơ khí chế tạo & điện điều khiển
+  short: Xưởng cơ khí sản xuất thiết bị ngành nước, bồn bể, thang máng cáp, vỏ tủ điện và tủ điện điều khiển.
+  tagline: Bồn bể, thang máng cáp, tủ điện điều khiển
+  intro: Xưởng cơ khí chế tạo của HANAM sản xuất thiết bị ngành nước, bồn bể inox, ống thép, thang máng cáp điện và vỏ tủ điện; đội kỹ thuật lắp tủ điện điều khiển, tự động hóa cho trạm bơm và nhà máy nước.
+  image: ../assets/img/p1.jpg
+  scope:
+    - Chế tạo bồn chứa inox, bồn bể theo yêu cầu
+    - Gia công ống thép đường kính lớn
+    - Thang máng cáp điện, vỏ tủ điện
+    - Tủ điện điều khiển, tự động hóa trạm bơm
+    - Hệ thống SCADA giám sát, điều khiển
+  products: [vat-tu-nganh-nuoc, van-cong-nghiep]
+  projects: [Xưởng sản xuất]

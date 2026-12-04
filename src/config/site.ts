@@ -12,7 +12,10 @@ export const site = {
   slogan: 'Chất lượng – Uy tín – Phát triển bền vững',
   description:
     'HANAM sản xuất, cung cấp và lắp đặt thiết bị ngành nước, đồng hồ nước DAEHAN, van công nghiệp, nội thất & thiết bị phòng thí nghiệm, hóa chất công nghiệp và thi công hệ thống xử lý nước.',
-  headOffice: 'Số 7 Ngách 36, Ngõ 296 Phố Minh Khai, P. Mai Động, Q. Hoàng Mai, Hà Nội',
+  // Địa chỉ theo cơ quan thuế (cập nhật 08/2025, sau sáp nhập phường). Trước đây: P. Mai Động, Q. Hoàng Mai.
+  headOffice: 'Số 7 Ngách 36, Ngõ 296 Phố Minh Khai, Phường Tương Mai, Hà Nội',
+  // Người đại diện theo pháp luật (tra cứu MST trên thongtincongty.vn, 08/2025).
+  legalRep: 'Hoàng Văn Bảo',
   tradingOffice:
     'T2511 Feliz Homes Hoàng Mai, Số 297 Đường Hoàng Mai, P. Hoàng Văn Thụ, Q. Hoàng Mai, Hà Nội',
   hotlines: [
@@ -24,17 +27,25 @@ export const site = {
   emailLabel: 'Sales@hanam.pro.vn',
   // Website chính thức hiển thị trong thông tin liên hệ (không phụ thuộc domain đang deploy – xem SITE_URL).
   website: 'https://hanam.pro.vn',
-  zalo: 'https://zalo.me/0866560866',
+  // Giờ làm việc hiển thị cạnh số điện thoại ở trang Liên hệ (NN/g khuyên ghi rõ). null = ẩn.
+  // TODO(khách xác nhận): ví dụ 'Thứ 2 – Thứ 7, 8:00 – 17:30'
+  hours: null as string | null,
+  // Link Zalo (vd. 'https://zalo.me/<số>' hoặc link Zalo OA). Để null = ẩn mọi nút Zalo.
+  // 12/2026: số hotline 0866 560 866 chưa có tài khoản Zalo → tạm ẩn, chờ HANAM xác nhận.
+  zalo: null as string | null,
 } as const;
 
-export const nav = [
-  { id: 'gioi-thieu', label: 'Giới thiệu' },
-  { id: 'linh-vuc', label: 'Lĩnh vực' },
-  { id: 'san-pham', label: 'Sản phẩm' },
-  { id: 'du-an', label: 'Dự án' },
-  { id: 'nang-luc', label: 'Năng lực' },
-  { id: 'lien-he', label: 'Liên hệ' },
+// Hai văn phòng hiển thị ở trang Liên hệ (kèm bản đồ Google Maps theo địa chỉ).
+export const offices = [
+  { label: 'Văn phòng giao dịch', address: site.tradingOffice, map: 'Feliz Homes, 297 Hoàng Mai, Hoàng Mai, Hà Nội' },
+  { label: 'Trụ sở chính', address: site.headOffice, map: 'Số 7 Ngách 36 Ngõ 296 Minh Khai, Mai Động, Hoàng Mai, Hà Nội' },
 ] as const;
 
-// Lựa chọn "Nhu cầu" thêm vào form, ngoài các nhóm sản phẩm.
-export const extraNeeds = ['Thi công hệ thống xử lý nước'];
+// Menu chính. Mục con của "Sản phẩm" và "Giải pháp" lấy từ content (Header tự ghép).
+export const nav = [
+  { href: '/gioi-thieu', label: 'Giới thiệu', sub: 'about' },
+  { href: '/san-pham', label: 'Sản phẩm', sub: 'categories' },
+  { href: '/giai-phap', label: 'Giải pháp', sub: 'solutions' },
+  { href: '/du-an', label: 'Dự án' },
+  { href: '/lien-he', label: 'Liên hệ' },
+] as const;
