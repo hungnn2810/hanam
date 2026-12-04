@@ -20,6 +20,12 @@ Kỹ thuật, cấu trúc thư mục, quy ước code, token màu: xem `README.m
 - Dùng màu thương hiệu HANAM (xanh hoàng gia #0548b6 đo từ logo + navy, trong `src/styles/tokens.css`; đã bỏ xanh ngọc vì lệch logo), không dùng màu KZTEK cho site này.
 - Nút Zalo đang ẩn (`site.zalo = null`) chờ HANAM xác nhận số – không phải lỗi.
 
+## Song ngữ (12/2026)
+
+- Tiếng Việt (URL gốc) + tiếng Anh Mỹ (`/en`, slug tiếng Anh). Tiếng Anh phải đúng ngữ pháp, giọng B2B kỹ thuật, thuật ngữ ngành nước chuẩn, chính tả Mỹ (sulfate, aluminum, color…).
+- Sửa/thêm chữ hay nội dung nào thì sửa luôn bản tiếng Anh (`src/i18n/ui.ts`, khối `en:` trong content). Cách tổ chức: README mục "Song ngữ".
+- Kiểm tra giao diện phải xem cả trang `/en` (chữ tiếng Anh thường dài/ngắn khác, dễ vỡ dòng).
+
 ## Hướng thiết kế (v2, 12/2026)
 
 - Tham khảo chính: aquatech.com (chủ dự án thích nhất). Phụ: bermad.com, chỉ lấy mega menu và cột lọc sản phẩm.

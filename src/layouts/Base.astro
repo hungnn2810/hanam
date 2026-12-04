@@ -11,6 +11,7 @@ import Footer from '@/components/layout/Footer.astro';
 import heroImg from '@/assets/img/hero.jpg';
 import logoImg from '@/assets/img/logo.png';
 import { site } from '@/config/site';
+import { langOf, t, locale, altPath, langs } from '@/i18n';
 
 interface Props {
   title?: string;
@@ -18,10 +19,24 @@ interface Props {
   image?: ImageMetadata;
   /** JSON-LD bổ sung cho trang (Product, BreadcrumbList...). */
   jsonLd?: Record<string, unknown>[];
+  /** Đường dẫn trang tương ứng ở ngôn ngữ kia (trang động tự truyền; trang tĩnh tự suy ra). */
+  alt?: string;
 }
-const { title, description = site.description, image = heroImg, jsonLd = [] } = Astro.props;
-const fullTitle = title ? `${title} | HANAM` : 'HANAM – Thiết bị ngành nước, đồng hồ nước DAEHAN, hóa chất xử lý nước';
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const lang = langOf(Astro.url);
+const other = lang === 'vi' ? 'en' : 'vi';
+const T = t(lang);
+const { title, description = T.site.description, image = heroImg, jsonLd = [], alt = altPath(Astro.url.pathname) } = Astro.props;
+const fullTitle = title ? `${title} | HANAM` : T.site.titleDefault;
+const self = Astro.url.pathname.replace(/(.)\/$/, '$1');
+const canonical = new URL(self, Astro.site);
+// hreflang: cặp trang vi ↔ en + x-default (bản tiếng Việt). Trang 404 không khai báo.
+const pair: Record<string, string> = { [lang]: self, [other]: alt };
+const alternates = self.startsWith('/404')
+  ? []
+  : [
+      ...langs.map((l) => ({ hreflang: locale[l].hreflang, href: new URL(pair[l], Astro.site).href })),
+      { hreflang: 'x-default', href: new URL(pair.vi, Astro.site).href },
+    ];
 const og = await getImage({ src: image, width: 1200, format: 'jpg' });
 const ogUrl = new URL(og.src, Astro.site).href;
 const home = new URL(Astro.site!).origin;
@@ -31,8 +46,8 @@ const org = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   '@id': `${home}/#org`,
-  name: site.name,
-  alternateName: [site.shortName, site.intlName],
+  name: T.site.name,
+  alternateName: [site.shortName, site.intlName, site.name],
   url: home,
   logo: logoUrl,
   email: site.email,
@@ -41,14 +56,14 @@ const org = {
   telephone: site.hotlines.map((h) => h.tel),
   address: {
     '@type': 'PostalAddress',
-    streetAddress: site.headOffice,
-    addressLocality: 'Hà Nội',
+    streetAddress: T.site.headOffice,
+    addressLocality: lang === 'en' ? 'Hanoi' : 'Hà Nội',
     addressCountry: 'VN',
   },
 };
 ---
 <!doctype html>
-<html lang="vi">
+<html lang={locale[lang].html}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -57,6 +72,7 @@ const org = {
 <link rel="preload" href={fontVi} as="font" type="font/woff2" crossorigin>
 <meta name="description" content={description}>
 <link rel="canonical" href={canonical}>
+{alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href}>)}
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -67,7 +83,8 @@ const org = {
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('rv-on');
 </script>
 <meta property="og:type" content="website">
-<meta property="og:locale" content="vi_VN">
+<meta property="og:locale" content={locale[lang].og}>
+<meta property="og:locale:alternate" content={locale[other].og}>
 <meta property="og:site_name" content="HANAM">
 <meta property="og:title" content={fullTitle}>
 <meta property="og:description" content={description}>
@@ -77,9 +94,9 @@ const org = {
 <script type="application/ld+json" set:html={JSON.stringify([org, ...jsonLd])} />
 </head>
 <body>
-<a class="skip" href="#main">Bỏ qua menu</a>
+<a class="skip" href="#main">{T.common.skip}</a>
 <Icons />
-<Header />
+<Header alt={alt} />
 <main id="main"><slot /></main>
 <Footer />
 <script>

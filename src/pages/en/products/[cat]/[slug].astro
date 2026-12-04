@@ -1,0 +1,9 @@
+---
+// Chi tiết sản phẩm (en) – nội dung ở src/views/ProductPage.astro.
+import type { GetStaticPaths } from 'astro';
+import View from '@/views/ProductPage.astro';
+import { getCatalog } from '@/lib/catalog';
+export const getStaticPaths = (async () =>
+  (await getCatalog('en')).products.map((p) => ({ params: { cat: p.cat.slug, slug: p.slug }, props: { id: p.id } }))) satisfies GetStaticPaths;
+---
+<View id={Astro.props.id} />

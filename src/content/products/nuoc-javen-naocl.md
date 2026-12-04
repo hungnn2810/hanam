@@ -15,4 +15,17 @@ specs:
     value: "Thùng phi nhựa 250kg"
   - label: "Xuất xứ"
     value: "Việt Nam"
+en:
+  slug: "sodium-hypochlorite-naocl"
+  name: "Sodium Hypochlorite NaOCl"
+  summary: "Liquid disinfectant for drinking water."
+  specs:
+    - label: "Chemical name"
+      value: "Sodium hypochlorite"
+    - label: "NaOCl content"
+      value: "7–9%"
+    - label: "Packaging"
+      value: "250 kg plastic drum"
+    - label: "Origin"
+      value: "Vietnam"
 ---

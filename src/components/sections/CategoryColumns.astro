@@ -1,22 +1,25 @@
 ---
 // Cột nhóm sản phẩm (Aquatech "What We Do"): icon nét mảnh xanh logo · tên nhóm · mô tả ngắn ·
 // danh sách sản phẩm tiêu biểu dạng link "Tên ›". Không ảnh – gọn, dễ quét.
-import { getCategories, getProducts, categoryUrl, productUrl } from '@/lib/catalog';
-const products = await getProducts();
-const cats = (await getCategories()).map((c) => {
-  const items = products.filter((p) => p.data.category.id === c.id);
+import { getCatalog } from '@/lib/catalog';
+import { langOf, t } from '@/i18n';
+const lang = langOf(Astro.url);
+const T = t(lang);
+const { cats: all, products } = await getCatalog(lang);
+const cats = all.map((c) => {
+  const items = products.filter((p) => p.cat.id === c.id);
   return { c, items: items.slice(0, 3), count: items.length };
 });
 ---
 <div class="cols">
   {cats.map(({ c, items, count }) => (
     <div class="col" data-reveal>
-      <svg class="i ico" aria-hidden="true"><use href={`#${c.data.icon}`}/></svg>
-      <h3><a href={categoryUrl(c.id)}>{c.data.name}</a></h3>
-      <p>{c.data.tagline}</p>
+      <svg class="i ico" aria-hidden="true"><use href={`#${c.icon}`}/></svg>
+      <h3><a href={c.url}>{c.name}</a></h3>
+      <p>{c.tagline}</p>
       <ul>
-        {items.map((p) => <li><a class="more" href={productUrl(p)}>{p.data.name}<svg class="i" aria-hidden="true"><use href="#next"/></svg></a></li>)}
-        {count > items.length && <li><a class="all" href={categoryUrl(c.id)}>Xem cả {count} sản phẩm</a></li>}
+        {items.map((p) => <li><a class="more" href={p.url}>{p.name}<svg class="i" aria-hidden="true"><use href="#next"/></svg></a></li>)}
+        {count > items.length && <li><a class="all" href={c.url}>{T.cols.viewAll(count)}</a></li>}
       </ul>
     </div>
   ))}

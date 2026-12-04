@@ -21,12 +21,23 @@ npm run preview   # xem bản build
 | `/giai-phap` → `/giai-phap/<giải-pháp>` | Mảng HANAM tự thiết kế, sản xuất, thi công |
 | `/du-an` | Ảnh công trình, lọc theo nhóm |
 | `/lien-he` | Kênh liên hệ (điện thoại, email, Zalo nếu có, 2 văn phòng) + form "Gửi lời nhắn" (`#gui-loi-nhan`), bản đồ 2 văn phòng |
+| `/en`, `/en/about`, `/en/products/<category>/<product>`, `/en/solutions/<solution>`, `/en/projects`, `/en/contact` | Bản tiếng Anh (Mỹ) của toàn bộ các trang trên, slug tiếng Anh |
+
+## Song ngữ (vi / en)
+
+- Tiếng Việt ở URL gốc, tiếng Anh Mỹ dưới `/en`. Ngôn ngữ của trang suy ra từ URL (`langOf` trong `src/i18n/index.ts`), component tự lấy – không truyền prop.
+- Chữ giao diện: `src/i18n/ui.ts` (`vi` và `en` cùng cấu trúc; thiếu khóa là lỗi build). Đường dẫn trang tĩnh: `paths` trong `src/i18n/index.ts`.
+- Nội dung: khối `en:` ngay trong file content – `products/*.md` (slug, name, summary, specs, body), `categories.yaml`, `solutions.yaml` (có `slug`), `projects.yaml` (caption), `certificates.yaml` (tên, nếu khác). Tên nhóm ảnh công trình dịch ở `ui.ts → gallery.groups`. Mục nào thiếu `en:` thì không có trang tiếng Anh (không bao giờ hiện nửa Anh nửa Việt).
+- `src/lib/catalog.ts → getCatalog(lang)` trả dữ liệu đã chọn ngôn ngữ, kèm `url` đúng ngôn ngữ.
+- Trang: nội dung nằm trong `src/views/*.astro`; `src/pages/...` (vi) và `src/pages/en/...` chỉ là vỏ gọi view. Thêm trang mới = thêm view + 2 file vỏ + khóa trong `paths`.
+- Nút EN / VI trên header dẫn sang đúng trang tương ứng; `<head>` có `hreflang` vi-VN / en-US / x-default. Trang 404 dùng chung, có dòng tiếng Anh.
+- Form liên hệ bản tiếng Anh nhận số điện thoại quốc tế; tiêu đề email gửi về có `[EN]`.
 
 ## Sửa nội dung
 
 | Muốn sửa | File |
 |---|---|
-| Hotline, email, địa chỉ, số liệu, menu | `src/config/site.ts` |
+| Hotline, email, địa chỉ, số liệu, menu | `src/config/site.ts` (bản tiếng Anh của tên, địa chỉ, slogan: `src/i18n/ui.ts → en.site`) |
 | Thêm/sửa sản phẩm | `src/content/products/<slug>.md` (ảnh đặt trong `src/assets/img/`). Tài liệu PDF: đặt file vào `public/tai-lieu/`, khai báo `docs: [{ label: 'Catalogue', file: '/tai-lieu/ten-file.pdf' }]` – có thì trang sản phẩm hiện tab "Tài liệu" |
 | Nhóm sản phẩm (tên, đoạn giới thiệu, ảnh `banner` dùng cho ô ở trang chủ, menu và đầu trang nhóm) | `src/content/categories.yaml` |
 | Giải pháp (phạm vi, ảnh, nhóm SP/ảnh liên quan) | `src/content/solutions.yaml` |
@@ -35,13 +46,15 @@ npm run preview   # xem bản build
 | Logo đối tác | `src/assets/img/partners/*.{svg,png}` + danh sách trong `src/components/sections/Partners.astro` |
 | Màu, bo góc, font, khoảng cách | `src/styles/tokens.css` |
 
-Thêm sản phẩm: copy một file `.md` có sẵn, đổi tên file (= URL `/san-pham/<nhóm>/<tên-file>`), sửa frontmatter. Build sẽ báo lỗi nếu thiếu trường hoặc sai đường dẫn ảnh.
+Thêm sản phẩm: copy một file `.md` có sẵn, đổi tên file (= URL `/san-pham/<nhóm>/<tên-file>`), sửa frontmatter, kể cả khối `en:` (bỏ khối này thì sản phẩm chỉ có ở bản tiếng Việt). Build sẽ báo lỗi nếu thiếu trường hoặc sai đường dẫn ảnh.
 
 ## Cấu trúc thư mục
 
 ```
 src/
-├─ pages/                 # mỗi file = một URL (định tuyến theo file của Astro)
+├─ pages/                 # mỗi file = một URL; pages/en/ = bản tiếng Anh. File chỉ là vỏ gọi view
+├─ views/                 # nội dung từng trang, dùng chung cho vi và en
+├─ i18n/                  # ngôn ngữ: index.ts (langOf, paths, href), ui.ts (chữ giao diện vi + en)
 ├─ layouts/Base.astro     # khung HTML chung: <head>, SEO, header, footer
 ├─ components/
 │  ├─ layout/             # phần khung xuất hiện mọi trang: Header, Footer, Icons
@@ -49,7 +62,7 @@ src/
 │  └─ ui/                 # thành phần nhỏ tái sử dụng: SectionHead, PageHead, ProductCard…
 ├─ content/ + content.config.ts   # dữ liệu (sản phẩm, nhóm, giải pháp…) và schema kiểm tra
 ├─ config/site.ts         # thông tin công ty, menu
-├─ lib/catalog.ts         # hàm đọc/ghép dữ liệu, tạo URL
+├─ lib/catalog.ts         # getCatalog(lang): dữ liệu đã chọn ngôn ngữ + URL
 ├─ scripts/site.ts        # JS phía trình duyệt (menu, lightbox, mục lục)
 ├─ styles/
 │  ├─ global.css          # chỉ @import 4 file dưới
@@ -65,7 +78,7 @@ Quy ước:
 - Import dùng alias `@/` (= `src/`), ví dụ `import Hero from '@/components/sections/Hero.astro'`. Chuyển file không phải sửa `../../`.
 - CSS chỉ dùng ở một component/trang thì đặt trong `<style>` của file `.astro` đó (Astro tự giới hạn phạm vi, chỉ tải ở trang có dùng). Chỉ đưa vào `src/styles/` khi lớp được dùng ở từ 2 nơi trở lên.
 - Phần tử do component con tạo ra (`<Image>`, nội dung Markdown, `<html>`/`<body>`) phải bọc `:global(...)` trong selector.
-- Thêm khối mới: tạo `components/sections/TenKhoi.astro` gồm markup + `<style>` của nó; thêm trang mới: tạo file trong `pages/`.
+- Thêm khối mới: tạo `components/sections/TenKhoi.astro` gồm markup + `<style>` của nó; thêm trang mới: tạo view trong `views/` + file vỏ trong `pages/` và `pages/en/`.
 - Nền khối gán bằng tay: `<section class="band">` trắng, `band tint` xanh nhạt, `band tint lines` xanh nhạt có hoa văn đường sóng, `band dark` navy. Xếp xen kẽ trắng/xanh nhạt, không để 2 khối xanh nhạt liền nhau (2 khối trắng liền nhau tự bỏ khoảng trên). `PageHead` có `image` là ảnh bo góc có lớp phủ navy và chữ trắng; không ảnh thì là nền xanh nhạt.
 - Tiêu đề khối: `<SectionHead pre="Giải pháp" title="liên quan" />` – phần `pre` tô xanh logo. Nhóm sản phẩm có trường `icon` trong `src/content/categories.yaml` (id biểu tượng trong `Icons.astro`).
 - Hiện dần khi cuộn tới: thẻ `.card`, tiêu đề khối và mọi phần tử có `data-reveal` (danh sách trong `src/styles/base.css` và `REVEAL` trong `src/scripts/site.ts` phải khớp nhau). Tắt khi người dùng bật giảm chuyển động.

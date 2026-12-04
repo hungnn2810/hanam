@@ -50,7 +50,7 @@ let closeTimer = 0;
 const setMobile = (open: boolean) => {
   if (!toggle || !mobile) return;
   toggle.setAttribute('aria-expanded', String(open));
-  toggle.setAttribute('aria-label', open ? 'Đóng menu' : 'Mở menu');
+  toggle.setAttribute('aria-label', (open ? toggle.dataset.close : toggle.dataset.open) ?? '');
   document.documentElement.classList.toggle('menu-open', open);
   clearTimeout(closeTimer);
   if (open) {

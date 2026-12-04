@@ -3,6 +3,7 @@
 // tiêu đề nét mảnh và mô tả chữ trắng. Không có ảnh: khối nền xanh nhạt, chữ xanh đậm.
 // `crumbs` không gồm "Trang chủ" (tự thêm) và trang hiện tại (= title). <slot /> đặt ngay dưới (vd. chip nhóm).
 import { Image } from 'astro:assets';
+import { langOf, t, href } from '@/i18n';
 interface Props {
   title: string;
   lead?: string;
@@ -12,14 +13,16 @@ interface Props {
   alt?: string;
 }
 const { title, lead, crumbs = [], image, alt = '' } = Astro.props;
+const lang = langOf(Astro.url);
+const T = t(lang);
 const hasSlot = Astro.slots.has('default');
 ---
 <section class:list={['phead', { 'phead--img': image }]}>
   <div class="phead__in">
     {image && <Image class="phead__img" src={image} alt={alt} widths={[640, 1000, 1400, 1920]} sizes="100vw" loading="eager" fetchpriority="high" />}
     <div class="phead__txt">
-      <nav class="crumb" aria-label="Breadcrumb">
-        <a href="/">Trang chủ</a>
+      <nav class="crumb" aria-label={T.common.breadcrumb}>
+        <a href={href(lang, 'home')}>{T.common.home}</a>
         {crumbs.map(([n, h]) => <><span aria-hidden="true">/</span><a href={h}>{n}</a></>)}
         <span aria-hidden="true">/</span><span aria-current="page">{title}</span>
       </nav>

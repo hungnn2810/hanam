@@ -1,0 +1,9 @@
+---
+// Trang nhóm sản phẩm (en) – nội dung ở src/views/CategoryPage.astro.
+import type { GetStaticPaths } from 'astro';
+import View from '@/views/CategoryPage.astro';
+import { getCatalog } from '@/lib/catalog';
+export const getStaticPaths = (async () =>
+  (await getCatalog('en')).cats.map((c) => ({ params: { cat: c.slug }, props: { id: c.id } }))) satisfies GetStaticPaths;
+---
+<View id={Astro.props.id} />

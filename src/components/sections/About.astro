@@ -4,27 +4,30 @@ import { Image } from 'astro:assets';
 import office from '@/assets/img/office.jpg';
 import meeting from '@/assets/img/meeting.jpg';
 import { site } from '@/config/site';
+import { langOf, t } from '@/i18n';
 interface Props {
   id?: string;
 }
 const { id } = Astro.props;
+const T = t(langOf(Astro.url));
+const L = T.letter;
 ---
 <section class="band" id={id}><div class="wrap two">
   <div data-reveal>
-    <h2>Kính gửi <em>Quý khách hàng, Quý đối tác</em></h2>
-    <p class="lead">{site.name} xin gửi lời chào trân trọng và lời cảm ơn chân thành đến Quý khách hàng, Quý đối tác đã luôn tin tưởng và đồng hành cùng chúng tôi.</p>
-    <p>Chúng tôi cam kết không ngừng đổi mới, cải tiến công nghệ nhằm mang đến những giải pháp tối ưu, đáp ứng nhu cầu ngày càng cao của ngành nước nói riêng và ngành công nghiệp nói chung.</p>
-    <p class="slogan">{site.slogan}</p>
+    <h2>{L.greet} <em>{L.greetEm}</em></h2>
+    <p class="lead">{L.p1(T.site.name)}</p>
+    <p>{L.p2}</p>
+    <p class="slogan">{T.site.slogan}</p>
     <dl class="info">
-      <div><dt>Tên quốc tế</dt><dd>{site.intlName}</dd></div>
-      <div><dt>Mã số thuế</dt><dd>{site.taxId}</dd></div>
-      <div><dt>Trụ sở</dt><dd>{site.headOffice}</dd></div>
-      <div><dt>Văn phòng giao dịch</dt><dd>{site.tradingOffice}</dd></div>
+      <div><dt>{L.intlName}</dt><dd>{site.intlName}</dd></div>
+      <div><dt>{L.taxId}</dt><dd>{site.taxId}</dd></div>
+      <div><dt>{L.head}</dt><dd>{T.site.headOffice}</dd></div>
+      <div><dt>{L.trading}</dt><dd>{T.site.tradingOffice}</dd></div>
     </dl>
   </div>
   <div class="photos" data-reveal>
-    <Image class="wave" src={office} alt="Văn phòng HANAM" widths={[480, 720, 1000]} sizes="(max-width:860px) 92vw, 560px" />
-    <Image src={meeting} alt="Đội ngũ HANAM làm việc cùng đối tác" widths={[320, 560]} sizes="(max-width:860px) 60vw, 320px" />
+    <Image class="wave" src={office} alt={L.altOffice} widths={[480, 720, 1000]} sizes="(max-width:860px) 92vw, 560px" />
+    <Image src={meeting} alt={L.altMeeting} widths={[320, 560]} sizes="(max-width:860px) 60vw, 320px" />
   </div>
 </div></section>
 

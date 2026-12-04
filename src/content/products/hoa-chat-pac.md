@@ -15,4 +15,19 @@ specs:
     value: "Bao 25kg"
   - label: "Xuất xứ"
     value: "Trung Quốc, Việt Nam"
+en:
+  slug: "pac-coagulant"
+  name: "PAC Coagulant"
+  summary: "Fine, pale-yellow powder for water clarification."
+  specs:
+    - label: "Chemical name"
+      value: "Poly aluminum chloride"
+    - label: "Formula"
+      value: "[Al₂(OH)ₙCl₆₋ₙ]ₘ"
+    - label: "Application"
+      value: "Drinking water treatment, clarification"
+    - label: "Packaging"
+      value: "25 kg bag"
+    - label: "Origin"
+      value: "China, Vietnam"
 ---

@@ -2,48 +2,50 @@
 // Danh mục sản phẩm (Bermad "product finder"): cột trái = ô tìm + danh sách nhóm (link thật tới trang nhóm, có số lượng)
 // + hộp tư vấn; cột phải = số kết quả + lưới thẻ. Ô tìm lọc ngay trên trang (bỏ dấu tiếng Việt); không JS vẫn đủ danh sách.
 import ProductCard from '@/components/ui/ProductCard.astro';
-import { getCategories, getProducts, categoryUrl, type Product } from '@/lib/catalog';
+import { getCatalog, type Prod } from '@/lib/catalog';
 import { site } from '@/config/site';
+import { langOf, t, href } from '@/i18n';
 interface Props {
-  items: Product[];
+  items: Prod[];
   /** id nhóm đang xem; bỏ trống = "Tất cả sản phẩm". */
   current?: string;
 }
 const { items, current } = Astro.props;
-const all = await getProducts();
-const cats = await getCategories();
-const catName = new Map(cats.map((c) => [c.id, c.data.name]));
-const count = (id: string) => all.filter((p) => p.data.category.id === id).length;
+const lang = langOf(Astro.url);
+const T = t(lang);
+const B = T.browser;
+const { products: all, cats } = await getCatalog(lang);
+const count = (id: string) => all.filter((p) => p.cat.id === id).length;
 const hot = site.hotlines[0];
 ---
 <div class="pb">
   <aside class="pb__side">
     <label class="search">
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <span class="sr">Tìm sản phẩm</span>
-      <input type="search" class="pb__q" placeholder="Tìm sản phẩm, thương hiệu…" autocomplete="off" />
+      <span class="sr">{B.search}</span>
+      <input type="search" class="pb__q" placeholder={B.placeholder} autocomplete="off" />
     </label>
-    <nav class="pb__cats" aria-label="Nhóm sản phẩm">
-      <h2>Nhóm sản phẩm</h2>
+    <nav class="pb__cats" aria-label={B.groups}>
+      <h2>{B.groups}</h2>
       <ul>
-        <li><a href="/san-pham" aria-current={!current ? 'page' : undefined}>Tất cả sản phẩm<span>{all.length}</span></a></li>
+        <li><a href={href(lang, 'products')} aria-current={!current ? 'page' : undefined}>{B.all}<span>{all.length}</span></a></li>
         {cats.map((c) => (
-          <li><a href={categoryUrl(c.id)} aria-current={current === c.id ? 'page' : undefined}><svg class="i" aria-hidden="true"><use href={`#${c.data.icon}`}/></svg>{c.data.name}<span>{count(c.id)}</span></a></li>
+          <li><a href={c.url} aria-current={current === c.id ? 'page' : undefined}><svg class="i" aria-hidden="true"><use href={`#${c.icon}`}/></svg>{c.name}<span>{count(c.id)}</span></a></li>
         ))}
       </ul>
     </nav>
     <div class="pb__help">
-      <p>Chưa tìm thấy sản phẩm phù hợp?</p>
-      <a class="more" href={`tel:${hot.tel}`}>Gọi tư vấn {hot.label}<svg class="i" aria-hidden="true"><use href="#next"/></svg></a>
+      <p>{B.help}</p>
+      <a class="more" href={`tel:${hot.tel}`}>{T.common.callAdvice(hot.label)}<svg class="i" aria-hidden="true"><use href="#next"/></svg></a>
     </div>
   </aside>
 
   <div class="pb__main">
-    <p class="pb__found" aria-live="polite">Hiển thị <b>{items.length}</b> sản phẩm</p>
+    <p class="pb__found" aria-live="polite">{B.foundPre} <b>{items.length}</b> {B.foundPost}</p>
     <div class="pb__grid">
-      {items.map((p) => <ProductCard product={p} category={current ? undefined : catName.get(p.data.category.id)} />)}
+      {items.map((p) => <ProductCard product={p} showCat={!current} />)}
     </div>
-    <p class="pb__empty" hidden>Không tìm thấy sản phẩm phù hợp. Gọi {hot.label} để được tư vấn trực tiếp.</p>
+    <p class="pb__empty" hidden>{B.empty(hot.label)}</p>
   </div>
 </div>
 

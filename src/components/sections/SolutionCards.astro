@@ -2,21 +2,24 @@
 // Thẻ giải pháp (Aquatech "Sustainable Solutions" / trang Industries): ảnh bo mềm, mép dưới lượn sóng ·
 // tên nét mảnh · mô tả · "Tìm hiểu thêm ›". Không nền thẻ để dùng được trên nền trắng lẫn nền xanh nhạt.
 import { Image } from 'astro:assets';
-import { getSolutions, solutionUrl, type Solution } from '@/lib/catalog';
+import { getCatalog, type Sol } from '@/lib/catalog';
+import { langOf, t } from '@/i18n';
 interface Props {
-  items?: Solution[];
+  items?: Sol[];
 }
-const sols = Astro.props.items ?? (await getSolutions());
+const lang = langOf(Astro.url);
+const T = t(lang);
+const sols = Astro.props.items ?? (await getCatalog(lang)).sols;
 ---
 <div class:list={['sols', { 'two-up': sols.length === 2 || sols.length === 4 }]}>
   {sols.map((s) => (
-    <a class="sol" href={solutionUrl(s.id)} data-reveal>
+    <a class="sol" href={s.url} data-reveal>
       <span class="sol__im wave">
-        <Image src={s.data.image} alt="" widths={[400, 640, 900]} sizes="(max-width:860px) 92vw, 400px" />
+        <Image src={s.image} alt="" widths={[400, 640, 900]} sizes="(max-width:860px) 92vw, 400px" />
       </span>
-      <h3>{s.data.name}</h3>
-      <p>{s.data.short}</p>
-      <span class="more">Tìm hiểu thêm<svg class="i" aria-hidden="true"><use href="#next"/></svg></span>
+      <h3>{s.name}</h3>
+      <p>{s.short}</p>
+      <span class="more">{T.common.learnMore}<svg class="i" aria-hidden="true"><use href="#next"/></svg></span>
     </a>
   ))}
 </div>

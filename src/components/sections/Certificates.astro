@@ -1,19 +1,17 @@
 ---
 // Chứng nhận & hồ sơ pháp lý, bấm để xem lớn (cần <Lightbox /> trên trang).
-import { getCollection } from 'astro:content';
 import { Image, getImage } from 'astro:assets';
+import { getCatalog } from '@/lib/catalog';
+import { langOf } from '@/i18n';
 const certs = await Promise.all(
-  (await getCollection('certificates')).sort((a, b) => a.data.order - b.data.order).map(async (c) => ({
-    ...c,
-    full: (await getImage({ src: c.data.image, width: 990 })).src,
-  })),
+  (await getCatalog(langOf(Astro.url))).certs.map(async (c) => ({ ...c, full: (await getImage({ src: c.image, width: 990 })).src })),
 );
 ---
 <div class="certs">
   {certs.map((c) => (
-    <button type="button" data-lb="certs" data-full={c.full} data-cap={c.data.name}>
-      <Image src={c.data.image} alt={c.data.name} widths={[300, 500]} sizes="(max-width:760px) 44vw, 280px" />
-      {c.data.name}
+    <button type="button" data-lb="certs" data-full={c.full} data-cap={c.name}>
+      <Image src={c.image} alt={c.name} widths={[300, 500]} sizes="(max-width:760px) 44vw, 280px" />
+      {c.name}
     </button>
   ))}
 </div>

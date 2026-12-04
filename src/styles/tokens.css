@@ -44,9 +44,16 @@
   --z-modal: 100;
   --z-skip: 200;
   --hd-h: 84px;
+  /* dải thông tin trên đầu (chỉ desktop, trôi đi khi cuộn) */
+  --tb-h: 0px;
   --ease: cubic-bezier(0.2, 0, 0, 1);
   --hover: light-dark(#f3f7fe, #142748);
   interpolate-size: allow-keywords;
+}
+@media (min-width: 1025px) {
+  :root {
+    --tb-h: 36px;
+  }
 }
 @media (max-width: 600px) {
   :root {

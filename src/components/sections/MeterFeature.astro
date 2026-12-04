@@ -3,21 +3,18 @@
 import { Image } from 'astro:assets';
 import smart from '@/assets/img/smart.jpg';
 import { site } from '@/config/site';
-const specs = [
-  ['Thương hiệu', 'DAEHAN (Hàn Quốc)'],
-  ['Dân dụng', 'HAN Type 15–50mm'],
-  ['Công nghiệp', 'Type 40–300mm, mặt bích'],
-  ['Đo từ xa', 'Đọc chỉ số qua mạng không dây, quản lý tập trung'],
-];
+import { langOf, t } from '@/i18n';
+const M = t(langOf(Astro.url)).meter;
+const hot = site.hotlines[0];
 ---
 <section class="band"><div class="wrap two center-y">
   <div>
-    <h2><em>Đồng hồ DAEHAN</em> &amp; giải pháp đo từ xa</h2>
-    <p class="lead">Đồng hồ nước điện tử không từ tính, từ dân dụng đến công nghiệp, kèm giải pháp đồng hồ thông minh đọc chỉ số từ xa và phần mềm quản lý.</p>
-    <table class="specs"><tbody>{specs.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody></table>
-    <a class="btn pri" href={`tel:${site.hotlines[0].tel}`}><svg class="i" aria-hidden="true"><use href="#phone"/></svg>Tư vấn {site.hotlines[0].label}</a>
+    <h2><em>{M.title}</em> {M.titleRest}</h2>
+    <p class="lead">{M.lead}</p>
+    <table class="specs"><tbody>{M.specs.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody></table>
+    <a class="btn pri" href={`tel:${hot.tel}`}><svg class="i" aria-hidden="true"><use href="#phone"/></svg>{M.cta(hot.label)}</a>
   </div>
-  <div class="feature-img"><Image src={smart} alt="Sơ đồ giải pháp đồng hồ thông minh đo từ xa" widths={[480, 700]} sizes="(max-width:860px) 92vw, 560px" /></div>
+  <div class="feature-img"><Image src={smart} alt={M.alt} widths={[480, 700]} sizes="(max-width:860px) 92vw, 560px" /></div>
 </div></section>
 
 <style>

@@ -1,0 +1,24 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/ui/PageHead.astro';
+import SectionHead from '@/components/ui/SectionHead.astro';
+import SolutionCards from '@/components/sections/SolutionCards.astro';
+import Process from '@/components/sections/Process.astro';
+import { breadcrumbLd } from '@/lib/catalog';
+import { langOf, t, href } from '@/i18n';
+import banner from '@/assets/img/w7.jpg';
+const lang = langOf(Astro.url);
+const T = t(lang);
+const S = T.solutionsPage;
+---
+<Base title={S.title} description={S.lead} jsonLd={[breadcrumbLd(Astro.site!, [[T.common.home, href(lang, 'home')], [S.title, href(lang, 'solutions')]])]}>
+  <PageHead title={S.title} lead={S.lead} image={banner} />
+  <section class="band"><div class="wrap">
+    <SectionHead pre={T.home.solPre} title={T.home.solTitle} />
+    <SolutionCards />
+  </div></section>
+  <section class="band tint"><div class="wrap">
+    <SectionHead pre={S.procPre} title={S.procTitle} lead={S.procLead} />
+    <Process />
+  </div></section>
+</Base>

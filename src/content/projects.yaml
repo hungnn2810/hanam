@@ -5,98 +5,138 @@
   group: Xưởng sản xuất
   image: ../assets/img/p1.jpg
   caption: Chế tạo bồn chứa inox
+  en:
+    caption: "Fabricating stainless steel tanks"
 - id: xuong-2
   order: 20
   group: Xưởng sản xuất
   image: ../assets/img/p2.jpg
   caption: Gia công bồn bể tại xưởng
+  en:
+    caption: "Tank fabrication at our workshop"
 - id: xuong-3
   order: 30
   group: Xưởng sản xuất
   image: ../assets/img/p3.jpg
   caption: Ống thép đường kính lớn
+  en:
+    caption: "Large-diameter steel pipe"
 - id: lap-dat-1
   order: 40
   group: Lắp đặt
   image: ../assets/img/p4.jpg
   caption: Vận chuyển bồn bể đến công trình
+  en:
+    caption: "Transporting tanks to the job site"
 - id: lap-dat-2
   order: 50
   group: Lắp đặt
   image: ../assets/img/p5.jpg
   caption: Cẩu lắp bồn tại công trình
+  en:
+    caption: "Craning a tank into place on site"
 - id: lap-dat-3
   order: 60
   group: Lắp đặt
   image: ../assets/img/p6.jpg
   caption: Lắp đặt silo, tháp xử lý
+  en:
+    caption: "Installing silos and treatment towers"
 - id: lap-dat-4
   order: 70
   group: Lắp đặt
   image: ../assets/img/p7.jpg
   caption: Bể chứa thép tráng men
+  en:
+    caption: "Glass-fused-to-steel storage tank"
 - id: lap-dat-5
   order: 80
   group: Lắp đặt
   image: ../assets/img/p8.jpg
   caption: Thi công tuyến ống
+  en:
+    caption: "Pipeline construction"
 - id: nha-may-1
   order: 90
   group: Nhà máy nước
   image: ../assets/img/w1.jpg
   caption: Nhà máy nước hoàn thành
+  en:
+    caption: "Completed water treatment plant"
 - id: nha-may-2
   order: 100
   group: Nhà máy nước
   image: ../assets/img/w2.jpg
   caption: Hệ thống định lượng hóa chất
+  en:
+    caption: "Chemical dosing system"
 - id: nha-may-3
   order: 110
   group: Nhà máy nước
   image: ../assets/img/w3.jpg
   caption: Trạm bơm cấp nước
+  en:
+    caption: "Water supply pumping station"
 - id: nha-may-4
   order: 120
   group: Nhà máy nước
   image: ../assets/img/w4.jpg
   caption: Tủ điện điều khiển
+  en:
+    caption: "Control panel"
 - id: nha-may-5
   order: 130
   group: Nhà máy nước
   image: ../assets/img/w5.jpg
   caption: Bơm định lượng
+  en:
+    caption: "Dosing pumps"
 - id: nha-may-6
   order: 140
   group: Nhà máy nước
   image: ../assets/img/w8.jpg
   caption: Bể lắng ly tâm
+  en:
+    caption: "Circular clarifier"
 - id: nha-may-7
   order: 150
   group: Nhà máy nước
   image: ../assets/img/scada.jpg
   caption: SCADA giám sát, điều khiển nhà máy
+  en:
+    caption: "Plant-wide SCADA monitoring and control"
 - id: nuoc-thai-1
   order: 160
   group: Xử lý nước thải
   image: ../assets/img/m1.jpg
   caption: Bể thép tráng men
+  en:
+    caption: "Glass-fused-to-steel tank"
 - id: nuoc-thai-2
   order: 170
   group: Xử lý nước thải
   image: ../assets/img/m2.jpg
   caption: Modul xử lý nước thải composite
+  en:
+    caption: "Composite wastewater treatment module"
 - id: nuoc-thai-3
   order: 180
   group: Xử lý nước thải
   image: ../assets/img/m5.jpg
   caption: Modul xử lý nước thải hợp khối
+  en:
+    caption: "Packaged wastewater treatment module"
 - id: nuoc-thai-4
   order: 190
   group: Xử lý nước thải
   image: ../assets/img/m6.jpg
   caption: Cấu tạo modul xử lý
+  en:
+    caption: "Inside a treatment module"
 - id: nuoc-thai-5
   order: 200
   group: Xử lý nước thải
   image: ../assets/img/w7.jpg
   caption: Hệ thống lọc áp lực
+  en:
+    caption: "Pressure filtration system"

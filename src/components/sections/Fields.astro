@@ -3,18 +3,17 @@ import { Image } from 'astro:assets';
 import SectionHead from '@/components/ui/SectionHead.astro';
 import p5 from '@/assets/img/p5.jpg';
 import labChem from '@/assets/img/lab-chem.jpg';
-const fields = [
-  { img: p5, alt: 'Thi công lắp đặt bồn chứa', title: 'Sản xuất và thi công xây lắp', items: ['Sản xuất thiết bị ngành nước', 'Thiết kế, sản xuất nội thất phòng thí nghiệm, phòng làm việc và kho hóa chất', 'Sản xuất thang máng cáp điện, vỏ tủ điện', 'Thi công xây dựng, lắp đặt hệ thống xử lý nước cấp, nước thải dân dụng và công nghiệp'] },
-  { img: labChem, alt: 'Hóa chất và dụng cụ phòng thí nghiệm', title: 'Kinh doanh sản phẩm và thiết bị', items: ['Đồng hồ đo lưu lượng nước sạch', 'Van công nghiệp', 'Hóa chất công nghiệp & hóa chất thí nghiệm', 'Thiết bị & dụng cụ đo phòng thí nghiệm, phòng hóa chất', 'Vật tư & thiết bị ngành nước, ngành điện & tự động hóa'] },
-];
+import { langOf, t } from '@/i18n';
+const F = t(langOf(Astro.url)).fields;
+const imgs = [p5, labChem];
 const { id } = Astro.props as { id?: string };
 ---
 <section class="band" id={id}><div class="wrap">
-  <SectionHead pre="Lĩnh vực" title="hoạt động" />
+  <SectionHead pre={F.pre} title={F.title} />
   <div class="fields">
-    {fields.map((f) => (
+    {F.items.map((f, i) => (
       <div class="field" data-reveal>
-        <Image class="wave" src={f.img} alt={f.alt} widths={[480, 720]} sizes="(max-width:860px) 92vw, 580px" />
+        <Image class="wave" src={imgs[i]} alt={f.alt} widths={[480, 720]} sizes="(max-width:860px) 92vw, 580px" />
         <h3>{f.title}</h3>
         <ul class="ticks">{f.items.map((x) => <li>{x}</li>)}</ul>
       </div>

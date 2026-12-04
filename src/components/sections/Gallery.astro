@@ -2,30 +2,32 @@
 // Thẻ công trình (Aquatech "Our Work"): thẻ trắng bóng mềm, ảnh mép dưới lượn sóng, nhãn nhóm + chú thích.
 // Bấm ảnh để xem lớn (cần <Lightbox /> trên trang). filter = hàng chip lọc theo nhóm + đếm số công trình.
 import { Image, getImage } from 'astro:assets';
-import type { Project } from '@/lib/catalog';
+import type { Proj } from '@/lib/catalog';
+import { langOf, t } from '@/i18n';
 interface Props {
-  items: Project[];
+  items: Proj[];
   filter?: boolean;
 }
 const { items, filter = false } = Astro.props;
-const groups = [...new Set(items.map((i) => i.data.group))];
-const list = await Promise.all(items.map(async (i) => ({ ...i, full: (await getImage({ src: i.data.image, width: 1400 })).src })));
+const G = t(langOf(Astro.url)).gallery;
+const groups = [...new Map(items.map((i) => [i.group, i.groupLabel])).entries()];
+const list = await Promise.all(items.map(async (i) => ({ ...i, full: (await getImage({ src: i.image, width: 1400 })).src })));
 ---
 <div class="gwrap">
   {filter && groups.length > 1 && (
-    <div class="chips filter" role="group" aria-label="Lọc ảnh công trình">
-      <button type="button" class="on" data-g="" aria-pressed="true">Tất cả</button>
-      {groups.map((g) => <button type="button" data-g={g} aria-pressed="false">{g}</button>)}
+    <div class="chips filter" role="group" aria-label={G.filter}>
+      <button type="button" class="on" data-g="" aria-pressed="true">{G.all}</button>
+      {groups.map(([g, label]) => <button type="button" data-g={g} aria-pressed="false">{label}</button>)}
     </div>
   )}
-  {filter && <p class="count" aria-live="polite" data-reveal>Hiển thị {items.length} công trình</p>}
+  {filter && <p class="count" aria-live="polite" data-reveal data-tpl={G.count}>{G.count.replace('{n}', String(items.length))}</p>}
   <div class="gal">
     {list.map((i) => (
-      <figure class="pj" data-group={i.data.group} data-reveal>
-        <button type="button" class="wave" data-lb="gal" data-full={i.full} data-cap={i.data.caption} aria-label={`Xem lớn: ${i.data.caption}`}>
-          <Image src={i.data.image} alt={i.data.caption} widths={[400, 640]} sizes="(max-width:860px) 92vw, 400px" />
+      <figure class="pj" data-group={i.group} data-reveal>
+        <button type="button" class="wave" data-lb="gal" data-full={i.full} data-cap={i.caption} aria-label={G.zoom(i.caption)}>
+          <Image src={i.image} alt={i.caption} widths={[400, 640]} sizes="(max-width:860px) 92vw, 400px" />
         </button>
-        <figcaption><span class="tag soft">{i.data.group}</span>{i.data.caption}</figcaption>
+        <figcaption><span class="tag soft">{i.groupLabel}</span>{i.caption}</figcaption>
       </figure>
     ))}
   </div>
@@ -47,7 +49,7 @@ const list = await Promise.all(items.map(async (i) => ({ ...i, full: (await getI
         f.hidden = !!t.dataset.g && f.dataset.group !== t.dataset.g;
         if (!f.hidden) n++;
       });
-      if (count) count.textContent = `Hiển thị ${n} công trình`;
+      if (count) count.textContent = (count as HTMLElement).dataset.tpl!.replace("{n}", String(n));
     });
   });
 </script>

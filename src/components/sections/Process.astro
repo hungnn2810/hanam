@@ -1,16 +1,11 @@
 ---
 // Quy trình triển khai chung, bám theo sơ đồ tổ chức (Phòng kỹ thuật → Xưởng cơ khí → Đội thi công → Đội bảo hành).
-const steps = [
-  ['Khảo sát', 'Phòng Dự án – Kinh doanh và Phòng Kỹ thuật khảo sát hiện trạng, nhu cầu.'],
-  ['Thiết kế', 'Đề xuất giải pháp, bản vẽ và danh mục thiết bị phù hợp.'],
-  ['Chế tạo', 'Xưởng cơ khí chế tạo bồn bể, kết cấu, tủ điện; chuẩn bị vật tư.'],
-  ['Lắp đặt', 'Đội thi công lắp đặt, chạy thử và bàn giao tại công trình.'],
-  ['Bảo hành', 'Đội bảo hành – bảo trì theo dõi, hỗ trợ trong quá trình vận hành.'],
-];
+import { langOf, t } from '@/i18n';
+const steps = t(langOf(Astro.url)).process;
 ---
 <ol class="steps">
-  {steps.map(([t, d], i) => (
-    <li data-reveal><span class="n">{String(i + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{d}</p></li>
+  {steps.map(([title, desc], i) => (
+    <li data-reveal><span class="n">{String(i + 1).padStart(2, '0')}</span><h3>{title}</h3><p>{desc}</p></li>
   ))}
 </ol>
 

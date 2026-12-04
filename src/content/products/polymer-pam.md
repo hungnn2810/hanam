@@ -16,4 +16,19 @@ specs:
     value: "25kg/bao"
   - label: "Xuất xứ"
     value: "Anh"
+en:
+  slug: "pam-polymer-flocculant"
+  name: "PAM Polymer Flocculant"
+  summary: "Fine, free-flowing white granules."
+  specs:
+    - label: "Chemical name"
+      value: "Polyacrylamide"
+    - label: "Formula"
+      value: "[-CH₂CHCONH₂-]"
+    - label: "Molecular weight"
+      value: "22 million"
+    - label: "Packaging"
+      value: "25 kg bag"
+    - label: "Origin"
+      value: "United Kingdom"
 ---

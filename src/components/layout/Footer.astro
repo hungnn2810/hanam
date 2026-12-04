@@ -3,24 +3,23 @@
 // Dưới cùng: dòng pháp lý (tên công ty, MST, người đại diện, trụ sở) + bản quyền.
 import { Image } from 'astro:assets';
 import logo from '@/assets/img/logo.png';
-import { site, offices } from '@/config/site';
-import { getCategories, getSolutions, categoryUrl, solutionUrl } from '@/lib/catalog';
-const cats = await getCategories();
-const sols = await getSolutions();
+import { site } from '@/config/site';
+import { getCatalog } from '@/lib/catalog';
+import { langOf, t, href, offices } from '@/i18n';
+const lang = langOf(Astro.url);
+const T = t(lang);
+const F = T.footer;
+const { cats, sols } = await getCatalog(lang);
 const year = new Date().getFullYear();
 
 const cols = [
-  { title: 'Sản phẩm', links: [...cats.map((c) => ({ href: categoryUrl(c.id), label: c.data.name })), { href: '/san-pham', label: 'Tất cả sản phẩm' }] },
-  { title: 'Giải pháp', links: [...sols.map((s) => ({ href: solutionUrl(s.id), label: s.data.name })), { href: '/du-an', label: 'Dự án đã thực hiện' }] },
+  { title: F.products, links: [...cats.map((c) => ({ href: c.url, label: c.name })), { href: href(lang, 'products'), label: F.allProducts }] },
+  { title: F.solutions, links: [...sols.map((s) => ({ href: s.url, label: s.name })), { href: href(lang, 'projects'), label: F.projectsDone }] },
   {
-    title: 'Về HANAM',
+    title: F.about,
     links: [
-      { href: '/gioi-thieu', label: 'Giới thiệu' },
-      { href: '/gioi-thieu#dinh-huong', label: 'Tầm nhìn & giá trị' },
-      { href: '/gioi-thieu#to-chuc', label: 'Sơ đồ tổ chức' },
-      { href: '/gioi-thieu#chung-nhan', label: 'Chứng nhận' },
-      { href: '/gioi-thieu#doi-tac', label: 'Đối tác' },
-      { href: '/lien-he', label: 'Liên hệ' },
+      ...F.aboutLinks.map(([hash, label]) => ({ href: href(lang, 'about', hash || undefined), label })),
+      { href: href(lang, 'contact'), label: T.nav.contact },
     ],
   },
 ];
@@ -28,18 +27,18 @@ const cols = [
 <footer class="foot">
   <div class="foot-in">
     <div class="foot-brand">
-      <a class="foot-logo" href="/" aria-label="HANAM – Trang chủ"><Image src={logo} alt="HANAM Since 2010" height={56} densities={[1, 2]} /></a>
-      <p>Thiết bị ngành nước, phòng thí nghiệm, hóa chất và giải pháp thi công trọn gói từ năm {site.foundingYear}.</p>
-      <a class="tag soft" href="/gioi-thieu#chung-nhan">ISO 9001 · 14001 · 45001</a>
+      <a class="foot-logo" href={href(lang, 'home')} aria-label={T.common.homeAria}><Image src={logo} alt="HANAM Since 2010" height={56} densities={[1, 2]} /></a>
+      <p>{F.brand(site.foundingYear)}</p>
+      <a class="tag soft" href={href(lang, 'about', 'chung-nhan')}>ISO 9001 · 14001 · 45001</a>
     </div>
 
     <div class="foot-contact">
-      <h2>Liên hệ</h2>
+      <h2>{F.contact}</h2>
       <ul>
         <li class="tels"><svg class="i" aria-hidden="true"><use href="#phone"/></svg><span>{site.hotlines.map((h) => <a href={`tel:${h.tel}`}>{h.label}</a>)}</span></li>
         <li><svg class="i" aria-hidden="true"><use href="#mail"/></svg><a href={`mailto:${site.email}`}>{site.emailLabel}</a></li>
-        {site.zalo && <li><span class="zl" aria-hidden="true">Z</span><a href={site.zalo} target="_blank" rel="noopener">Chat Zalo</a></li>}
-        {offices.map((o) => <li><svg class="i" aria-hidden="true"><use href="#pin"/></svg><span><b>{o.label}</b><br>{o.address}</span></li>)}
+        {site.zalo && <li><span class="zl" aria-hidden="true">Z</span><a href={site.zalo} target="_blank" rel="noopener">{T.common.chatZalo}</a></li>}
+        {offices(lang).map((o) => <li><svg class="i" aria-hidden="true"><use href="#pin"/></svg><span><b>{o.label}</b><br>{o.address}</span></li>)}
       </ul>
     </div>
 
@@ -55,13 +54,14 @@ const cols = [
 
   <div class="foot-legal">
     <address>
-      <strong>{site.name.toUpperCase()}</strong> · MST {site.taxId} · Người đại diện: {site.legalRep} · Trụ sở: {site.headOffice}
+      <strong>{T.site.name.toUpperCase()}</strong>
+      {F.taxId} {site.taxId} · {F.legalRep}: {site.legalRep} · {F.headOffice}: {T.site.headOffice}
     </address>
-    <span>© {year} HANAM. Bảo lưu mọi quyền.</span>
+    <span>{F.rights(year)}</span>
   </div>
 </footer>
 
-{site.zalo && <div class="float"><a class="za" href={site.zalo} target="_blank" rel="noopener" aria-label="Chat Zalo">Zalo</a></div>}
+{site.zalo && <div class="float"><a class="za" href={site.zalo} target="_blank" rel="noopener" aria-label={T.common.chatZalo}>Zalo</a></div>}
 
 <style>
   .foot {
@@ -209,6 +209,7 @@ const cols = [
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
+    align-items: flex-end; /* bản quyền ngang dòng cuối (MST · địa chỉ), không ngang tên công ty */
     gap: 8px 32px;
     max-width: var(--max);
     margin: 0 auto;
@@ -221,7 +222,10 @@ const cols = [
     font-style: normal;
     max-width: 90ch;
   }
+  /* dòng 1: tên công ty; dòng 2: MST · người đại diện · trụ sở */
   .foot-legal strong {
+    display: block;
+    margin-bottom: 4px;
     color: var(--ink);
     font-weight: 600;
   }

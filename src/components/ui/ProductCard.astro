@@ -2,24 +2,26 @@
 // Thẻ sản phẩm (Aquatech "news card"): thẻ trắng bóng mềm · ảnh sản phẩm trên nền xanh nhạt, mép dưới lượn sóng ·
 // nhãn nhóm/thương hiệu · tên · mô tả 2 dòng · "Xem chi tiết ›".
 import { Image } from 'astro:assets';
-import { productUrl, type Product } from '@/lib/catalog';
+import type { Prod } from '@/lib/catalog';
+import { langOf, t } from '@/i18n';
 interface Props {
-  product: Product;
-  category?: string;
+  product: Prod;
+  /** Hiện tên nhóm thay cho thương hiệu (trang "Tất cả sản phẩm"). */
+  showCat?: boolean;
 }
-const { product: p, category } = Astro.props;
-const brand = p.data.specs.find((s) => s.label === 'Thương hiệu')?.value;
-const label = category ?? brand;
+const { product: p, showCat = false } = Astro.props;
+const T = t(langOf(Astro.url));
+const label = showCat ? p.cat.name : p.brand;
 ---
-<a class="card pc" href={productUrl(p)} data-cat={p.data.category.id} data-q={`${p.data.name} ${p.data.summary} ${brand ?? ''}`.toLowerCase()}>
-  <div class:list={['im wave', { cov: p.data.cover }]}>
-    <Image src={p.data.image} alt="" widths={[300, 500]} sizes="(max-width:600px) 46vw, 300px" />
+<a class="card pc" href={p.url} data-cat={p.cat.id} data-q={`${p.name} ${p.summary} ${p.brand ?? ''}`.toLowerCase()}>
+  <div class:list={['im wave', { cov: p.cover }]}>
+    <Image src={p.image} alt="" widths={[300, 500]} sizes="(max-width:600px) 46vw, 300px" />
   </div>
   <div class="b">
     {label && <span class="tag soft">{label}</span>}
-    <h3>{p.data.name}</h3>
-    <p>{p.data.summary}</p>
-    <span class="more">Xem chi tiết<svg class="i" aria-hidden="true"><use href="#next"/></svg></span>
+    <h3>{p.name}</h3>
+    <p>{p.summary}</p>
+    <span class="more">{T.common.viewDetails}<svg class="i" aria-hidden="true"><use href="#next"/></svg></span>
   </div>
 </a>
 
@@ -59,6 +61,9 @@ const label = category ?? brand;
     margin-bottom: 12px;
   }
   .pc h3 {
+    /* thẻ hẹp (2 cột ở 375px): từ dài như "Spectrophotometer" được ngắt có gạch nối thay vì bị cắt */
+    hyphens: auto;
+    overflow-wrap: break-word;
     transition: color 0.2s;
   }
   .pc:hover h3 {

@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import { langOf, t } from '@/i18n';
 
 // Logo đối tác: mỗi file trong assets/img/partners/ là một logo (SVG ưu tiên, hoặc PNG/WebP nền trong suốt).
 // Thứ tự hiển thị và tên (alt) khai báo ở đây; thêm đối tác = thêm file + thêm dòng.
@@ -8,6 +9,7 @@ import { Image } from 'astro:assets';
 // PNG từ website chính thức – vitrichem, sawavico, cap-nuoc-phu-tho, quawaco, abo (abovalve.com, mẫu mới có chữ "valve").
 // Còn lại (daehan, vietchem, bkv, system, etd, phuc-an, doi-tac-01) trích ảnh gốc trong hồ sơ năng lực PDF,
 // đã xoá nền trắng – thay bằng file gốc khi khách gửi.
+const P = t(langOf(Astro.url)).partners;
 const logoFiles = import.meta.glob<{ default: ImageMetadata }>('@/assets/img/partners/*.{svg,png,webp}', { eager: true });
 const bySlug = new Map(Object.entries(logoFiles).map(([p, m]) => [p.split('/').pop()!.replace(/\.\w+$/, ''), m.default]));
 const partnerList: [file: string, name: string][] = [
@@ -16,7 +18,7 @@ const partnerList: [file: string, name: string][] = [
   ['vietchem', 'Vietchem'], ['abo', 'ABO'], ['bkv', 'BKV'], ['quawaco', 'Quawaco'],
   ['cap-nuoc-phu-tho', 'Cấp nước Phú Thọ'], ['sawavico', 'Sawavico'], ['system', 'System'], ['etd', 'ETD'],
   // TODO(khách xác nhận): tên đối tác của logo vuông vàng (đầu tiên trong ảnh gốc).
-  ['phuc-an', 'Phúc An'], ['doi-tac-01', 'Đối tác'],
+  ['phuc-an', 'Phúc An'], ['doi-tac-01', P.unnamed],
 ];
 /** Diện tích hiển thị mục tiêu của mỗi logo (px²). */
 const AREA = 150 * 40;
@@ -31,7 +33,7 @@ const logos = partnerList.map(([file, name]) => {
 ---
 <div class="marquee" data-loop style={`--n:${logos.length}`}>
   {[0, 1].map((copy) => (
-    <ul class="marquee-track" aria-hidden={copy === 1 ? 'true' : undefined} aria-label={copy === 0 ? 'Logo đối tác' : undefined}>
+    <ul class="marquee-track" aria-hidden={copy === 1 ? 'true' : undefined} aria-label={copy === 0 ? P.aria : undefined}>
       {logos.map((l) => (
         <li><Image src={l.src} alt={copy === 0 ? l.name : ''} height={l.h} densities={[1, 2]} loading="eager" style={`--h:${l.h}px`} /></li>
       ))}

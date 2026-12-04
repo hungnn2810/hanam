@@ -1,51 +1,78 @@
 ---
-// Header (Aquatech): nền trắng dính đầu trang, logo trái · menu + số hotline + nút "Liên hệ" xanh logo bên phải.
+// Header (Aquatech): nền trắng dính đầu trang, logo trái · menu + nút "Liên hệ" xanh logo bên phải.
 // Mega menu (Bermad): panel trải ngang ngay dưới header – Sản phẩm = 5 cột (ảnh nhóm + sản phẩm), Giải pháp = 3 thẻ ảnh,
 // Giới thiệu = ảnh + danh sách mục. Mở khi bấm (không mở khi rê chuột – tránh mở nhầm), Esc để đóng.
 // Mobile (≤1024px): nút ☰ mở menu xổ xuống ngay dưới header, nhóm con dạng <details>.
+// Dải thông tin trên đầu (desktop ≥1025px, kiểu Aquatech/Bermad): 2 hotline + email bên trái, chọn ngôn ngữ bên phải;
+// nằm ngoài <header> nên trôi đi khi cuộn, chỉ thanh menu dính lại. Khi có dải này, header ẩn số hotline + nút EN tròn.
+// Nút ngôn ngữ tròn (EN / VI) chỉ còn trên tablet/mobile; dẫn sang đúng trang tương ứng (`alt`, do Base truyền vào).
 import { Image } from 'astro:assets';
 import logo from '@/assets/img/logo.png';
 import office from '@/assets/img/office.jpg';
 import { nav, site } from '@/config/site';
-import { getCategories, getProducts, getSolutions, categoryUrl, productUrl, solutionUrl } from '@/lib/catalog';
+import { getCatalog } from '@/lib/catalog';
+import { langOf, t, href, locale, langs, type PageKey } from '@/i18n';
 
-const cats = await getCategories();
-const products = await getProducts();
-const sols = await getSolutions();
+interface Props {
+  /** Đường dẫn trang tương ứng ở ngôn ngữ kia. */
+  alt: string;
+}
+const { alt } = Astro.props;
+const lang = langOf(Astro.url);
+const other = lang === 'vi' ? 'en' : 'vi';
+const T = t(lang);
+const N = T.nav;
+const { cats, products, sols } = await getCatalog(lang);
 
-const about = [
-  { href: '/gioi-thieu#loi-ngo', label: 'Về HANAM', desc: 'Thư ngỏ và chặng đường từ năm 2010', icon: 'building' },
-  { href: '/gioi-thieu#dinh-huong', label: 'Tầm nhìn & giá trị', desc: 'Sứ mệnh, tầm nhìn, giá trị cốt lõi', icon: 'compass' },
-  { href: '/gioi-thieu#linh-vuc', label: 'Lĩnh vực hoạt động', desc: 'Thiết bị, hóa chất, thi công, cơ khí', icon: 'layers' },
-  { href: '/gioi-thieu#to-chuc', label: 'Sơ đồ tổ chức', desc: 'Ban lãnh đạo và các phòng ban', icon: 'tree' },
-  { href: '/gioi-thieu#chung-nhan', label: 'Chứng nhận & hồ sơ', desc: 'ISO, chứng chỉ năng lực xây dựng', icon: 'badge' },
-  { href: '/gioi-thieu#doi-tac', label: 'Đối tác tiêu biểu', desc: 'Khách hàng và nhà cung cấp', icon: 'handshake' },
-];
+const about = N.aboutItems.map((it) => ({ ...it, href: href(lang, 'about', it.hash) }));
 const catCols = cats.map((c) => {
-  const items = products.filter((p) => p.data.category.id === c.id);
+  const items = products.filter((p) => p.cat.id === c.id);
   return { c, items: items.slice(0, 4), more: Math.max(items.length - 4, 0), count: items.length };
 });
 
 // Danh sách đơn giản cho menu mobile.
 const mobileItems: Record<string, { items: { href: string; label: string }[]; all: { href: string; label: string } }> = {
-  about: { items: about, all: { href: '/gioi-thieu', label: 'Xem hồ sơ năng lực' } },
-  categories: { items: cats.map((c) => ({ href: categoryUrl(c.id), label: c.data.name })), all: { href: '/san-pham', label: 'Xem tất cả sản phẩm' } },
-  solutions: { items: sols.map((s) => ({ href: solutionUrl(s.id), label: s.data.name })), all: { href: '/du-an', label: 'Xem dự án đã thực hiện' } },
+  about: { items: about, all: { href: href(lang, 'about'), label: N.viewProfile } },
+  categories: { items: cats.map((c) => ({ href: c.url, label: c.name })), all: { href: href(lang, 'products'), label: N.allProducts } },
+  solutions: { items: sols.map((s) => ({ href: s.url, label: s.name })), all: { href: href(lang, 'projects'), label: N.viewProjects } },
 };
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const active = (href: string) => path === href || path.startsWith(href + '/');
-const current = (href: string) => (path === href ? 'page' : undefined);
-const menu = nav.filter((n) => n.href !== '/lien-he');
+const active = (h: string) => path === h || path.startsWith(h + '/');
+const current = (h: string) => (path === h ? 'page' : undefined);
+const items = nav.map((n) => ({ ...n, href: href(lang, n.key as PageKey), label: N[n.key] }));
+const menu = items.filter((n) => n.key !== 'contact');
+const contactHref = href(lang, 'contact');
 const hot = site.hotlines[0];
+const langName = { vi: 'Tiếng Việt', en: 'English' } as const;
 ---
+<div class="topbar">
+  <div class="topbar__in">
+    <ul class="topbar__contact" aria-label={N.topbar}>
+      <li>
+        <svg class="i" aria-hidden="true"><use href="#phone"/></svg>
+        {site.hotlines.map((h, i) => <>{i > 0 && <span class="topbar__sep" aria-hidden="true">·</span>}<a href={`tel:${h.tel}`}>{h.label}</a></>)}
+      </li>
+      <li><a href={`mailto:${site.email}`}><svg class="i" aria-hidden="true"><use href="#mail"/></svg>{site.emailLabel}</a></li>
+    </ul>
+    <nav class="topbar__lang" aria-label={N.language}>
+      <svg class="i" aria-hidden="true"><use href="#web"/></svg>
+      {langs.map((l, i) => <>
+        {i > 0 && <span class="topbar__bar" aria-hidden="true"></span>}
+        {l === lang
+          ? <span class="is-current" aria-current="true" lang={locale[l].html}>{langName[l]}</span>
+          : <a href={alt} hreflang={locale[l].hreflang} lang={locale[l].html}>{langName[l]}</a>}
+      </>)}
+    </nav>
+  </div>
+</div>
 <header class="site-header" id="hd">
   <div class="nav">
-    <a href="/" class="nav__logo" aria-label="HANAM – Trang chủ">
+    <a href={href(lang, 'home')} class="nav__logo" aria-label={T.common.homeAria}>
       <Image src={logo} alt="HANAM Since 2010" height={44} densities={[1, 2]} loading="eager" />
     </a>
 
-    <nav class="nav__links" aria-label="Menu chính">
+    <nav class="nav__links" aria-label={N.mainMenu}>
       <ul>
         {menu.map((n) => (
           <li>
@@ -60,21 +87,21 @@ const hot = site.hotlines[0];
                       <div class="mega-cats">
                         {catCols.map(({ c, items, more, count }) => (
                           <div class="mega-cat">
-                            <a class="mega-cat__head" href={categoryUrl(c.id)} aria-current={current(categoryUrl(c.id))}>
-                              <Image src={c.data.banner} alt="" widths={[220, 440]} sizes="200px" loading="lazy" />
-                              <span class="mega-cat__name">{c.data.name}</span>
-                              <span class="mega-cat__count">{count} sản phẩm</span>
+                            <a class="mega-cat__head" href={c.url} aria-current={current(c.url)}>
+                              <Image src={c.banner} alt="" widths={[220, 440]} sizes="200px" loading="lazy" />
+                              <span class="mega-cat__name">{c.name}</span>
+                              <span class="mega-cat__count">{T.common.products(count)}</span>
                             </a>
                             <ul>
-                              {items.map((p) => <li><a href={productUrl(p)} aria-current={current(productUrl(p))}>{p.data.name}</a></li>)}
-                              {more > 0 && <li><a class="mega-more" href={categoryUrl(c.id)}>+ {more} sản phẩm khác</a></li>}
+                              {items.map((p) => <li><a href={p.url} aria-current={current(p.url)}>{p.name}</a></li>)}
+                              {more > 0 && <li><a class="mega-more" href={c.url}>{N.moreProducts(more)}</a></li>}
                             </ul>
                           </div>
                         ))}
                       </div>
                       <div class="nav__panel-foot">
-                        <span>{products.length} sản phẩm · {cats.length} nhóm · tư vấn kỹ thuật miễn phí</span>
-                        <a class="arrow-link" href="/san-pham">Xem tất cả sản phẩm<svg class="i" aria-hidden="true"><use href="#next"/></svg></a>
+                        <span>{N.productsFoot(products.length, cats.length)}</span>
+                        <a class="arrow-link" href={href(lang, 'products')}>{N.allProducts}<svg class="i" aria-hidden="true"><use href="#next"/></svg></a>
                       </div>
                     </>
                   )}
@@ -82,26 +109,26 @@ const hot = site.hotlines[0];
                     <>
                       <div class="mega-sols">
                         {sols.map((s) => (
-                          <a class="mega-sol" href={solutionUrl(s.id)} aria-current={current(solutionUrl(s.id))}>
-                            <Image src={s.data.image} alt="" widths={[320, 640]} sizes="320px" loading="lazy" />
-                            <span class="mega-sol__name">{s.data.name}</span>
-                            <span class="mega-sol__desc">{s.data.tagline}</span>
+                          <a class="mega-sol" href={s.url} aria-current={current(s.url)}>
+                            <Image src={s.image} alt="" widths={[320, 640]} sizes="320px" loading="lazy" />
+                            <span class="mega-sol__name">{s.name}</span>
+                            <span class="mega-sol__desc">{s.tagline}</span>
                           </a>
                         ))}
                       </div>
                       <div class="nav__panel-foot">
-                        <span>Khảo sát · thiết kế · chế tạo · lắp đặt · bảo hành</span>
-                        <a class="arrow-link" href="/du-an">Xem dự án đã thực hiện<svg class="i" aria-hidden="true"><use href="#next"/></svg></a>
+                        <span>{N.solutionsFoot}</span>
+                        <a class="arrow-link" href={href(lang, 'projects')}>{N.viewProjects}<svg class="i" aria-hidden="true"><use href="#next"/></svg></a>
                       </div>
                     </>
                   )}
                   {n.sub === 'about' && (
                     <div class="mega-about">
-                      <a class="mega-about__feat" href="/gioi-thieu">
+                      <a class="mega-about__feat" href={href(lang, 'about')}>
                         <Image src={office} alt="" widths={[320, 640]} sizes="300px" loading="lazy" />
                         <span class="mega-about__txt">
-                          <b>Hơn {site.yearsExperience} năm đồng hành cùng ngành nước</b>
-                          <span class="arrow-link">Xem hồ sơ năng lực<svg class="i" aria-hidden="true"><use href="#next"/></svg></span>
+                          <b>{N.aboutFeat(site.yearsExperience)}</b>
+                          <span class="arrow-link">{N.viewProfile}<svg class="i" aria-hidden="true"><use href="#next"/></svg></span>
                         </span>
                       </a>
                       <ul class="nav__menu">
@@ -130,20 +157,20 @@ const hot = site.hotlines[0];
     </nav>
 
     <div class="nav__actions">
-      <a class="nav__hot" href={`tel:${hot.tel}`}><svg class="i" aria-hidden="true"><use href="#phone"/></svg>{hot.label}</a>
+      <a class="nav__lang" href={alt} hreflang={locale[other].hreflang} lang={locale[other].html} aria-label={N.switchLabel} title={N.switchLabel}>{N.switchShort}</a>
       {site.zalo && <a class="nbtn nbtn--line nav__zalo" href={site.zalo} target="_blank" rel="noopener">Zalo</a>}
-      <a class="nbtn nbtn--icon nav__call" href={`tel:${hot.tel}`} aria-label={`Gọi ${hot.label}`}><svg class="i" aria-hidden="true"><use href="#phone"/></svg></a>
-      <a class:list={['nbtn', { 'is-active': active('/lien-he') }]} href="/lien-he" aria-current={current('/lien-he')}>Liên hệ</a>
-      <button type="button" class="nav__toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Mở menu">
+      <a class="nbtn nbtn--icon nav__call" href={`tel:${hot.tel}`} aria-label={T.common.call(hot.label)}><svg class="i" aria-hidden="true"><use href="#phone"/></svg></a>
+      <a class:list={['nbtn', { 'is-active': active(contactHref) }]} href={contactHref} aria-current={current(contactHref)}>{N.contact}</a>
+      <button type="button" class="nav__toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label={N.openMenu} data-open={N.openMenu} data-close={N.closeMenu}>
         <svg class="i nav__toggle-open" aria-hidden="true"><use href="#list"/></svg>
         <svg class="i nav__toggle-close" aria-hidden="true"><use href="#x"/></svg>
       </button>
     </div>
   </div>
 
-  <nav id="mobile-menu" class="mobile-menu" aria-label="Menu chính" hidden>
+  <nav id="mobile-menu" class="mobile-menu" aria-label={N.mainMenu} hidden>
     <div class="mobile-menu__in">
-      {nav.map((n, i) => {
+      {items.map((n, i) => {
         const g = 'sub' in n ? mobileItems[n.sub] : undefined;
         return g ? (
           <details class="mobile-menu__group" open={active(n.href)} style={`--i:${i}`}>
@@ -157,16 +184,87 @@ const hot = site.hotlines[0];
           <a class="mobile-menu__top" href={n.href} aria-current={current(n.href)} style={`--i:${i}`}>{n.label}</a>
         );
       })}
-      <div class="mobile-menu__actions" style={`--i:${nav.length}`}>
+      <div class="mobile-menu__actions" style={`--i:${items.length}`}>
         {site.hotlines.map((h) => <a class="nbtn nbtn--line" href={`tel:${h.tel}`}><svg class="i" aria-hidden="true"><use href="#phone"/></svg>{h.label}</a>)}
-        {site.zalo && <a class="nbtn nbtn--line" href={site.zalo} target="_blank" rel="noopener">Chat Zalo</a>}
-        <a class="nbtn" href={`mailto:${site.email}`}><svg class="i" aria-hidden="true"><use href="#mail"/></svg>Gửi email</a>
+        {site.zalo && <a class="nbtn nbtn--line" href={site.zalo} target="_blank" rel="noopener">{T.common.chatZalo}</a>}
+        <a class="nbtn" href={`mailto:${site.email}`}><svg class="i" aria-hidden="true"><use href="#mail"/></svg>{T.common.sendEmail}</a>
       </div>
     </div>
   </nav>
 </header>
 
 <style>
+  /* ---------- dải thông tin trên đầu (desktop) ---------- */
+  .topbar {
+    display: none;
+    background: var(--navy);
+    color: rgb(255 255 255 / 0.78);
+    font-size: 13.5px;
+  }
+  .topbar__in {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    max-width: calc(var(--max) + 2 * var(--pad));
+    height: var(--tb-h);
+    margin: 0 auto;
+    padding: 0 var(--pad);
+  }
+  .topbar ul {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .topbar li,
+  .topbar__lang,
+  .topbar a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+  .topbar a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.15s var(--ease);
+  }
+  .topbar a:hover {
+    color: #fff;
+  }
+  .topbar svg {
+    width: 15px;
+    height: 15px;
+    color: #7aa7ff;
+  }
+  .topbar__sep {
+    opacity: 0.5;
+  }
+  .topbar__lang {
+    gap: 12px;
+  }
+  .topbar__bar {
+    width: 1px;
+    height: 14px;
+    background: rgb(255 255 255 / 0.3);
+  }
+  .topbar .is-current {
+    color: #fff;
+    font-weight: 600;
+  }
+  @media (min-width: 1025px) {
+    .topbar {
+      display: block;
+    }
+    /* đặt sau quy tắc gốc không được → tăng độ ưu tiên */
+    .nav__actions .nav__lang {
+      display: none;
+    }
+  }
+
   /* ---------- header: trắng, dính đầu trang ---------- */
   .site-header {
     position: sticky;
@@ -230,27 +328,11 @@ const hot = site.hotlines[0];
   .nav__link::-webkit-details-marker {
     display: none;
   }
+  /* không vạch gạch chân (như Aquatech/Bermad): mục đang xem / đang mở chỉ đổi màu chữ */
   .nav__link:hover,
   .nav__dropdown[open] > .nav__link,
   .nav__link.is-active {
     color: var(--accent);
-  }
-  /* vạch xanh logo dưới mục đang mở/đang xem */
-  .nav__link::after {
-    content: "";
-    position: absolute;
-    left: 14px;
-    right: 14px;
-    bottom: 0;
-    height: 3px;
-    border-radius: 3px 3px 0 0;
-    background: var(--accent-hi);
-    scale: 0 1;
-    transition: scale 0.25s var(--ease);
-  }
-  .nav__link.is-active::after,
-  .nav__dropdown[open]:not([data-closing]) > .nav__link::after {
-    scale: 1 1;
   }
   .nav__caret {
     width: 15px;
@@ -274,7 +356,7 @@ const hot = site.hotlines[0];
     top: 100%;
     left: 0;
     right: 0;
-    max-height: calc(100dvh - var(--hd-h));
+    max-height: calc(100dvh - var(--hd-h) - var(--tb-h));
     overflow-y: auto;
     padding: 36px var(--side) 0;
     background: var(--bg);
@@ -504,25 +586,6 @@ const hot = site.hotlines[0];
     gap: 10px;
     margin-left: 8px;
   }
-  .nav__hot {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin-right: 6px;
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--ink);
-    text-decoration: none;
-    white-space: nowrap;
-  }
-  .nav__hot svg {
-    width: 18px;
-    height: 18px;
-    color: var(--accent);
-  }
-  .nav__hot:hover {
-    color: var(--accent);
-  }
   .nbtn {
     display: inline-flex;
     align-items: center;
@@ -564,6 +627,28 @@ const hot = site.hotlines[0];
   .nbtn--icon {
     width: 42px;
     padding: 0;
+  }
+  /* nút ngôn ngữ: chữ "EN"/"VI" trong vòng tròn nền xanh nhạt, cùng cỡ nút ☰ */
+  .nav__lang {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--tint);
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    transition:
+      background-color 0.15s var(--ease),
+      color 0.15s var(--ease);
+  }
+  .nav__lang:hover {
+    background: var(--accent50);
+    color: var(--accent);
   }
   .nav__toggle {
     display: none;
@@ -728,16 +813,11 @@ const hot = site.hotlines[0];
   }
 
   @media (max-width: 1240px) {
-    .nav__hot,
     .nav__zalo {
       display: none;
     }
     .nav__link {
       padding: 0 10px;
-    }
-    .nav__link::after {
-      left: 10px;
-      right: 10px;
     }
   }
   @media (max-width: 1024px) {

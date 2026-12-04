@@ -17,6 +17,8 @@ const categories = defineCollection({
     tagline: z.string(),
     /** Id biểu tượng nét mảnh trong components/layout/Icons.astro (cột "Sản phẩm" trang chủ). */
     icon: z.string().default("drop"),
+    /** Bản tiếng Anh (Mỹ). slug = URL /en/products/<slug>. Thiếu = nhóm không có trang tiếng Anh. */
+    en: z.object({ slug: z.string(), name: z.string(), tagline: z.string(), intro: z.string() }).optional(),
   }),
 });
 
@@ -37,6 +39,10 @@ const solutions = defineCollection({
       products: z.array(reference('categories')).default([]),
       /** Tên nhóm ảnh trong projects.yaml (trường `group`). */
       projects: z.array(z.string()).default([]),
+      /** Bản tiếng Anh (Mỹ). slug = URL /en/solutions/<slug>. */
+      en: z
+        .object({ slug: z.string(), name: z.string(), short: z.string(), tagline: z.string(), intro: z.string(), scope: z.array(z.string()) })
+        .optional(),
     }),
 });
 
@@ -57,6 +63,16 @@ const products = defineCollection({
       tempImage: z.boolean().default(false),
       /** Tài liệu tải về (catalogue, hướng dẫn, chứng nhận) – file đặt trong public/tai-lieu/. Rỗng = ẩn tab Tài liệu. */
       docs: z.array(z.object({ label: z.string(), file: z.string() })).default([]),
+      /** Bản tiếng Anh (Mỹ). slug = URL /en/products/<nhóm>/<slug>; body = phần Tổng quan (markdown đơn giản: **đậm**, đoạn văn). */
+      en: z
+        .object({
+          slug: z.string(),
+          name: z.string(),
+          summary: z.string(),
+          specs: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
+          body: z.string().optional(),
+        })
+        .optional(),
     }),
 });
 
@@ -69,6 +85,7 @@ const projects = defineCollection({
       group: z.string(),
       image: image(),
       caption: z.string(),
+      en: z.object({ caption: z.string() }).optional(),
     }),
 });
 
@@ -80,6 +97,8 @@ const certificates = defineCollection({
       order: z.number(),
       name: z.string(),
       image: image(),
+      /** Tên tiếng Anh; bỏ trống khi tên giống nhau (vd. ISO 9001:2015). */
+      en: z.object({ name: z.string() }).optional(),
     }),
 });
 

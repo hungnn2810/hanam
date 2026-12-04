@@ -35,17 +35,13 @@ export const site = {
   zalo: null as string | null,
 } as const;
 
-// Hai văn phòng hiển thị ở trang Liên hệ (kèm bản đồ Google Maps theo địa chỉ).
-export const offices = [
-  { label: 'Văn phòng giao dịch', address: site.tradingOffice, map: 'Feliz Homes, 297 Hoàng Mai, Hoàng Mai, Hà Nội' },
-  { label: 'Trụ sở chính', address: site.headOffice, map: 'Số 7 Ngách 36 Ngõ 296 Minh Khai, Mai Động, Hoàng Mai, Hà Nội' },
-] as const;
+// Hai văn phòng (nhãn + địa chỉ theo ngôn ngữ): xem offices() trong src/i18n/index.ts.
 
-// Menu chính. Mục con của "Sản phẩm" và "Giải pháp" lấy từ content (Header tự ghép).
+// Menu chính (nhãn trong i18n/ui.ts → nav.<key>). Mục con của Sản phẩm / Giải pháp / Giới thiệu do Header tự ghép.
 export const nav = [
-  { href: '/gioi-thieu', label: 'Giới thiệu', sub: 'about' },
-  { href: '/san-pham', label: 'Sản phẩm', sub: 'categories' },
-  { href: '/giai-phap', label: 'Giải pháp', sub: 'solutions' },
-  { href: '/du-an', label: 'Dự án' },
-  { href: '/lien-he', label: 'Liên hệ' },
+  { key: 'about', sub: 'about' },
+  { key: 'products', sub: 'categories' },
+  { key: 'solutions', sub: 'solutions' },
+  { key: 'projects' },
+  { key: 'contact' },
 ] as const;

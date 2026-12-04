@@ -1,12 +1,14 @@
 ---
 // Lightbox dùng chung: mọi phần tử [data-lb] cùng giá trị là một bộ ảnh (bỏ qua phần tử đang ẩn).
+import { langOf, t } from '@/i18n';
+const L = t(langOf(Astro.url)).lightbox;
 ---
-<div class="modal" id="lb" role="dialog" aria-modal="true" aria-label="Xem ảnh"><div class="lb">
-  <button type="button" class="x" id="lbx" aria-label="Đóng">×</button>
+<div class="modal" id="lb" role="dialog" aria-modal="true" aria-label={L.dialog}><div class="lb">
+  <button type="button" class="x" id="lbx" aria-label={L.close}>×</button>
   <img id="lbi" alt="" />
   <p id="lbc"></p>
-  <button type="button" class="nv pv" id="lbp" aria-label="Ảnh trước">‹</button>
-  <button type="button" class="nv nx" id="lbn" aria-label="Ảnh sau">›</button>
+  <button type="button" class="nv pv" id="lbp" aria-label={L.prev}>‹</button>
+  <button type="button" class="nv nx" id="lbn" aria-label={L.next}>›</button>
 </div></div>
 
 <script>

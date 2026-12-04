@@ -1,16 +1,5 @@
 ---
-import Base from '@/layouts/Base.astro';
-import PageHead from '@/components/ui/PageHead.astro';
-import ProductBrowser from '@/components/sections/ProductBrowser.astro';
-import { getProducts, breadcrumbLd } from '@/lib/catalog';
-import banner from '@/assets/img/w4.jpg';
-
-const products = await getProducts();
-const lead = 'Đồng hồ nước DAEHAN, van công nghiệp, thiết bị phòng thí nghiệm, vật tư ngành nước và hóa chất xử lý nước.';
+// Sản phẩm (vi) – nội dung ở src/views/ProductsPage.astro.
+import View from '@/views/ProductsPage.astro';
 ---
-<Base title="Sản phẩm" description={`Sản phẩm HANAM: ${lead}`} jsonLd={[breadcrumbLd(Astro.site!, [['Trang chủ', '/'], ['Sản phẩm', '/san-pham']])]}>
-  <PageHead title="Sản phẩm" lead={lead} image={banner} />
-  <section class="band"><div class="wrap">
-    <ProductBrowser items={products} />
-  </div></section>
-</Base>
+<View />

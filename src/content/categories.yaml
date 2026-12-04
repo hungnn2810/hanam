@@ -7,6 +7,11 @@
   order: 1
   tagline: DAEHAN Hàn Quốc, cỡ 15–300mm, đọc số từ xa
   intro: Đồng hồ nước điện tử không từ tính DAEHAN (Hàn Quốc) cỡ 15–300mm, từ dân dụng đến công nghiệp mặt bích, kèm giải pháp đồng hồ thông minh đọc chỉ số từ xa.
+  en:
+    slug: "water-meters"
+    name: "Water Meters"
+    tagline: "DAEHAN (South Korea), 15–300 mm, remote reading"
+    intro: "Non-magnetic electronic water meters by DAEHAN (South Korea), 15–300 mm, from residential to flanged industrial models, plus a smart metering solution for remote meter reading."
 - id: van-cong-nghiep
   name: Van công nghiệp
   icon: valve
@@ -14,6 +19,11 @@
   order: 2
   tagline: Van tay, van điều khiển cho nhà máy, trạm bơm
   intro: Van tay, van điều khiển công nghiệp cho nhà máy nước, trạm bơm và hệ thống xử lý nước cấp, nước thải.
+  en:
+    slug: "industrial-valves"
+    name: "Industrial Valves"
+    tagline: "Manual and control valves for plants and pumping stations"
+    intro: "Manual and industrial control valves for water treatment plants, pumping stations, and water and wastewater treatment systems."
 - id: thiet-bi-phong-thi-nghiem
   name: Thiết bị phòng thí nghiệm
   icon: flask
@@ -21,6 +31,11 @@
   order: 3
   tagline: Thiết bị đo, dụng cụ và nội thất thí nghiệm
   intro: Thiết bị, dụng cụ đo phòng thí nghiệm và phòng hóa chất; thiết kế, sản xuất nội thất phòng thí nghiệm.
+  en:
+    slug: "laboratory-equipment"
+    name: "Laboratory Equipment"
+    tagline: "Instruments, labware, and lab furniture"
+    intro: "Measuring instruments and labware for laboratories and chemical rooms, plus custom design and manufacturing of laboratory furniture."
 - id: vat-tu-nganh-nuoc
   name: Vật tư ngành nước
   icon: pipe
@@ -28,6 +43,11 @@
   order: 4
   tagline: Vật tư cấp thoát nước, điện và tự động hóa
   intro: Vật tư, thiết bị ngành nước, ngành điện và tự động hóa cho công trình cấp thoát nước.
+  en:
+    slug: "water-supplies"
+    name: "Water Industry Supplies"
+    tagline: "Water, electrical, and automation supplies"
+    intro: "Supplies and equipment for the water, electrical, and automation sectors, serving water supply and drainage projects."
 - id: hoa-chat
   name: Hóa chất
   icon: drop
@@ -35,3 +55,8 @@
   order: 5
   tagline: PAC, PAM, Chlorine, xút và hóa chất thí nghiệm
   intro: Hóa chất xử lý nước sinh hoạt và công nghiệp – keo tụ PAC, trợ keo tụ PAM, phèn sắt, xút, Chlorine, Javen, muối – và hóa chất thí nghiệm.
+  en:
+    slug: "chemicals"
+    name: "Chemicals"
+    tagline: "PAC, PAM, chlorine, caustic soda, and lab chemicals"
+    intro: "Chemicals for drinking water and industrial water treatment – PAC coagulant, PAM flocculant, ferrous sulfate, caustic soda, chlorine, sodium hypochlorite, and salt – as well as laboratory chemicals."

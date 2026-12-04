@@ -1,12 +1,18 @@
 ---
+// 404 dùng chung (Cloudflare trả /404.html cho mọi đường dẫn sai): nội dung theo ngôn ngữ chính tiếng Việt,
+// kèm một dòng tiếng Anh cho khách đang xem bản /en.
 import Base from '@/layouts/Base.astro';
+import { t, href } from '@/i18n';
+const V = t('vi').notFound;
+const E = t('en').notFound;
 ---
-<Base title="Không tìm thấy trang">
+<Base title={V.title}>
   <section class="band notfound"><div>
     <p class="code">404</p>
-    <h1>Không tìm thấy trang</h1>
-    <p class="lead">Trang bạn tìm không tồn tại hoặc đã được chuyển.</p>
-    <div class="cta-row center"><a class="btn pri" href="/">Về trang chủ</a><a class="btn line" href="/san-pham">Xem sản phẩm<svg class="i" aria-hidden="true"><use href="#next"/></svg></a></div>
+    <h1>{V.title}</h1>
+    <p class="lead">{V.lead}</p>
+    <div class="cta-row center"><a class="btn pri" href={href('vi', 'home')}>{V.home}</a><a class="btn line" href={href('vi', 'products')}>{V.products}<svg class="i" aria-hidden="true"><use href="#next"/></svg></a></div>
+    <p class="en" lang="en-US">{E.title}. <a href={href('en', 'home')}>{E.home}</a> · <a href={href('en', 'products')}>{E.products}</a></p>
   </div></section>
 </Base>
 
@@ -30,5 +36,14 @@ import Base from '@/layouts/Base.astro';
   }
   .cta-row.center {
     justify-content: center;
+  }
+  .notfound .en {
+    margin-top: 28px;
+    font-size: 14.5px;
+    color: var(--mute);
+  }
+  .notfound .en a {
+    color: var(--accent);
+    font-weight: 600;
   }
 </style>

@@ -1,17 +1,19 @@
 ---
 // Số liệu (Aquatech "Who We Are": 45+ · 2000+): số lớn xanh đậm, đường kẻ mảnh, nhãn ngắn bên dưới.
 // Số lấy từ dữ liệu thật (config, content) – không gõ tay.
-import { getCollection } from 'astro:content';
+import { getCatalog } from '@/lib/catalog';
 import { site } from '@/config/site';
-const isoCount = (await getCollection('certificates')).filter((c) => c.data.name.startsWith('ISO')).length;
-const catCount = (await getCollection('categories')).length;
-const prodCount = (await getCollection('products')).length;
+import { langOf, t } from '@/i18n';
+const lang = langOf(Astro.url);
+const T = t(lang);
+const { certs, cats, products } = await getCatalog(lang);
+const isoCount = certs.filter((c) => c.name.startsWith('ISO')).length;
 
 const stats = [
-  { n: `${site.yearsExperience}+`, label: 'Năm kinh nghiệm' },
-  { n: `${prodCount}`, label: `Sản phẩm · ${catCount} nhóm` },
-  { n: `${isoCount}`, label: 'Chứng nhận ISO' },
-  { n: `${site.partnerCount}+`, label: 'Đối tác tiêu biểu' },
+  { n: `${site.yearsExperience}+`, label: T.stats.years },
+  { n: `${products.length}`, label: T.stats.products(cats.length) },
+  { n: `${isoCount}`, label: T.stats.iso },
+  { n: `${site.partnerCount}+`, label: T.stats.partners },
 ];
 ---
 <dl class="stats">

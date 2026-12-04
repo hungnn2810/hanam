@@ -1,0 +1,85 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/ui/PageHead.astro';
+import SectionHead from '@/components/ui/SectionHead.astro';
+import Process from '@/components/sections/Process.astro';
+import Gallery from '@/components/sections/Gallery.astro';
+import SolutionCards from '@/components/sections/SolutionCards.astro';
+import Lightbox from '@/components/ui/Lightbox.astro';
+import { getCatalog, counterpart, breadcrumbLd } from '@/lib/catalog';
+import { langOf, t, href, paths } from '@/i18n';
+
+interface Props {
+  /** id giải pháp (khóa chung 2 ngôn ngữ). */
+  id: string;
+}
+const lang = langOf(Astro.url);
+const T = t(lang);
+const S = T.solutionsPage;
+const { sols, cats: allCats, products, projects: allProjects } = await getCatalog(lang);
+const s = sols.find((x) => x.id === Astro.props.id)!;
+const others = sols.filter((x) => x.id !== s.id);
+const cats = allCats
+  .filter((c) => s.cats.includes(c.id))
+  .map((c) => ({ c, count: products.filter((p) => p.cat.id === c.id).length }));
+const projects = allProjects.filter((p) => s.groups.includes(p.group));
+const alt = (await counterpart('sol', s.id, lang === 'vi' ? 'en' : 'vi')) ?? paths.solutions[lang === 'vi' ? 'en' : 'vi'];
+---
+<Base title={s.name} description={s.intro} image={s.image} alt={alt} jsonLd={[breadcrumbLd(Astro.site!, [[T.common.home, href(lang, 'home')], [S.title, href(lang, 'solutions')], [s.name, s.url]])]}>
+  <PageHead title={s.name} crumbs={[[S.title, href(lang, 'solutions')]]} lead={s.short} image={s.image} alt={s.name} />
+
+  <section class="band"><div class="wrap two">
+    <div data-reveal>
+      <h2><em>{S.scopePre}</em> {S.scopeTitle}</h2>
+      <p class="lead">{s.intro}</p>
+      {cats.length > 0 && (
+        <>
+          <h3 class="sub-h">{S.used}</h3>
+          <div class="chips">{cats.map(({ c, count }) => <a href={c.url}>{c.name} <span>{count}</span></a>)}</div>
+        </>
+      )}
+    </div>
+    <ul class="ticks scope" data-reveal>{s.scope.map((x) => <li>{x}</li>)}</ul>
+  </div></section>
+
+  <section class="band tint"><div class="wrap">
+    <SectionHead pre={S.procPre} title={S.procTitle} lead={S.procLeadShort} />
+    <Process />
+  </div></section>
+
+  {projects.length > 0 && (
+    <section class="band"><div class="wrap">
+      <SectionHead pre={S.projPre} title={S.projTitle} link={{ href: href(lang, 'projects'), label: S.allProjects }} />
+      <Gallery items={projects} filter />
+    </div></section>
+  )}
+
+  <section class="band tint"><div class="wrap">
+    <SectionHead pre={S.otherPre} title={S.otherTitle} link={{ href: href(lang, 'solutions'), label: T.home.allSolutions }} />
+    <SolutionCards items={others} />
+  </div></section>
+
+  {projects.length > 0 && <Lightbox />}
+</Base>
+
+<style>
+  .scope {
+    margin: 0;
+    padding: 28px 32px;
+    border-radius: var(--r-lg);
+    background: var(--tint);
+    font-size: 16.5px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .scope li + li {
+    border-top: 1px solid var(--line);
+  }
+  .scope li {
+    padding-block: 14px;
+  }
+  .scope li::before {
+    top: 17px;
+    background-color: var(--card);
+  }
+</style>

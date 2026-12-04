@@ -9,4 +9,13 @@ specs:
     value: "Vật tư lắp đặt đồng hồ"
   - label: "Ứng dụng"
     value: "Lắp đặt cho hộ dân, tòa nhà"
+en:
+  slug: "meter-sets-accessories"
+  name: "Meter Sets & Accessories"
+  summary: "Matched meters, angle valves, and unions."
+  specs:
+    - label: "Group"
+      value: "Meter installation supplies"
+    - label: "Application"
+      value: "Household and building installations"
 ---

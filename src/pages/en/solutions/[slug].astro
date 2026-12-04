@@ -1,0 +1,9 @@
+---
+// Chi tiết giải pháp (en) – nội dung ở src/views/SolutionPage.astro.
+import type { GetStaticPaths } from 'astro';
+import View from '@/views/SolutionPage.astro';
+import { getCatalog } from '@/lib/catalog';
+export const getStaticPaths = (async () =>
+  (await getCatalog('en')).sols.map((s) => ({ params: { slug: s.slug }, props: { id: s.id } }))) satisfies GetStaticPaths;
+---
+<View id={Astro.props.id} />

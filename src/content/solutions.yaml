@@ -17,6 +17,19 @@
     - Thi công tuyến ống cấp thoát nước
   products: [hoa-chat, van-cong-nghiep, vat-tu-nganh-nuoc, dong-ho-nuoc]
   projects: [Nhà máy nước, Xử lý nước thải, Lắp đặt]
+  en:
+    slug: "water-treatment"
+    name: "Water Treatment Systems"
+    short: "Construction and installation of drinking water and wastewater treatment systems for municipal and industrial clients."
+    tagline: "Water and wastewater treatment systems"
+    intro: "HANAM builds and installs drinking water and wastewater treatment systems for municipal and industrial clients – from tanks, pipelines, and chemical dosing equipment to control panels and plant-wide SCADA monitoring."
+    scope:
+      - "Water treatment plants and stations"
+      - "Packaged and composite wastewater treatment modules"
+      - "Settling tanks and pressure filtration systems"
+      - "Glass-fused-to-steel tanks, stainless steel tanks, and silos"
+      - "Chemical dosing systems and pumping stations"
+      - "Water supply and drainage pipeline construction"
 - id: phong-thi-nghiem
   order: 2
   name: Phòng thí nghiệm
@@ -32,6 +45,18 @@
     - Dụng cụ, thuốc thử và hóa chất thí nghiệm
   products: [thiet-bi-phong-thi-nghiem, hoa-chat]
   projects: []
+  en:
+    slug: "laboratories"
+    name: "Laboratories"
+    short: "Design and manufacture of laboratory furniture and chemical storage, plus lab instruments and chemicals."
+    tagline: "Lab furniture and chemical storage, designed and built"
+    intro: "HANAM designs and manufactures furniture for laboratories, offices, and chemical storage rooms, and supplies measuring instruments, labware, and laboratory chemicals – delivering turnkey labs for the water industry."
+    scope:
+      - "Island and wall-mounted lab benches"
+      - "Chemical cabinets and storage rooms"
+      - "Office furniture"
+      - "Instruments – spectrophotometers, pH meters, jar testers"
+      - "Labware, reagents, and laboratory chemicals"
 - id: co-khi-dien
   order: 3
   name: Cơ khí chế tạo & điện điều khiển
@@ -47,3 +72,15 @@
     - Hệ thống SCADA giám sát, điều khiển
   products: [vat-tu-nganh-nuoc, van-cong-nghiep]
   projects: [Xưởng sản xuất]
+  en:
+    slug: "fabrication-controls"
+    name: "Fabrication & Electrical Controls"
+    short: "Our machine shop builds water equipment, tanks, cable trays, enclosures, and control panels."
+    tagline: "Tanks, cable trays, and control panels"
+    intro: "The HANAM machine shop manufactures water equipment, stainless steel tanks, steel pipe, cable trays, and electrical enclosures, while our technical team assembles control panels and automation systems for pumping stations and water treatment plants."
+    scope:
+      - "Custom stainless steel storage tanks"
+      - "Large-diameter steel pipe fabrication"
+      - "Cable trays and electrical enclosures"
+      - "Control panels and pumping station automation"
+      - "SCADA monitoring and control systems"

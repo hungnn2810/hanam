@@ -9,4 +9,13 @@ specs:
     value: "Thiết bị thí nghiệm"
   - label: "Ứng dụng"
     value: "Tối ưu liều PAC, polymer"
+en:
+  slug: "jar-tester"
+  name: "Jar Tester"
+  summary: "Coagulation testing to determine chemical dosage."
+  specs:
+    - label: "Group"
+      value: "Laboratory equipment"
+    - label: "Application"
+      value: "Optimizing PAC and polymer dosage"
 ---

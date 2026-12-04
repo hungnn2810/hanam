@@ -1,45 +1,9 @@
 ---
+// Trang nhóm sản phẩm (vi) – nội dung ở src/views/CategoryPage.astro.
 import type { GetStaticPaths } from 'astro';
-import Base from '@/layouts/Base.astro';
-import PageHead from '@/components/ui/PageHead.astro';
-import ProductBrowser from '@/components/sections/ProductBrowser.astro';
-import SectionHead from '@/components/ui/SectionHead.astro';
-import SolutionCards from '@/components/sections/SolutionCards.astro';
-import MeterFeature from '@/components/sections/MeterFeature.astro';
-import { getCategories, getProducts, getSolutions, categoryUrl, productUrl, breadcrumbLd, type Category } from '@/lib/catalog';
-
+import View from '@/views/CategoryPage.astro';
+import { getCatalog } from '@/lib/catalog';
 export const getStaticPaths = (async () =>
-  (await getCategories()).map((category) => ({ params: { cat: category.id }, props: { category } }))) satisfies GetStaticPaths;
-
-const { category } = Astro.props as { category: Category };
-const c = category.data;
-const items = (await getProducts()).filter((p) => p.data.category.id === category.id);
-const sols = (await getSolutions()).filter((s) => s.data.products.some((r) => r.id === category.id));
-const url = categoryUrl(category.id);
-
-const jsonLd = [
-  breadcrumbLd(Astro.site!, [['Trang chủ', '/'], ['Sản phẩm', '/san-pham'], [c.name, url]]),
-  {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    name: c.name,
-    itemListElement: items.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(productUrl(p), Astro.site).href, name: p.data.name })),
-  },
-];
+  (await getCatalog('vi')).cats.map((c) => ({ params: { cat: c.slug }, props: { id: c.id } }))) satisfies GetStaticPaths;
 ---
-<Base title={c.name} description={c.intro} image={items[0]?.data.image} jsonLd={jsonLd}>
-  <PageHead title={c.name} crumbs={[['Sản phẩm', '/san-pham']]} lead={c.intro} image={c.banner} />
-
-  <section class="band"><div class="wrap">
-    <ProductBrowser items={items} current={category.id} />
-  </div></section>
-
-  {category.id === 'dong-ho-nuoc' && <MeterFeature />}
-
-  {sols.length > 0 && (
-    <section class="band tint"><div class="wrap">
-      <SectionHead pre="Giải pháp" title="liên quan" lead="HANAM thi công, lắp đặt trọn gói cùng sản phẩm." link={{ href: '/giai-phap', label: 'Tất cả giải pháp' }} />
-      <SolutionCards items={sols} />
-    </div></section>
-  )}
-</Base>
+<View id={Astro.props.id} />

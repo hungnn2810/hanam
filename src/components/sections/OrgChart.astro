@@ -1,15 +1,15 @@
 ---
 // Sơ đồ tổ chức theo hồ sơ năng lực (chỉ chức danh, không tên cá nhân).
-const depts = ['Phòng Tài chính kế toán', 'Phòng Hành chính – Nhân sự', 'Phòng Dự án – Kinh doanh', 'Phòng Kỹ thuật', 'Phòng Nghiên cứu & Phát triển sản phẩm'];
-const teams = ['Đội thi công lắp đặt', 'Xưởng cơ khí chế tạo', 'Đội bảo hành bảo trì'];
+import { langOf, t } from '@/i18n';
+const O = t(langOf(Astro.url)).org;
 ---
 <div class="org">
-  <div class="node top">Chủ tịch HĐQT</div><div class="vline"></div>
-  <div class="node">Thành viên HĐQT · Ban kiểm soát</div><div class="vline"></div>
-  <div class="node top">Tổng giám đốc</div><div class="vline"></div>
-  <div class="row">{depts.map((d) => <div class="node">{d}</div>)}</div>
+  <div class="node top">{O.chair}</div><div class="vline"></div>
+  <div class="node">{O.board}</div><div class="vline"></div>
+  <div class="node top">{O.ceo}</div><div class="vline"></div>
+  <div class="row">{O.depts.map((d) => <div class="node">{d}</div>)}</div>
   <div class="vline"></div>
-  <div class="row sub">{teams.map((d) => <div class="node">{d}</div>)}</div>
+  <div class="row sub">{O.teams.map((d) => <div class="node">{d}</div>)}</div>
 </div>
 
 <style>

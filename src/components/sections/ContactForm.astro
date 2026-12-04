@@ -6,51 +6,57 @@
 // - Đánh dấu * cho mọi ô bắt buộc (NN/g – Marking Required Fields)
 // - Kiểm tra khi bấm Gửi; lỗi hiện ở hộp tóm tắt đầu form (có link tới ô) + ngay dưới từng ô;
 //   lỗi tự xoá ngay khi người dùng sửa đúng (GOV.UK Design System, W3C WAI, Baymard)
-// - Chấp nhận số điện thoại có dấu cách/chấm (GOV.UK)
+// - Chấp nhận số điện thoại có dấu cách/chấm (GOV.UK); bản tiếng Anh chấp nhận cả số quốc tế (+xx…)
 // Chưa có access key (PUBLIC_WEB3FORMS_KEY) thì nút Gửi mở ứng dụng email với nội dung soạn sẵn.
+// Chữ hiển thị bằng JS (thông báo, email soạn sẵn) truyền qua data-* để script dùng chung cho cả 2 ngôn ngữ.
 import { site } from '@/config/site';
+import { langOf, t } from '@/i18n';
 
+const lang = langOf(Astro.url);
+const F = t(lang).form;
 const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
 const hotline = site.hotlines[0];
 ---
 <form class="qf" id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate
-  data-key={accessKey} data-mail={site.email} data-hotline={hotline.label}>
+  data-key={accessKey} data-mail={site.email} data-hotline={hotline.label} data-lang={lang}
+  data-ok={F.ok} data-fail={F.fail} data-about={F.about} data-subject={F.subjectFrom}
+  data-mail-subject={F.mailSubject} data-mail-name={F.mailName} data-mail-phone={F.mailPhone}>
   <input type="hidden" name="access_key" value={accessKey}>
-  <input type="hidden" name="subject" value="[hanam.pro.vn] Lời nhắn mới từ website">
-  <input type="hidden" name="from_name" value="Website HANAM">
+  <input type="hidden" name="subject" value={F.subject}>
+  <input type="hidden" name="from_name" value={F.fromName}>
 
   <div class="qf-summary" id="qf-summary" role="alert" tabindex="-1" hidden>
-    <h3>Vui lòng kiểm tra lại</h3>
+    <h3>{F.check}</h3>
     <ul></ul>
   </div>
 
   <div class="qf-field">
-    <label for="qf-name">Họ và tên <span class="req" aria-hidden="true">*</span></label>
+    <label for="qf-name">{F.name} <span class="req" aria-hidden="true">*</span></label>
     <p class="qf-err" id="qf-name-err" hidden></p>
-    <input id="qf-name" name="name" type="text" autocomplete="name" maxlength="100" aria-required="true" aria-describedby="qf-name-err" data-msg="Nhập họ và tên">
+    <input id="qf-name" name="name" type="text" autocomplete="name" maxlength="100" aria-required="true" aria-describedby="qf-name-err" data-msg={F.nameErr}>
   </div>
 
   <div class="qf-field">
-    <label for="qf-phone">Số điện thoại <span class="req" aria-hidden="true">*</span></label>
+    <label for="qf-phone">{F.phone} <span class="req" aria-hidden="true">*</span></label>
     <p class="qf-err" id="qf-phone-err" hidden></p>
-    <input id="qf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" aria-required="true" aria-describedby="qf-phone-err" data-msg="Nhập số điện thoại, ví dụ 0912 345 678">
+    <input id="qf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" aria-required="true" aria-describedby="qf-phone-err" data-msg={F.phoneErr}>
   </div>
 
   <div class="qf-field">
-    <label for="qf-email">Email</label>
+    <label for="qf-email">{F.email}</label>
     <p class="qf-err" id="qf-email-err" hidden></p>
-    <input id="qf-email" name="email" type="email" autocomplete="email" spellcheck="false" maxlength="120" aria-describedby="qf-email-err" data-msg="Email chưa đúng định dạng, ví dụ ten@congty.vn">
+    <input id="qf-email" name="email" type="email" autocomplete="email" spellcheck="false" maxlength="120" aria-describedby="qf-email-err" data-msg={F.emailErr}>
   </div>
 
   <div class="qf-field">
-    <label for="qf-msg">Nội dung</label>
-    <p class="qf-hint" id="qf-msg-hint">Quý khách cần trao đổi điều gì? Ví dụ: sản phẩm, công trình, đề xuất hợp tác.</p>
+    <label for="qf-msg">{F.msg}</label>
+    <p class="qf-hint" id="qf-msg-hint">{F.msgHint}</p>
     <textarea id="qf-msg" name="message" rows="5" maxlength="3000" aria-describedby="qf-msg-hint"></textarea>
   </div>
 
   <div class="qf-actions">
-    <button class="btn pri lg" type="submit">Gửi lời nhắn <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button>
-    <p class="qf-note">Cần gấp? Gọi <a href={`tel:${hotline.tel}`}>{hotline.label}</a></p>
+    <button class="btn pri lg" type="submit">{F.submit} <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button>
+    <p class="qf-note">{F.urgent} <a href={`tel:${hotline.tel}`}>{hotline.label}</a></p>
   </div>
   <p class="qf-status" id="qf-status" role="status" hidden></p>
 </form>
@@ -62,7 +68,9 @@ const hotline = site.hotlines[0];
     const summary = $('qf-summary');
     const status = $('qf-status');
     const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
-    const PHONE = /^(0|\+?84)\d{9,10}$/;
+    const D = form.dataset;
+    // Bản tiếng Việt: số VN (0… hoặc +84…); bản tiếng Anh nhận thêm số quốc tế 8–15 chữ số.
+    const PHONE = D.lang === 'en' ? /^(\+?\d{8,15}|0\d{9,10})$/ : /^(0|\+?84)\d{9,10}$/;
     const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     // Mỗi ô: id, hàm kiểm tra. Ô tuỳ chọn hợp lệ khi để trống.
@@ -75,7 +83,9 @@ const hotline = site.hotlines[0];
       const input = $<HTMLInputElement>(id), err = $(`${id}-err`);
       err.textContent = msg;
       err.hidden = !msg;
-      input.toggleAttribute('aria-invalid', !!msg);
+      // aria-invalid rỗng = false với trình đọc màn hình → phải ghi rõ 'true'
+      if (msg) input.setAttribute('aria-invalid', 'true');
+      else input.removeAttribute('aria-invalid');
       input.closest('.qf-field')!.classList.toggle('has-err', !!msg);
     };
     const validate = () =>
@@ -96,7 +106,7 @@ const hotline = site.hotlines[0];
 
     // Điền sẵn từ link ở trang khác: /lien-he?ve=<tên sản phẩm>#gui-loi-nhan
     const about = new URLSearchParams(location.search).get('ve');
-    if (about) $<HTMLTextAreaElement>('qf-msg').value = `Tôi cần trao đổi về: ${about}\n`;
+    if (about) $<HTMLTextAreaElement>('qf-msg').value = `${D.about}${about}\n`;
 
     const show = (msg: string, kind: 'ok' | 'err') => {
       status.textContent = msg;
@@ -126,22 +136,22 @@ const hotline = site.hotlines[0];
       summary.hidden = true;
 
       const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
-      const { key, mail, hotline } = form.dataset;
+      const { key, mail, hotline } = D;
 
       // Chưa cấu hình Web3Forms: soạn sẵn email để khách gửi bằng ứng dụng mail của họ.
       if (!key) {
         const body = [
-          `Họ tên: ${data.name}`,
-          `Điện thoại: ${data.phone}`,
+          `${D.mailName}: ${data.name}`,
+          `${D.mailPhone}: ${data.phone}`,
           data.email ? `Email: ${data.email}` : null,
           '',
           data.message,
         ].filter((l) => l !== null).join('\n');
-        location.href = `mailto:${mail}?subject=${encodeURIComponent('Liên hệ từ website')}&body=${encodeURIComponent(body)}`;
+        location.href = `mailto:${mail}?subject=${encodeURIComponent(D.mailSubject!)}&body=${encodeURIComponent(body)}`;
         return;
       }
-      // Tiêu đề email có tên người gửi để dễ tìm trong hộp thư.
-      data.subject = `[hanam.pro.vn] Lời nhắn từ ${data.name}`;
+      // Tiêu đề email có tên người gửi để dễ tìm trong hộp thư (bản tiếng Anh có thêm [EN]).
+      data.subject = D.subject!.replace('{name}', data.name);
 
       btn.disabled = true;
       btn.setAttribute('aria-busy', 'true');
@@ -154,9 +164,9 @@ const hotline = site.hotlines[0];
         const json = await res.json().catch(() => ({}));
         if (!res.ok || !json.success) throw new Error(json.message || res.statusText);
         form.reset();
-        show('Đã gửi lời nhắn. HANAM sẽ liên hệ lại với Quý khách. Xin cảm ơn!', 'ok');
+        show(D.ok!, 'ok');
       } catch {
-        show(`Chưa gửi được. Vui lòng thử lại hoặc gọi ${hotline}.`, 'err');
+        show(D.fail!.replace('{hotline}', hotline!), 'err');
       } finally {
         btn.disabled = false;
         btn.removeAttribute('aria-busy');

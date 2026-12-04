@@ -15,4 +15,19 @@ specs:
     value: "Bao PP lót PE, 25kg/bao"
   - label: "Xuất xứ"
     value: "Trung Quốc, Việt Nam"
+en:
+  slug: "ferrous-sulfate-feso4"
+  name: "Ferrous Sulfate FeSO₄"
+  summary: "Fine powder that dissolves readily in water."
+  specs:
+    - label: "Chemical name"
+      value: "Ferrous sulfate heptahydrate"
+    - label: "Formula"
+      value: "FeSO₄·7H₂O"
+    - label: "Concentration"
+      value: "98%"
+    - label: "Packaging"
+      value: "PE-lined PP bag, 25 kg"
+    - label: "Origin"
+      value: "China, Vietnam"
 ---

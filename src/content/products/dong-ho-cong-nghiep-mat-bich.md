@@ -11,4 +11,15 @@ specs:
     value: "Mặt bích"
   - label: "Ứng dụng"
     value: "Nhà máy nước, mạng truyền dẫn"
+en:
+  slug: "flanged-industrial-meter"
+  name: "Flanged Industrial Water Meter"
+  summary: "Large-diameter meter for main pipelines."
+  specs:
+    - label: "Sizes"
+      value: "40, 50, 65, 80, 100, 150, 200, 250, 300 mm"
+    - label: "Connection"
+      value: "Flanged"
+    - label: "Application"
+      value: "Water treatment plants, transmission mains"
 ---

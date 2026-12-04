@@ -3,20 +3,23 @@
 // sang mép phải, ranh giới là một đường cong chữ S lớn. Mobile: ảnh trên (mép dưới lượn sóng), chữ dưới.
 import { Image } from 'astro:assets';
 import hero from '@/assets/img/hero.jpg';
+import { langOf, t, href } from '@/i18n';
+const lang = langOf(Astro.url);
+const H = t(lang).hero;
 ---
 <section class="hero" id="top">
   <div class="hero__media">
-    <Image src={hero} alt="Lắp đặt silo, bồn bể tại công trình" widths={[640, 960, 1400, 1800]} sizes="(max-width:860px) 100vw, 62vw" loading="eager" fetchpriority="high" />
+    <Image src={hero} alt={H.alt} widths={[640, 960, 1400, 1800]} sizes="(max-width:860px) 100vw, 62vw" loading="eager" fetchpriority="high" />
     <svg class="hero__curve" viewBox="0 0 240 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h170C40 260 250 560 120 1000H0z"/></svg>
   </div>
   <div class="hero__in">
     <div class="hero__txt">
-      <h1>Thiết bị &amp; giải pháp cho ngành nước</h1>
-      <p class="hero__sub">Một đầu mối từ khảo sát, cung cấp thiết bị đến thi công, bàn giao</p>
-      <p>Sản xuất, cung cấp và lắp đặt đồng hồ nước DAEHAN, van công nghiệp, hóa chất xử lý nước và thiết bị phòng thí nghiệm cho nhà máy nước và khu công nghiệp.</p>
+      <h1>{H.title}</h1>
+      <p class="hero__sub">{H.sub}</p>
+      <p>{H.text}</p>
       <div class="cta-row">
-        <a class="btn pri lg" href="/san-pham">Xem sản phẩm</a>
-        <a class="more" href="/giai-phap">Giải pháp trọn gói<svg class="i" aria-hidden="true"><use href="#next"/></svg></a>
+        <a class="btn pri lg" href={href(lang, 'products')}>{H.cta}</a>
+        <a class="more" href={href(lang, 'solutions')}>{H.cta2}<svg class="i" aria-hidden="true"><use href="#next"/></svg></a>
       </div>
     </div>
   </div>
@@ -61,7 +64,7 @@ import hero from '@/assets/img/hero.jpg';
   .hero__in {
     max-width: var(--max);
     margin: 0 auto;
-    min-height: clamp(560px, calc(100svh - var(--hd-h)), 820px);
+    min-height: clamp(560px, calc(100svh - var(--hd-h) - var(--tb-h)), 820px);
     display: flex;
     align-items: center;
   }

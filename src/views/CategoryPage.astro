@@ -1,0 +1,49 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/ui/PageHead.astro';
+import ProductBrowser from '@/components/sections/ProductBrowser.astro';
+import SectionHead from '@/components/ui/SectionHead.astro';
+import SolutionCards from '@/components/sections/SolutionCards.astro';
+import MeterFeature from '@/components/sections/MeterFeature.astro';
+import { getCatalog, counterpart, breadcrumbLd } from '@/lib/catalog';
+import { langOf, t, href, paths } from '@/i18n';
+
+interface Props {
+  /** id nhóm (khóa chung 2 ngôn ngữ). */
+  id: string;
+}
+const lang = langOf(Astro.url);
+const T = t(lang);
+const C = T.category;
+const cat = await getCatalog(lang);
+const c = cat.cats.find((x) => x.id === Astro.props.id)!;
+const items = cat.products.filter((p) => p.cat.id === c.id);
+const sols = cat.sols.filter((s) => s.cats.includes(c.id));
+const alt = (await counterpart('cat', c.id, lang === 'vi' ? 'en' : 'vi')) ?? paths.products[lang === 'vi' ? 'en' : 'vi'];
+
+const jsonLd = [
+  breadcrumbLd(Astro.site!, [[T.common.home, href(lang, 'home')], [T.productsPage.title, href(lang, 'products')], [c.name, c.url]]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: c.name,
+    itemListElement: items.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(p.url, Astro.site).href, name: p.name })),
+  },
+];
+---
+<Base title={c.name} description={c.intro} image={items[0]?.image} jsonLd={jsonLd} alt={alt}>
+  <PageHead title={c.name} crumbs={[[T.productsPage.title, href(lang, 'products')]]} lead={c.intro} image={c.banner} />
+
+  <section class="band"><div class="wrap">
+    <ProductBrowser items={items} current={c.id} />
+  </div></section>
+
+  {c.id === 'dong-ho-nuoc' && <MeterFeature />}
+
+  {sols.length > 0 && (
+    <section class="band tint"><div class="wrap">
+      <SectionHead pre={C.solPre} title={C.solTitle} lead={C.solLead} link={{ href: href(lang, 'solutions'), label: C.allSolutions }} />
+      <SolutionCards items={sols} />
+    </div></section>
+  )}
+</Base>

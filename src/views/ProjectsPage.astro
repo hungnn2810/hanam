@@ -1,0 +1,18 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/ui/PageHead.astro';
+import Gallery from '@/components/sections/Gallery.astro';
+import Lightbox from '@/components/ui/Lightbox.astro';
+import { getCatalog, breadcrumbLd } from '@/lib/catalog';
+import { langOf, t, href } from '@/i18n';
+import banner from '@/assets/img/w8.jpg';
+const lang = langOf(Astro.url);
+const T = t(lang);
+const P = T.projectsPage;
+const items = (await getCatalog(lang)).projects;
+---
+<Base title={P.title} description={P.lead} image={items[0]?.image} jsonLd={[breadcrumbLd(Astro.site!, [[T.common.home, href(lang, 'home')], [P.title, href(lang, 'projects')]])]}>
+  <PageHead title={P.heading} lead={P.lead} image={banner} />
+  <section class="band"><div class="wrap"><Gallery items={items} filter /></div></section>
+  <Lightbox />
+</Base>

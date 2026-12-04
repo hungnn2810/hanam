@@ -11,5 +11,7 @@ export default defineConfig({
   site: SITE_URL,
   trailingSlash: 'never',
   build: { format: 'directory' },
+  // Song ngữ: tiếng Việt ở URL gốc, tiếng Anh dưới /en (định tuyến tự quản trong src/i18n vì slug tiếng Anh khác).
+  // Cặp trang vi ↔ en khai báo bằng <link rel="alternate" hreflang> trong Base.astro (sitemap chỉ liệt kê URL).
   integrations: [sitemap()],
 });

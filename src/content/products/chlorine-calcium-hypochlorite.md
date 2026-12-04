@@ -15,4 +15,19 @@ specs:
     value: "45kg/thùng"
   - label: "Xuất xứ"
     value: "Việt Nam, Ấn Độ, Trung Quốc, Nhật Bản"
+en:
+  slug: "chlorine-calcium-hypochlorite"
+  name: "Chlorine Ca(OCl)₂ 70%"
+  summary: "Water disinfectant in powder or granular form."
+  specs:
+    - label: "Chemical name"
+      value: "Calcium hypochlorite"
+    - label: "Formula"
+      value: "Ca(OCl)₂"
+    - label: "Concentration"
+      value: "70%"
+    - label: "Packaging"
+      value: "45 kg drum"
+    - label: "Origin"
+      value: "Vietnam, India, China, Japan"
 ---

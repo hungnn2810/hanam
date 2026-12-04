@@ -1,0 +1,102 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/ui/PageHead.astro';
+import About from '@/components/sections/About.astro';
+import Values from '@/components/sections/Values.astro';
+import Fields from '@/components/sections/Fields.astro';
+import OrgChart from '@/components/sections/OrgChart.astro';
+import Certificates from '@/components/sections/Certificates.astro';
+import Partners from '@/components/sections/Partners.astro';
+import Lightbox from '@/components/ui/Lightbox.astro';
+import SectionHead from '@/components/ui/SectionHead.astro';
+import { breadcrumbLd } from '@/lib/catalog';
+import { site } from '@/config/site';
+import { langOf, t, href } from '@/i18n';
+import banner from '@/assets/img/w3.jpg';
+
+const lang = langOf(Astro.url);
+const T = t(lang);
+const A = T.aboutPage;
+const lead = A.lead(T.site.name, site.yearsExperience);
+---
+<Base title={A.title} description={lead} jsonLd={[breadcrumbLd(Astro.site!, [[T.common.home, href(lang, 'home')], [A.title, href(lang, 'about')]])]}>
+  <PageHead title={A.heading} lead={lead} image={banner} />
+  <nav class="toc" aria-label={A.tocAria}><div class="wrap">
+    {A.toc.map(([id, n]) => <a href={`#${id}`}>{n}</a>)}
+  </div></nav>
+
+  <About id="loi-ngo" />
+  <Values id="dinh-huong" />
+  <Fields id="linh-vuc" />
+
+  <section class="band tint" id="to-chuc"><div class="wrap">
+    <SectionHead pre={A.orgPre} title={A.orgTitle} lead={A.orgLead} />
+    <OrgChart />
+  </div></section>
+
+  <section class="band" id="chung-nhan"><div class="wrap">
+    <SectionHead pre={A.certPre} title={A.certTitle} lead={A.certLead} />
+    <Certificates />
+  </div></section>
+
+  <section class="band" id="doi-tac"><div class="wrap">
+    <SectionHead pre={A.partnersPre} title={A.partnersTitle} />
+    <Partners />
+  </div></section>
+
+  <Lightbox />
+</Base>
+
+<script>
+  // Đánh dấu mục đang xem trên thanh mục lục.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
+  const io = new IntersectionObserver(
+    (es) => es.forEach((e) => e.isIntersecting && links.forEach((l) => l.classList.toggle('on', l.hash === `#${e.target.id}`))),
+    { rootMargin: '-40% 0px -55% 0px' },
+  );
+  links.forEach((l) => {
+    const s = document.getElementById(l.hash.slice(1));
+    if (s) io.observe(s);
+  });
+</script>
+
+<style>
+  .toc {
+    margin-top: 16px;
+    position: sticky;
+    top: var(--hd-h);
+    z-index: calc(var(--z-header) - 1);
+    background: var(--bg); /* nền đặc thay vì kính mờ: blur khi cuộn tốn GPU trên máy yếu */
+    border-bottom: 1px solid var(--line);
+    padding: 0 var(--pad);
+  }
+  .toc .wrap {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .toc a {
+    flex: none;
+    padding: 16px 12px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--mute);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition:
+      color 0.2s,
+      border-color 0.2s;
+  }
+  .toc a:hover {
+    color: var(--ink);
+  }
+  .toc a.on {
+    color: var(--accent);
+    border-bottom-color: var(--accent-hi);
+  }
+  :global(html:has(.toc)) {
+    scroll-padding-top: calc(var(--hd-h) + 80px);
+  }
+</style>
