@@ -2,25 +2,20 @@
 import type { GetStaticPaths } from 'astro';
 import Base from '@/layouts/Base.astro';
 import PageHead from '@/components/ui/PageHead.astro';
-import ProductCard from '@/components/ui/ProductCard.astro';
+import ProductBrowser from '@/components/sections/ProductBrowser.astro';
 import SectionHead from '@/components/ui/SectionHead.astro';
 import SolutionCards from '@/components/sections/SolutionCards.astro';
 import MeterFeature from '@/components/sections/MeterFeature.astro';
-import {
-  getCategories, getProducts, getSolutions, categoryUrl, productUrl, breadcrumbLd, type Category,
-} from '@/lib/catalog';
+import { getCategories, getProducts, getSolutions, categoryUrl, productUrl, breadcrumbLd, type Category } from '@/lib/catalog';
 
 export const getStaticPaths = (async () =>
   (await getCategories()).map((category) => ({ params: { cat: category.id }, props: { category } }))) satisfies GetStaticPaths;
 
 const { category } = Astro.props as { category: Category };
 const c = category.data;
-const all = await getCategories();
 const items = (await getProducts()).filter((p) => p.data.category.id === category.id);
 const sols = (await getSolutions()).filter((s) => s.data.products.some((r) => r.id === category.id));
 const url = categoryUrl(category.id);
-const hasFeature = category.id === 'dong-ho-nuoc';
-const solLead = 'HANAM thi công, lắp đặt trọn gói cùng sản phẩm.';
 
 const jsonLd = [
   breadcrumbLd(Astro.site!, [['Trang chủ', '/'], ['Sản phẩm', '/san-pham'], [c.name, url]]),
@@ -33,26 +28,18 @@ const jsonLd = [
 ];
 ---
 <Base title={c.name} description={c.intro} image={items[0]?.data.image} jsonLd={jsonLd}>
-  <PageHead title={c.name} crumbs={[['Sản phẩm', '/san-pham']]} lead={c.intro}>
-    <nav class="chips" aria-label="Nhóm sản phẩm khác">
-      {all.map((x) => <a href={categoryUrl(x.id)} class:list={{ on: x.id === category.id }} aria-current={x.id === category.id ? 'page' : undefined}>{x.data.name}</a>)}
-    </nav>
-  </PageHead>
+  <PageHead title={c.name} crumbs={[['Sản phẩm', '/san-pham']]} lead={c.intro} image={c.banner} />
 
-  {/* Số khối phải lẻ để nền xen kẽ đúng (xem layout.css): có MeterFeature thì "Giải pháp liên quan"
-      thành khối riêng (3 khối), không có thì gộp chung với lưới sản phẩm (1 khối). */}
   <section class="band"><div class="wrap">
-    <div class="grid">{items.map((p) => <ProductCard product={p} />)}</div>
-    {!hasFeature && sols.length > 0 && <div class="gap-lg"><SectionHead title="Giải pháp liên quan" lead={solLead} /><SolutionCards items={sols} /></div>}
+    <ProductBrowser items={items} current={category.id} />
   </div></section>
 
-  {hasFeature && <MeterFeature />}
+  {category.id === 'dong-ho-nuoc' && <MeterFeature />}
 
-  {hasFeature && sols.length > 0 && (
-    <section class="band"><div class="wrap">
-      <SectionHead title="Giải pháp liên quan" lead={solLead} />
+  {sols.length > 0 && (
+    <section class="band tint lines"><div class="wrap">
+      <SectionHead pre="Giải pháp" title="liên quan" lead="HANAM thi công, lắp đặt trọn gói cùng sản phẩm." link={{ href: '/giai-phap', label: 'Tất cả giải pháp' }} />
       <SolutionCards items={sols} />
     </div></section>
   )}
-
 </Base>

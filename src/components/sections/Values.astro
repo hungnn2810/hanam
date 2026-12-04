@@ -7,12 +7,12 @@ const values = [
 ];
 const { id } = Astro.props as { id?: string };
 ---
-<section class="band" id={id}><div class="wrap">
-  <SectionHead eyebrow="Định hướng" title="Tầm nhìn, sứ mệnh và giá trị cốt lõi" lead="Kết nối giá trị – Kiến tạo thịnh vượng." />
+<section class="band tint lines" id={id}><div class="wrap">
+  <SectionHead pre="Tầm nhìn, sứ mệnh" title="và giá trị cốt lõi" lead="Kết nối giá trị – Kiến tạo thịnh vượng." />
   <div class="vals">
     {values.map((v) => (
-      <div class="card val">
-        <span class="ico"><svg class="i"><use href={`#${v.icon}`}/></svg></span>
+      <div class="val" data-reveal>
+        <svg class="i ico" aria-hidden="true"><use href={`#${v.icon}`}/></svg>
         <h3>{v.title}</h3>
         {v.intro && <p>{v.intro}</p>}
         <ul class="ticks">{v.items.map((x) => <li>{x}</li>)}</ul>
@@ -25,24 +25,24 @@ const { id } = Astro.props as { id?: string };
   .vals {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--gap);
+    gap: 40px clamp(32px, 5vw, 72px);
   }
-  .val {
-    padding: 32px;
-  }
-  .val .ico {
-    display: grid;
-    place-items: center;
+  .ico {
     width: 48px;
     height: 48px;
-    border-radius: 14px;
-    background: var(--brand50);
-    color: var(--brandTxt);
-    margin-bottom: 20px;
+    margin-bottom: 18px;
+    color: var(--teal);
+    stroke-width: 1.2;
+  }
+  .val h3 {
+    font-size: 24px;
+    font-weight: 400;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--teal-hi);
   }
   .val p {
-    color: var(--mute);
-    font-size: 15px;
+    margin: 12px 0 0;
+    color: var(--text2);
   }
   @media (max-width: 860px) {
     .vals {

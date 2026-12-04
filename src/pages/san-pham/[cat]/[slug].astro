@@ -1,9 +1,10 @@
 ---
+// Chi tiết sản phẩm: ảnh trên nền xanh nhạt (mép sóng) · nhãn, tên, mô tả, thông số, nút liên hệ →
+// Tổng quan & Tài liệu (nếu có) → sản phẩm cùng nhóm. Màu, chữ theo Aquatech.
 import type { GetStaticPaths } from 'astro';
 import { render } from 'astro:content';
 import { Image, getImage } from 'astro:assets';
 import Base from '@/layouts/Base.astro';
-import SpecTable from '@/components/ui/SpecTable.astro';
 import ProductCard from '@/components/ui/ProductCard.astro';
 import SectionHead from '@/components/ui/SectionHead.astro';
 import { getCategories, getProducts, categoryUrl, productUrl, breadcrumbLd, type Product } from '@/lib/catalog';
@@ -18,10 +19,12 @@ export const getStaticPaths = (async () =>
 const { product } = Astro.props as { product: Product };
 const p = product.data;
 const cat = (await getCategories()).find((c) => c.id === p.category.id)!;
+const brand = p.specs.find((s) => s.label === 'Thương hiệu')?.value;
 // Link tới form "Gửi lời nhắn" ở trang Liên hệ, điền sẵn tên sản phẩm vào nội dung.
 const askHref = `/lien-he?${new URLSearchParams({ ve: p.name })}#gui-loi-nhan`;
 const related = (await getProducts()).filter((x) => x.data.category.id === cat.id && x.id !== product.id).slice(0, 4);
 const { Content } = await render(product);
+const hasBody = !!product.body?.trim();
 
 const home = new URL(Astro.site!).origin;
 const url = productUrl(product);
@@ -35,7 +38,7 @@ const jsonLd = [
     image: imgUrl,
     url: new URL(url, Astro.site).href,
     category: cat.data.name,
-    brand: p.specs.find((s) => s.label === 'Thương hiệu')?.value,
+    brand,
     additionalProperty: p.specs.map((s) => ({ '@type': 'PropertyValue', name: s.label, value: s.value })),
     manufacturer: { '@id': `${home}/#org` },
   },
@@ -48,52 +51,83 @@ const jsonLd = [
       <a href="/">Trang chủ</a><span aria-hidden="true">/</span><a href="/san-pham">Sản phẩm</a><span aria-hidden="true">/</span><a href={categoryUrl(cat.id)}>{cat.data.name}</a><span aria-hidden="true">/</span><span aria-current="page">{p.name}</span>
     </nav>
     <div class="pd">
-      <div class:list={['pd-img', { cov: p.cover }]}>
+      <div class:list={['pd-img wave', { cov: p.cover }]}>
         <Image src={p.image} alt={p.name} widths={[480, 800]} sizes="(max-width:860px) 92vw, 600px" loading="eager" fetchpriority="high" />
       </div>
-      <div>
-        <a class="cat" href={categoryUrl(cat.id)}>{cat.data.name}</a>
+      <div class="pd-info">
+        <div class="tags">
+          <a class="tag" href={categoryUrl(cat.id)}>{cat.data.name}</a>
+          {brand && <span class="tag soft">{brand}</span>}
+        </div>
         <h1>{p.name}</h1>
-        <p class="lead">{p.summary}</p>
-        <SpecTable specs={p.specs} />
-        <div class="prose"><Content /></div>
-        <div class="cta-row pd-cta">
-          <a class="btn pri" href={`tel:${site.hotlines[0].tel}`}><svg class="i"><use href="#phone"/></svg>Gọi tư vấn {site.hotlines[0].label}</a>
+        <p class="pd-sum">{p.summary}</p>
+        {p.specs.length > 0 && (
+          <>
+            <h2 class="pd-h">Thông số kỹ thuật</h2>
+            <table class="specs"><tbody>{p.specs.map((s) => <tr><th scope="row">{s.label}</th><td>{s.value}</td></tr>)}</tbody></table>
+          </>
+        )}
+        <div class="cta-row">
+          <a class="btn pri lg" href={`tel:${site.hotlines[0].tel}`}><svg class="i" aria-hidden="true"><use href="#phone"/></svg>Gọi tư vấn {site.hotlines[0].label}</a>
           {site.zalo
-            ? <a class="btn line" href={site.zalo} target="_blank" rel="noopener">Chat Zalo</a>
-            : <a class="btn line" href={askHref}><svg class="i"><use href="#mail"/></svg>Gửi câu hỏi</a>}
+            ? <a class="btn line lg" href={site.zalo} target="_blank" rel="noopener">Chat Zalo</a>
+            : <a class="btn line lg" href={askHref}>Gửi câu hỏi</a>}
         </div>
         {p.tempImage && <p class="note">Ảnh minh họa – sản phẩm thực tế có thể khác.</p>}
       </div>
     </div>
   </div></section>
 
+  {(hasBody || p.docs.length > 0) && (
+    <section class="band"><div class="wrap more-info">
+      {hasBody && (
+        <div>
+          <h2>Tổng quan</h2>
+          <div class="prose"><Content /></div>
+        </div>
+      )}
+      {p.docs.length > 0 && (
+        <div>
+          <h2>Tài liệu</h2>
+          <ul class="docs">
+            {p.docs.map((d) => (
+              <li><a href={d.file} target="_blank" rel="noopener">
+                <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6m-3-3 3 3 3-3"/></svg>
+                <span>{d.label}</span><small>PDF</small>
+              </a></li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div></section>
+  )}
+
   {related.length > 0 && (
-    <section class="band"><div class="wrap">
-      <SectionHead title="Sản phẩm cùng nhóm" link={{ href: categoryUrl(cat.id), label: `Tất cả ${cat.data.name.toLowerCase()}` }} />
+    <section class="band tint"><div class="wrap">
+      <SectionHead pre="Sản phẩm" title="cùng nhóm" link={{ href: categoryUrl(cat.id), label: `Tất cả ${cat.data.name.toLowerCase()}` }} />
       <div class="grid">{related.map((r) => <ProductCard product={r} />)}</div>
     </div></section>
   )}
 
-
   {/* Thanh gọi + Zalo/email dính đáy màn hình trên điện thoại. */}
   <div class="mbar">
-    <a href={`tel:${site.hotlines[0].tel}`}><svg class="i"><use href="#phone"/></svg>Gọi tư vấn</a>
+    <a href={`tel:${site.hotlines[0].tel}`}><svg class="i" aria-hidden="true"><use href="#phone"/></svg>Gọi tư vấn</a>
     {site.zalo
       ? <a class="za" href={site.zalo} target="_blank" rel="noopener">Chat Zalo</a>
-      : <a class="em" href={askHref}><svg class="i"><use href="#mail"/></svg>Gửi câu hỏi</a>}
+      : <a class="em" href={askHref}>Gửi câu hỏi</a>}
   </div>
 </Base>
 
 <style>
   .pd-band {
-    padding-top: clamp(32px, 4vw, 48px);
+    padding-top: clamp(28px, 3vw, 44px);
   }
   .pd {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(32px, 5vw, 72px);
+    gap: clamp(32px, 6vw, 96px);
     align-items: start;
+    margin-top: 12px;
   }
   @media (max-width: 860px) {
     .pd {
@@ -101,21 +135,21 @@ const jsonLd = [
     }
   }
   .pd-img {
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: var(--r);
-    padding: 32px;
+    position: sticky;
+    top: calc(var(--hd-h) + 24px);
     display: grid;
     place-items: center;
     aspect-ratio: 1;
+    padding: 48px 48px 72px;
+    border-radius: var(--r-lg) var(--r-lg) 0 0;
+    background: light-dark(#f2fafc, #e4eef3); /* nền tối vẫn để ô ảnh sáng: ảnh sản phẩm nền trắng + multiply sẽ bị tối đen trên nền tối */
     overflow: hidden;
-    position: sticky;
-    top: 96px;
   }
   .pd-img :global(img) {
     max-height: 100%;
     width: auto;
     object-fit: contain;
+    mix-blend-mode: multiply;
   }
   .pd-img.cov {
     padding: 0;
@@ -124,40 +158,93 @@ const jsonLd = [
     width: 100%;
     height: 100%;
     object-fit: cover;
+    mix-blend-mode: normal;
   }
   @media (max-width: 860px) {
     .pd-img {
       position: static;
       aspect-ratio: 4/3;
+      padding: 24px 24px 48px;
     }
   }
-  .pd a.cat {
-    display: inline-block;
-    color: var(--brandTxt);
-    font-weight: 500;
-    font-size: 15px;
-    text-decoration: none;
-    margin-bottom: 8px;
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
   }
-  .pd a.cat:hover {
-    text-decoration: underline;
+  .tags a {
+    text-decoration: none;
+  }
+  .tags a:hover {
+    background: var(--teal-dk);
   }
   .pd h1 {
-    font-size: clamp(30px, 3.6vw, 42px);
-    margin-bottom: 12px;
+    font-size: clamp(32px, 1.4rem + 2vw, 50px);
+    margin-bottom: 16px;
   }
-  .prose {
-    margin: 0 0 28px;
-    max-width: 62ch;
-    color: var(--ink);
+  .pd-sum {
+    font-size: clamp(18px, 1rem + 0.4vw, 21px);
+    line-height: 1.5;
+    color: var(--teal-hi);
+    margin-bottom: 28px;
   }
-  .prose :global(ul) {
-    padding-left: 20px;
+  .pd-h {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--mute);
+  }
+  .pd .specs {
+    margin: 4px 0 32px;
   }
   .note {
     font-size: 14px;
     color: var(--mute);
     margin-top: 16px;
+  }
+  .more-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: 48px clamp(32px, 6vw, 96px);
+  }
+  .prose {
+    max-width: 68ch;
+    font-size: 17px;
+  }
+  .prose :global(ul) {
+    padding-left: 20px;
+  }
+  .docs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .docs a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    border-radius: var(--r-sm);
+    background: var(--tint);
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .docs a:hover {
+    color: var(--teal);
+  }
+  .docs svg {
+    width: 22px;
+    height: 22px;
+    color: var(--teal);
+  }
+  .docs small {
+    margin-left: auto;
+    color: var(--mute);
   }
   .mbar {
     display: none;
@@ -172,8 +259,7 @@ const jsonLd = [
       bottom: 0;
       z-index: var(--z-float);
       background: var(--card);
-      border-top: 1px solid var(--line);
-      box-shadow: 0 -4px 16px rgba(15, 29, 43, 0.08);
+      box-shadow: 0 -6px 20px rgba(27, 58, 112, 0.1);
       padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
       gap: 8px;
     }
@@ -183,21 +269,20 @@ const jsonLd = [
       justify-content: center;
       gap: 8px;
       min-height: 48px;
-      border-radius: var(--r-sm);
+      border-radius: var(--r-pill);
       text-decoration: none;
       font-weight: 600;
       color: #fff;
     }
     .mbar a:first-child {
-      background: var(--brand);
+      background: var(--teal);
     }
     .mbar a.za {
       background: #0068ff;
     }
     .mbar a.em {
-      background: var(--card);
-      color: var(--ink);
-      border: 1px solid var(--line2);
+      color: var(--teal);
+      border: 1.5px solid currentColor;
     }
     :global(body:has(.mbar) .float) {
       display: none;

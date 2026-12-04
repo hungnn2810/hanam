@@ -1,9 +1,9 @@
 ---
-import '@fontsource/be-vietnam-pro/400.css';
-import '@fontsource/be-vietnam-pro/500.css';
-import '@fontsource/be-vietnam-pro/600.css';
-import '@fontsource/be-vietnam-pro/700.css';
+import '@fontsource-variable/plus-jakarta-sans';
 import '@/styles/global.css';
+// Tải trước 2 bộ chữ dùng ngay màn hình đầu (Latin + tiếng Việt) → chữ không bị "nhảy" khi font về muộn.
+import fontLatin from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
+import fontVi from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-vietnamese-wght-normal.woff2?url';
 import { getImage } from 'astro:assets';
 import Icons from '@/components/layout/Icons.astro';
 import Header from '@/components/layout/Header.astro';
@@ -53,13 +53,19 @@ const org = {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{fullTitle}</title>
+<link rel="preload" href={fontLatin} as="font" type="font/woff2" crossorigin>
+<link rel="preload" href={fontVi} as="font" type="font/woff2" crossorigin>
 <meta name="description" content={description}>
 <link rel="canonical" href={canonical}>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="sitemap" href="/sitemap-index.xml">
-<meta name="theme-color" content="#0f2740">
+<meta name="theme-color" content="#ffffff">
+{/* Bật hiệu ứng hiện dần trước khi trang vẽ (tránh nháy). Không JS / giảm chuyển động → nội dung hiện đủ ngay. */}
+<script is:inline>
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('rv-on');
+</script>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:site_name" content="HANAM">

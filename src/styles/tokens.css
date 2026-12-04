@@ -1,42 +1,54 @@
-/* Biến thiết kế: màu, bo góc, bóng, chữ, khoảng cách, lớp z. Đổi ở đây là đổi toàn site. */
+/* Biến thiết kế: màu, bo góc, bóng, chữ, khoảng cách, lớp z. Đổi ở đây là đổi toàn site.
+   Hướng giao diện v2 (12/2026) theo Aquatech: nền trắng thoáng, khối xanh rất nhạt, tiêu đề nét mảnh màu
+   xanh đậm, điểm nhấn xanh ngọc, ảnh bo mềm có mép lượn sóng. Bermad chỉ dùng cho mega menu và bộ lọc sản phẩm. */
 :root {
   color-scheme: light dark;
-  /* màu */
-  --bg: light-dark(#ffffff, #0e1620);
-  --bg2: light-dark(#f5f7fa, #121c27);
-  --card: light-dark(#ffffff, #16222e);
-  --ink: light-dark(#0f1d2b, #e6ebf0);
-  --text2: light-dark(#3d4a59, #c3ccd6);
-  --mute: light-dark(#566475, #9eabb8);
-  --line: light-dark(#e3e8ee, #26333f);
-  --line2: light-dark(#cdd5de, #34424f);
+  /* nền & chữ */
+  --bg: light-dark(#ffffff, #0b1626);
+  --tint: light-dark(#eaf7fa, #0f1f31); /* khối nhấn nhạt (Aquatech #eaf7fa) */
+  --card: light-dark(#ffffff, #12233a);
+  --ink: light-dark(#1b3a70, #e3ecf6); /* tiêu đề & chữ chính: xanh đậm (Aquatech #1f3d7c) */
+  --text2: light-dark(#3d5478, #c0cfe0);
+  --mute: light-dark(#5b6f8c, #93a7bf);
+  --line: light-dark(#dbe7ef, #22364d);
+  --line2: light-dark(#c3d5e2, #31496480);
+  /* xanh ngọc: nút, link, nhãn. --teal đủ tương phản cho chữ nhỏ (4.7:1 trên trắng);
+     --teal-hi sáng hơn, chỉ dùng cho chữ lớn ≥24px hoặc đường nét. */
+  --teal: light-dark(#0a7d9c, #47c3e2);
+  --teal-dk: #08667f;
+  --teal-hi: light-dark(#0f9fc4, #5fd0ec);
+  --teal50: light-dark(#dff2f7, #12304a);
+  /* thương hiệu HANAM (logo) */
   --brand: #1557b0;
-  --brandDk: #0f468f;
-  --brandTxt: light-dark(#1557b0, #86b5ec);
-  --brand50: light-dark(#eaf1fb, #172a40);
-  --navy: #0f2740;
-  /* hình khối */
-  --r: 16px; /* thẻ */
-  --r-lg: 24px; /* khối lớn, dải CTA */
-  --r-sm: 10px; /* nút, ô nhỏ */
-  --shadow: 0 1px 2px rgba(15, 29, 43, 0.04), 0 8px 24px -12px rgba(15, 29, 43, 0.14);
-  --shadow-h: 0 2px 6px rgba(15, 29, 43, 0.05), 0 24px 48px -20px rgba(15, 29, 43, 0.24);
+  --navy: #0f2a52;
+  /* hình khối: bo mềm, không góc nhọn */
+  --r: 16px;
+  --r-lg: 24px;
+  --r-sm: 10px;
+  --r-pill: 999px;
+  --shadow: 0 2px 4px rgba(27, 58, 112, 0.04), 0 12px 32px -16px rgba(27, 58, 112, 0.22);
+  --shadow-h: 0 4px 10px rgba(27, 58, 112, 0.06), 0 24px 48px -20px rgba(27, 58, 112, 0.32);
+  /* mép lượn sóng (Aquatech): dùng làm mask cho đáy ảnh */
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0h400v14C330 40 262 38 196 24S72 2 0 22z'/%3E%3C/svg%3E");
   /* chữ */
-  --sans: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   /* bố cục */
   --pad: max(5vw, 16px);
-  --gap: 24px;
+  --max: 1240px;
+  --gap: 28px;
   --z-header: 50;
   --z-float: 60;
   --z-modal: 100;
   --z-skip: 200;
-  /* header & menu */
-  --hd-h: 68px;
+  --hd-h: 84px;
   --ease: cubic-bezier(0.2, 0, 0, 1);
-  --hover: light-dark(#eef2f7, #1c2834);
-  --subtle: light-dark(#f6f8fb, #18242f);
-  --shadow-lg: 0 2px 6px rgba(15, 29, 43, 0.04), 0 24px 56px -20px rgba(15, 29, 43, 0.22);
+  --hover: light-dark(#f1f8fb, #152a42);
   interpolate-size: allow-keywords;
+}
+@media (max-width: 600px) {
+  :root {
+    --hd-h: 66px;
+  }
 }
 :root[data-theme="light"] {
   color-scheme: light;

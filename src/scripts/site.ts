@@ -1,11 +1,12 @@
-// Hành vi chung mọi trang: dropdown menu desktop + menu mobile.
+// Hành vi chung mọi trang: mega menu desktop, menu mobile, bóng header khi cuộn, hiện dần khi cuộn tới.
 const header = document.getElementById('hd');
 const toggle = header?.querySelector<HTMLButtonElement>('.nav__toggle');
 const mobile = document.getElementById('mobile-menu');
 const drops = [...document.querySelectorAll<HTMLDetailsElement>('.nav__dropdown')];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
-/** Đóng dropdown có hiệu ứng (panel mờ dần rồi mới bỏ [open]). */
+/* ---------- mega menu ---------- */
+/** Đóng panel có hiệu ứng (panel mờ dần rồi mới bỏ [open]). */
 const closeDrop = (d: HTMLDetailsElement) => {
   if (!d.open || d.hasAttribute('data-closing')) return;
   const panel = d.querySelector<HTMLElement>('.nav__panel');
@@ -27,38 +28,24 @@ const closeDrop = (d: HTMLDetailsElement) => {
 };
 const isOpen = (d: HTMLDetailsElement) => d.open && !d.hasAttribute('data-closing');
 
-/** Panel canh giữa nút; nếu tràn mép màn hình thì dịch vào trong (chừa lề 16px). */
-const fit = (d: HTMLDetailsElement) => {
-  const panel = d.querySelector<HTMLElement>('.nav__panel');
-  if (!panel) return;
-  const r = d.getBoundingClientRect();
-  const w = panel.offsetWidth;
-  const left = r.left + r.width / 2 - w / 2;
-  const vw = document.documentElement.clientWidth;
-  const dx = Math.max(16 - left, 0) - Math.max(left + w - (vw - 16), 0);
-  panel.style.setProperty('--dx', `${Math.round(dx)}px`);
-};
-
 for (const d of drops) {
-  const summary = d.querySelector('summary')!;
-  summary.addEventListener('click', (e) => {
+  d.querySelector('summary')!.addEventListener('click', (e) => {
     e.preventDefault();
     if (isOpen(d)) return closeDrop(d);
     d.removeAttribute('data-closing');
     for (const o of drops) if (o !== d) closeDrop(o);
     d.open = true;
-    fit(d);
   });
   // Bấm một mục trong panel: đóng ngay (tránh panel còn mở khi trang chuyển hoặc nhảy anchor).
   d.addEventListener('click', (e) => {
     if ((e.target as Element).closest('.nav__panel a')) d.open = false;
   });
 }
-
 document.addEventListener('click', (e) => {
   for (const d of drops) if (isOpen(d) && !d.contains(e.target as Node)) closeDrop(d);
 });
 
+/* ---------- menu mobile ---------- */
 const setMobile = (open: boolean) => {
   if (!toggle || !mobile) return;
   toggle.setAttribute('aria-expanded', String(open));
@@ -83,3 +70,55 @@ document.addEventListener('keydown', (e) => {
     toggle?.focus();
   }
 });
+
+/* ---------- bóng header khi đã cuộn ---------- */
+const root = document.documentElement;
+const onScroll = () => root.classList.toggle('scrolled', scrollY > 48);
+addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+/* ---------- hiện dần khi cuộn tới ----------
+   html.rv-on do script đầu trang (Base.astro) gắn khi có IntersectionObserver và không bật giảm chuyển động.
+   Danh sách phần tử ở REVEAL phải khớp selector trong styles/base.css (CSS ẩn sẵn trước khi vẽ – không nháy).
+   Xong hiệu ứng thì đổi .in → .shown để thẻ dùng lại transition hover của chính nó. */
+const REVEAL = ['main .head', 'main .card', 'main [data-reveal]'].join(',');
+if (root.classList.contains('rv-on')) {
+  const els = [...document.querySelectorAll<HTMLElement>(REVEAL)];
+  const io = new IntersectionObserver(
+    (entries) => {
+      let i = 0;
+      for (const e of entries) {
+        const el = e.target as HTMLElement;
+        // Phần tử đã nằm phía trên màn hình (vào trang qua #anchor, nút Back khôi phục vị trí cuộn):
+        // hiện ngay, không chạy hiệu ứng – tránh khoảng trống rồi "bật" ra khi người dùng cuộn ngược lên.
+        if (!e.isIntersecting && e.boundingClientRect.bottom < 0) {
+          io.unobserve(el);
+          el.classList.add('shown');
+          continue;
+        }
+        if (!e.isIntersecting) continue;
+        io.unobserve(el);
+        el.style.setProperty('--i', String(Math.min(i++, 6)));
+        el.classList.add('in');
+        const clean = () => {
+          el.classList.add('shown');
+          el.classList.remove('in');
+          el.style.removeProperty('--i');
+        };
+        el.addEventListener('transitionend', (ev) => ev.target === el && ev.propertyName === 'opacity' && clean());
+        setTimeout(clean, 1600); // dự phòng khi transitionend không bắn (tab ẩn)
+      }
+    },
+    { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+  );
+  for (const el of els) io.observe(el);
+}
+
+/* ---------- dừng hiệu ứng chạy vô tận khi không nhìn thấy (logo đối tác) – đỡ tốn CPU/pin trên điện thoại ---------- */
+const loops = document.querySelectorAll<HTMLElement>('[data-loop]');
+if (loops.length && 'IntersectionObserver' in window) {
+  const lo = new IntersectionObserver((entries) => {
+    for (const e of entries) (e.target as HTMLElement).toggleAttribute('data-off', !e.isIntersecting);
+  });
+  loops.forEach((el) => lo.observe(el));
+}

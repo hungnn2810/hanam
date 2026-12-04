@@ -13,22 +13,45 @@
   const lb = document.getElementById('lb')!;
   const img = document.getElementById('lbi') as HTMLImageElement;
   const cap = document.getElementById('lbc')!;
+  const root = document.documentElement;
   let list: HTMLElement[] = [];
   let i = 0;
   let opener: HTMLElement | null = null;
 
+  /** Tải trước ảnh bên cạnh để bấm/vuốt sang là có ngay. */
+  const preload = (k: number) => {
+    const el = list[(k + list.length) % list.length];
+    if (el?.dataset.full) new Image().src = el.dataset.full;
+  };
   const show = () => {
     const el = list[i];
-    img.src = el.dataset.full!;
-    img.alt = el.dataset.cap ?? '';
+    const src = el.dataset.full!;
     cap.textContent = `${el.dataset.cap} · ${i + 1}/${list.length}`;
+    img.alt = el.dataset.cap ?? '';
+    // Ẩn ảnh cũ ngay, hiện ảnh mới khi đã giải mã xong – không còn nháy ảnh trước.
+    img.classList.add('ld');
+    const want = src;
+    const tmp = new Image();
+    tmp.src = src;
+    tmp
+      .decode()
+      .catch(() => {})
+      .then(() => {
+        if (list[i]?.dataset.full !== want) return; // đã chuyển sang ảnh khác trong lúc chờ
+        img.src = src;
+        img.classList.remove('ld');
+      });
+    preload(i + 1);
+    preload(i - 1);
   };
   const step = (d: number) => {
+    if (list.length < 2) return;
     i = (i + d + list.length) % list.length;
     show();
   };
   const close = () => {
     lb.classList.remove('open');
+    root.classList.remove('lb-open');
     opener?.focus();
   };
 
@@ -38,8 +61,10 @@
     list = [...document.querySelectorAll<HTMLElement>(`[data-lb="${el.dataset.lb}"]`)].filter((x) => !x.closest('[hidden]'));
     i = list.indexOf(el);
     opener = el;
+    img.removeAttribute('src');
     show();
     lb.classList.add('open');
+    root.classList.add('lb-open');
     document.getElementById('lbx')!.focus();
   });
   document.getElementById('lbp')!.addEventListener('click', () => step(-1));
@@ -51,7 +76,31 @@
     if (e.key === 'Escape') close();
     if (e.key === 'ArrowLeft') step(-1);
     if (e.key === 'ArrowRight') step(1);
+    // Giữ Tab trong hộp xem ảnh
+    if (e.key === 'Tab') {
+      const f = [...lb.querySelectorAll<HTMLElement>('button')];
+      const first = f[0];
+      const last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) (e.preventDefault(), last.focus());
+      else if (!e.shiftKey && document.activeElement === last) (e.preventDefault(), first.focus());
+    }
   });
+
+  // Vuốt ngang trên điện thoại để chuyển ảnh
+  let x0: number | null = null;
+  let y0 = 0;
+  lb.addEventListener('touchstart', (e) => ((x0 = e.touches[0].clientX), (y0 = e.touches[0].clientY)), { passive: true });
+  lb.addEventListener(
+    'touchend',
+    (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      const dy = e.changedTouches[0].clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+    },
+    { passive: true },
+  );
 </script>
 
 <style>
@@ -73,8 +122,13 @@
   }
   .lb img {
     max-height: 80vh;
+    max-height: 80dvh;
+    transition: opacity 0.2s var(--ease);
     margin: 0 auto;
     border-radius: var(--r-sm);
+  }
+  .lb img.ld {
+    opacity: 0;
   }
   .lb p {
     color: #d4deea;

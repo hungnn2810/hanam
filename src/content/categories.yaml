@@ -1,26 +1,37 @@
 # Nhóm sản phẩm. id = URL /san-pham/<id>. `intro` hiện ở đầu trang nhóm (và là mô tả SEO).
+# banner: ảnh cảnh thật cho đầu trang nhóm và mega menu (không dùng ảnh sản phẩm nền trắng).
 - id: dong-ho-nuoc
   name: Đồng hồ nước
+  icon: gauge
+  banner: ../assets/img/meters.jpg
   order: 1
   tagline: DAEHAN Hàn Quốc, cỡ 15–300mm, đọc số từ xa
   intro: Đồng hồ nước điện tử không từ tính DAEHAN (Hàn Quốc) cỡ 15–300mm, từ dân dụng đến công nghiệp mặt bích, kèm giải pháp đồng hồ thông minh đọc chỉ số từ xa.
 - id: van-cong-nghiep
   name: Van công nghiệp
+  icon: valve
+  banner: ../assets/img/valves.jpg
   order: 2
   tagline: Van tay, van điều khiển cho nhà máy, trạm bơm
   intro: Van tay, van điều khiển công nghiệp cho nhà máy nước, trạm bơm và hệ thống xử lý nước cấp, nước thải.
 - id: thiet-bi-phong-thi-nghiem
   name: Thiết bị phòng thí nghiệm
+  icon: flask
+  banner: ../assets/img/lab-room.jpg
   order: 3
   tagline: Thiết bị đo, dụng cụ và nội thất thí nghiệm
   intro: Thiết bị, dụng cụ đo phòng thí nghiệm và phòng hóa chất; thiết kế, sản xuất nội thất phòng thí nghiệm.
 - id: vat-tu-nganh-nuoc
   name: Vật tư ngành nước
+  icon: pipe
+  banner: ../assets/img/p8.jpg
   order: 4
   tagline: Vật tư cấp thoát nước, điện và tự động hóa
   intro: Vật tư, thiết bị ngành nước, ngành điện và tự động hóa cho công trình cấp thoát nước.
 - id: hoa-chat
   name: Hóa chất
+  icon: drop
+  banner: ../assets/img/bags.jpg
   order: 5
   tagline: PAC, PAM, Chlorine, xút và hóa chất thí nghiệm
   intro: Hóa chất xử lý nước sinh hoạt và công nghiệp – keo tụ PAC, trợ keo tụ PAM, phèn sắt, xút, Chlorine, Javen, muối – và hóa chất thí nghiệm.

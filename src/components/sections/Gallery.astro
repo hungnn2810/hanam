@@ -1,5 +1,6 @@
 ---
-// Lưới ảnh công trình đồng đều, chú thích dưới ảnh; bấm để xem lớn (cần <Lightbox /> trên trang).
+// Thẻ công trình (Aquatech "Our Work"): thẻ trắng bóng mềm, ảnh mép dưới lượn sóng, nhãn nhóm + chú thích.
+// Bấm ảnh để xem lớn (cần <Lightbox /> trên trang). filter = hàng chip lọc theo nhóm + đếm số công trình.
 import { Image, getImage } from 'astro:assets';
 import type { Project } from '@/lib/catalog';
 interface Props {
@@ -17,13 +18,14 @@ const list = await Promise.all(items.map(async (i) => ({ ...i, full: (await getI
       {groups.map((g) => <button type="button" data-g={g} aria-pressed="false">{g}</button>)}
     </div>
   )}
+  {filter && <p class="count" aria-live="polite">Hiển thị {items.length} công trình</p>}
   <div class="gal">
     {list.map((i) => (
-      <figure data-group={i.data.group}>
-        <button type="button" data-lb="gal" data-full={i.full} data-cap={i.data.caption} aria-label={`Xem lớn: ${i.data.caption}`}>
-          <Image src={i.data.image} alt={i.data.caption} widths={[400, 640]} sizes="(max-width:860px) 46vw, 380px" />
+      <figure class="pj" data-group={i.data.group} data-reveal>
+        <button type="button" class="wave" data-lb="gal" data-full={i.full} data-cap={i.data.caption} aria-label={`Xem lớn: ${i.data.caption}`}>
+          <Image src={i.data.image} alt={i.data.caption} widths={[400, 640]} sizes="(max-width:860px) 92vw, 400px" />
         </button>
-        <figcaption>{i.data.caption}</figcaption>
+        <figcaption><span class="tag soft">{i.data.group}</span>{i.data.caption}</figcaption>
       </figure>
     ))}
   </div>
@@ -32,6 +34,7 @@ const list = await Promise.all(items.map(async (i) => ({ ...i, full: (await getI
 <script>
   document.querySelectorAll<HTMLElement>('.gwrap').forEach((wrap) => {
     const figs = [...wrap.querySelectorAll<HTMLElement>('.gal > figure')];
+    const count = wrap.querySelector('.count');
     wrap.querySelector('.filter')?.addEventListener('click', (e) => {
       const t = (e.target as Element).closest<HTMLButtonElement>('button');
       if (!t) return;
@@ -39,52 +42,78 @@ const list = await Promise.all(items.map(async (i) => ({ ...i, full: (await getI
         x.classList.toggle('on', x === t);
         x.setAttribute('aria-pressed', String(x === t));
       });
-      figs.forEach((f) => (f.hidden = !!t.dataset.g && f.dataset.group !== t.dataset.g));
+      let n = 0;
+      figs.forEach((f) => {
+        f.hidden = !!t.dataset.g && f.dataset.group !== t.dataset.g;
+        if (!f.hidden) n++;
+      });
+      if (count) count.textContent = `Hiển thị ${n} công trình`;
     });
   });
 </script>
 
 <style>
+  .count {
+    margin: -16px 0 24px;
+    font-size: 14.5px;
+    color: var(--mute);
+  }
   .gal {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 32px var(--gap);
+    gap: var(--gap);
   }
-  .gal figure {
-    margin: 0;
-  }
-  .gal button {
-    display: block;
-    width: 100%;
-    border: 0;
-    padding: 0;
-    border-radius: var(--r);
-    overflow: hidden;
-    cursor: zoom-in;
-    background: var(--line);
-  }
-  .gal :global(img) {
-    width: 100%;
-    aspect-ratio: 3/2;
-    object-fit: cover;
-    transition: transform 0.5s;
-  }
-  .gal button:hover :global(img) {
-    transform: scale(1.04);
-  }
-  .gal figcaption {
-    margin-top: 12px;
-    font-size: 15px;
-    font-weight: 500;
-  }
-  @media (max-width: 860px) {
+  @media (max-width: 960px) {
     .gal {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px 12px;
     }
-    .gal figcaption {
-      font-size: 14px;
-      margin-top: 8px;
+  }
+  @media (max-width: 600px) {
+    .gal {
+      grid-template-columns: minmax(0, 1fr);
     }
+  }
+  .pj {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--card);
+    border-radius: var(--r);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition:
+      box-shadow 0.3s var(--ease),
+      opacity 0.8s var(--ease),
+      translate 0.8s var(--ease);
+  }
+  .pj:hover {
+    box-shadow: var(--shadow-h);
+  }
+  .pj button {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: var(--tint);
+    cursor: zoom-in;
+    overflow: hidden;
+  }
+  .pj :global(img) {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    transition: transform 0.8s var(--ease);
+  }
+  .pj:hover :global(img) {
+    transform: scale(1.05);
+  }
+  .pj figcaption {
+    display: grid;
+    justify-items: start;
+    gap: 10px;
+    padding: 8px 22px 24px;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--ink);
   }
 </style>

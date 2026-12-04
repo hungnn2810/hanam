@@ -1,20 +1,23 @@
 ---
-// Tiêu đề khối: H2 + mô tả ngắn bên dưới; link "Xem tất cả" (nếu có) canh phải cùng hàng.
+// Tiêu đề khối (Aquatech "Sustainable Solutions for Industry"): H2 nét mảnh, cụm `pre` đứng đầu tô xanh ngọc;
+// mô tả bên dưới; link "… ›" canh phải.
 interface Props {
   title: string;
+  /** Cụm chữ xanh ngọc đứng trước `title` – vd. pre="Giải pháp trọn gói" title="cho ngành nước". */
+  pre?: string;
   /** Nhãn nhỏ phía trên tiêu đề (tuỳ chọn). */
   eyebrow?: string;
   lead?: string;
   link?: { href: string; label: string };
   center?: boolean;
 }
-const { title, eyebrow, lead, link, center = false } = Astro.props;
+const { title, pre, eyebrow, lead, link, center = false } = Astro.props;
 ---
 <div class:list={['head', { center }]}>
   <div>
     {eyebrow && <span class="eyebrow">{eyebrow}</span>}
-    <h2>{title}</h2>
+    <h2>{pre && <><em>{pre}</em> </>}{title}</h2>
     {lead && <p class="lead">{lead}</p>}
   </div>
-  {link && <a class="arrow-link" href={link.href}>{link.label}<svg class="i"><use href="#arrow"/></svg></a>}
+  {link && <a class="more" href={link.href}>{link.label}<svg class="i" aria-hidden="true"><use href="#next"/></svg></a>}
 </div>

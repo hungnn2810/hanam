@@ -12,10 +12,10 @@ const specs = [
 ---
 <section class="band"><div class="wrap two center-y">
   <div>
-    <h2>Đồng hồ DAEHAN &amp; giải pháp đo từ xa</h2>
+    <h2><em>Đồng hồ DAEHAN</em> &amp; giải pháp đo từ xa</h2>
     <p class="lead">Đồng hồ nước điện tử không từ tính, từ dân dụng đến công nghiệp, kèm giải pháp đồng hồ thông minh đọc chỉ số từ xa và phần mềm quản lý.</p>
     <table class="specs"><tbody>{specs.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody></table>
-    <a class="btn pri" href={`tel:${site.hotlines[0].tel}`}><svg class="i"><use href="#phone"/></svg>Tư vấn {site.hotlines[0].label}</a>
+    <a class="btn pri" href={`tel:${site.hotlines[0].tel}`}><svg class="i" aria-hidden="true"><use href="#phone"/></svg>Tư vấn {site.hotlines[0].label}</a>
   </div>
   <div class="feature-img"><Image src={smart} alt="Sơ đồ giải pháp đồng hồ thông minh đo từ xa" widths={[480, 700]} sizes="(max-width:860px) 92vw, 560px" /></div>
 </div></section>
@@ -23,8 +23,8 @@ const specs = [
 <style>
   .feature-img {
     background: #fff;
-    border: 1px solid var(--line);
     border-radius: var(--r);
     padding: 24px;
+    box-shadow: var(--shadow);
   }
 </style>

@@ -1,62 +1,56 @@
 ---
+// Thư ngỏ (trang Giới thiệu): chữ bên trái, ảnh văn phòng bên phải (mép dưới lượn sóng) + ảnh đội ngũ bên dưới; thông tin pháp lý.
 import { Image } from 'astro:assets';
 import office from '@/assets/img/office.jpg';
 import meeting from '@/assets/img/meeting.jpg';
 import { site } from '@/config/site';
 interface Props {
   id?: string;
-  /** Bản rút gọn cho trang chủ: bỏ bảng thông tin, thêm link sang /gioi-thieu. */
-  short?: boolean;
 }
-const { id, short = false } = Astro.props;
+const { id } = Astro.props;
 ---
 <section class="band" id={id}><div class="wrap two">
-  <div class="photo">
-    <Image src={office} alt="Văn phòng HANAM" widths={[480, 720, 1000]} sizes="(max-width:860px) 92vw, 580px" />
-    <Image class="sm" src={meeting} alt="Đội ngũ HANAM làm việc cùng đối tác" widths={[320, 560]} sizes="(max-width:860px) 48vw, 300px" />
-  </div>
-  <div>
-    <h2>{short ? `Hơn ${site.yearsExperience} năm đồng hành cùng ngành nước` : 'Kính gửi Quý khách hàng, Quý đối tác'}</h2>
+  <div data-reveal>
+    <h2>Kính gửi <em>Quý khách hàng, Quý đối tác</em></h2>
     <p class="lead">{site.name} xin gửi lời chào trân trọng và lời cảm ơn chân thành đến Quý khách hàng, Quý đối tác đã luôn tin tưởng và đồng hành cùng chúng tôi.</p>
     <p>Chúng tôi cam kết không ngừng đổi mới, cải tiến công nghệ nhằm mang đến những giải pháp tối ưu, đáp ứng nhu cầu ngày càng cao của ngành nước nói riêng và ngành công nghiệp nói chung.</p>
-    <blockquote class="quote">{site.slogan}</blockquote>
-    {short ? (
-      <a class="btn line" href="/gioi-thieu">Tìm hiểu về HANAM <svg class="i"><use href="#arrow"/></svg></a>
-    ) : (
-      <dl class="info">
-        <div><dt>Tên quốc tế</dt><dd>{site.intlName}</dd></div>
-        <div><dt>Mã số thuế</dt><dd>{site.taxId}</dd></div>
-        <div><dt>Trụ sở</dt><dd>{site.headOffice}</dd></div>
-        <div><dt>Văn phòng giao dịch</dt><dd>{site.tradingOffice}</dd></div>
-      </dl>
-    )}
+    <p class="slogan">{site.slogan}</p>
+    <dl class="info">
+      <div><dt>Tên quốc tế</dt><dd>{site.intlName}</dd></div>
+      <div><dt>Mã số thuế</dt><dd>{site.taxId}</dd></div>
+      <div><dt>Trụ sở</dt><dd>{site.headOffice}</dd></div>
+      <div><dt>Văn phòng giao dịch</dt><dd>{site.tradingOffice}</dd></div>
+    </dl>
+  </div>
+  <div class="photos" data-reveal>
+    <Image class="wave" src={office} alt="Văn phòng HANAM" widths={[480, 720, 1000]} sizes="(max-width:860px) 92vw, 560px" />
+    <Image src={meeting} alt="Đội ngũ HANAM làm việc cùng đối tác" widths={[320, 560]} sizes="(max-width:860px) 60vw, 320px" />
   </div>
 </div></section>
 
 <style>
-  .photo {
-    position: relative;
-    padding-bottom: 14%;
+  .slogan {
+    margin: 28px 0 8px;
+    font-size: clamp(20px, 1rem + 0.6vw, 26px);
+    line-height: 1.35;
+    color: var(--teal-hi);
   }
-  .photo :global(img) {
+  .photos {
+    display: grid;
+    gap: 20px;
+  }
+  .photos :global(img) {
     width: 100%;
-    aspect-ratio: 4/3;
     object-fit: cover;
-    border-radius: var(--r);
+    border-radius: var(--r-lg);
   }
-  .photo :global(.sm) {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    width: 50%;
-    border: 6px solid var(--bg);
+  .photos :global(img:first-child) {
+    aspect-ratio: 4/3;
+    border-radius: var(--r-lg) var(--r-lg) 0 0;
   }
-  .quote {
-    margin: 28px 0;
-    padding: 0 0 0 20px;
-    border-left: 3px solid var(--brand);
-    font-size: 20px;
-    font-weight: 500;
-    line-height: 1.45;
+  .photos :global(img:last-child) {
+    width: 62%;
+    justify-self: end;
+    aspect-ratio: 16/10;
   }
 </style>

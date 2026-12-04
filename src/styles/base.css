@@ -5,14 +5,18 @@
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 88px;
+  scroll-padding-top: calc(var(--hd-h) + 24px);
   -webkit-text-size-adjust: 100%;
+}
+/* Khoá cuộn trang phía sau khi mở menu mobile / xem ảnh. */
+html:is(.menu-open, .lb-open) {
+  overflow: hidden;
 }
 body {
   margin: 0;
   background: var(--bg);
-  color: var(--ink);
-  font: 400 16px/1.65 var(--sans);
+  color: var(--text2);
+  font: 400 16.5px/1.7 var(--sans);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
@@ -24,32 +28,35 @@ img {
 a {
   color: inherit;
 }
+/* Tiêu đề nét mảnh (Aquatech: weight 400, xanh đậm). Tiêu đề thẻ (h3) đậm hơn để dễ quét. */
 h1,
 h2,
 h3 {
-  font-weight: 700;
-  line-height: 1.2;
+  color: var(--ink);
+  font-weight: 400;
+  line-height: 1.18;
   margin: 0 0 0.5em;
   text-wrap: balance;
   letter-spacing: -0.02em;
 }
-/* Thang tiêu đề theo GOV.UK Type scale (H1 48/32, H2 36/27) và USWDS (tối đa 48px);
-   H2 lấy mức của Tingee/MISA/Stripe (30–32px). Nguồn: README, mục "Kích thước & khoảng cách". */
 h1 {
-  font-size: clamp(32px, 1.25rem + 2.4vw, 48px);
-  letter-spacing: -0.022em;
+  font-size: clamp(34px, 1.4rem + 2.6vw, 56px);
   line-height: 1.12;
 }
 h2 {
-  font-size: clamp(24px, 1.1rem + 1vw, 32px);
-  letter-spacing: -0.022em;
-  line-height: 1.18;
+  font-size: clamp(28px, 1.2rem + 1.5vw, 42px);
 }
 h3 {
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.35;
+}
+/* phần tô xanh ngọc trong tiêu đề: "Giải pháp trọn gói <em>cho ngành nước</em>" */
+h1 em,
+h2 em {
+  font-style: normal;
+  color: var(--teal-hi);
 }
 p {
   margin: 0 0 1em;
@@ -61,13 +68,18 @@ small {
 ul {
   padding-left: 20px;
 }
+strong,
+b {
+  font-weight: 600;
+  color: var(--ink);
+}
 [hidden] {
   display: none !important;
 }
 :focus-visible {
-  outline: 2px solid var(--brand);
+  outline: 2px solid var(--teal);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 4px;
 }
 svg.i {
   width: 20px;
@@ -75,7 +87,7 @@ svg.i {
   flex: none;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.75;
+  stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -87,7 +99,7 @@ html.menu-open {
   left: -9999px;
   top: 8px;
   z-index: var(--z-skip);
-  background: var(--brand);
+  background: var(--teal);
   color: #fff;
   padding: 10px 16px;
   border-radius: var(--r-sm);
@@ -103,9 +115,25 @@ html.menu-open {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+/* Hiện dần khi cuộn tới (Aquatech dùng AOS; ở đây tự viết, không thư viện).
+   Chỉ bật khi JS chạy được (html.rv-on do script đầu trang gắn). Danh sách phần tử phải khớp REVEAL trong
+   scripts/site.ts – không JS thì nội dung vẫn hiện đủ. Xong hiệu ứng JS đổi .in → .shown. */
+html.rv-on :is(main .head, main .card, main [data-reveal]):not(.shown) {
+  opacity: 0;
+  translate: 0 32px;
+  transition:
+    opacity 0.8s var(--ease),
+    translate 0.8s var(--ease);
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+html.rv-on :is(main .head, main .card, main [data-reveal]).in {
+  opacity: 1;
+  translate: 0 0;
+}
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
+    animation: none !important;
     scroll-behavior: auto !important;
   }
 }

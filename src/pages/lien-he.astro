@@ -9,6 +9,7 @@ import PageHead from '@/components/ui/PageHead.astro';
 import SectionHead from '@/components/ui/SectionHead.astro';
 import ContactForm from '@/components/sections/ContactForm.astro';
 import { breadcrumbLd } from '@/lib/catalog';
+import banner from '@/assets/img/office.jpg';
 import { site, offices } from '@/config/site';
 
 const lead = 'HANAM sẵn sàng trao đổi với Quý khách hàng và đối tác về sản phẩm, giải pháp kỹ thuật và cơ hội hợp tác.';
@@ -16,13 +17,13 @@ const mapSrc = (q: string) => `https://www.google.com/maps?q=${encodeURIComponen
 const dirUrl = (q: string) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}`;
 ---
 <Base title="Liên hệ" description={`${site.name} – ${site.tradingOffice}. Hotline ${site.hotlines.map((h) => h.label).join(' / ')}.`} jsonLd={[breadcrumbLd(Astro.site!, [['Trang chủ', '/'], ['Liên hệ', '/lien-he']])]}>
-  <PageHead title="Liên hệ" lead={lead} />
+  <PageHead title="Liên hệ" lead={lead} image={banner} />
 
-  {/* 1 khối duy nhất (thông tin + form, bản đồ bên dưới): sau đầu trang xám là khối trắng, sát footer xám vẫn trắng. */}
+  {/* 1 khối: kênh liên hệ (trái) + thẻ form (phải); bản đồ 2 văn phòng bên dưới. */}
   <section class="band contact-sec"><div class="wrap">
    <div class="contact">
     <div class="channels">
-      <h2>Thông tin liên hệ</h2>
+      <h2><em>Thông tin</em> liên hệ</h2>
       <ul>
         <li>
           <span class="ch-ico"><svg class="i" aria-hidden="true"><use href="#phone"/></svg></span>
@@ -55,7 +56,7 @@ const dirUrl = (q: string) => `https://www.google.com/maps/dir/?api=1&destinatio
             <div>
               <h3>{o.label}</h3>
               <p class="ch-addr">{o.address}</p>
-              <a class="arrow-link" href={dirUrl(o.map)} target="_blank" rel="noopener">Chỉ đường<svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
+              <a class="arrow-link" href={dirUrl(o.map)} target="_blank" rel="noopener">Chỉ đường<svg class="i" aria-hidden="true"><use href="#next"/></svg></a>
             </div>
           </li>
         ))}
@@ -70,7 +71,7 @@ const dirUrl = (q: string) => `https://www.google.com/maps/dir/?api=1&destinatio
    </div>
 
    <div class="gap-lg">
-    <SectionHead title="Bản đồ văn phòng" />
+    <SectionHead pre="Bản đồ" title="& chỉ đường" />
     <div class="offices">
       {offices.map((o) => (
         <article class="office">
@@ -78,7 +79,7 @@ const dirUrl = (q: string) => `https://www.google.com/maps/dir/?api=1&destinatio
           <div class="b">
             <h3>{o.label}</h3>
             <p class="addr">{o.address}</p>
-            <a class="link" href={dirUrl(o.map)} target="_blank" rel="noopener">Chỉ đường</a>
+            <a class="arrow-link" href={dirUrl(o.map)} target="_blank" rel="noopener">Chỉ đường<svg class="i" aria-hidden="true"><use href="#next"/></svg></a>
           </div>
         </article>
       ))}
@@ -127,9 +128,9 @@ const dirUrl = (q: string) => `https://www.google.com/maps/dir/?api=1&destinatio
     place-items: center;
     width: 44px;
     height: 44px;
-    border-radius: 12px;
-    background: var(--brand50);
-    color: var(--brandTxt);
+    border-radius: 50%;
+    background: var(--tint);
+    color: var(--teal);
   }
   .ch-ico.zl {
     background: #0068ff;
@@ -156,7 +157,7 @@ const dirUrl = (q: string) => `https://www.google.com/maps/dir/?api=1&destinatio
     color: var(--ink);
   }
   .ch-val a:hover {
-    color: var(--brandTxt);
+    color: var(--teal);
     text-decoration: underline;
     text-underline-offset: 4px;
   }
@@ -175,6 +176,22 @@ const dirUrl = (q: string) => `https://www.google.com/maps/dir/?api=1&destinatio
     margin: 0 0 6px;
     font-weight: 500;
   }
+  .form-col {
+    padding: clamp(24px, 3vw, 40px);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow);
+  }
+  .form-col h2::before {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 4px;
+    margin-bottom: 16px;
+    border-radius: 2px;
+    background: var(--teal-hi);
+  }
   .form-lead {
     margin: 0 0 20px;
     color: var(--mute);
@@ -191,9 +208,9 @@ const dirUrl = (q: string) => `https://www.google.com/maps/dir/?api=1&destinatio
     }
   }
   .office {
+    border-radius: var(--r-lg);
     background: var(--card);
     border: 1px solid var(--line);
-    border-radius: var(--r);
     overflow: hidden;
     box-shadow: var(--shadow);
   }
@@ -202,7 +219,7 @@ const dirUrl = (q: string) => `https://www.google.com/maps/dir/?api=1&destinatio
     width: 100%;
     aspect-ratio: 16/10;
     border: 0;
-    background: var(--bg2);
+    background: var(--tint);
   }
   .office .b {
     padding: 24px;

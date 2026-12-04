@@ -1,6 +1,5 @@
 ---
 import type { GetStaticPaths } from 'astro';
-import { Image } from 'astro:assets';
 import Base from '@/layouts/Base.astro';
 import PageHead from '@/components/ui/PageHead.astro';
 import SectionHead from '@/components/ui/SectionHead.astro';
@@ -26,13 +25,12 @@ const projects = (await getProjects()).filter((p) => s.projects.includes(p.data.
 const url = solutionUrl(solution.id);
 ---
 <Base title={s.name} description={s.intro} image={s.image} jsonLd={[breadcrumbLd(Astro.site!, [['Trang chủ', '/'], ['Giải pháp', '/giai-phap'], [s.name, url]])]}>
-  <PageHead title={s.name} crumbs={[['Giải pháp', '/giai-phap']]} lead={s.intro} />
+  <PageHead title={s.name} crumbs={[["Giải pháp", "/giai-phap"]]} lead={s.short} image={s.image} alt={s.name} />
 
-  <section class="band"><div class="wrap two center-y">
-    <Image class="sol-hero" src={s.image} alt={s.name} widths={[640, 960, 1200]} sizes="(max-width:860px) 92vw, 600px" loading="eager" />
-    <div>
-      <h2>Hạng mục thực hiện</h2>
-      <ul class="ticks">{s.scope.map((x) => <li>{x}</li>)}</ul>
+  <section class="band"><div class="wrap two">
+    <div data-reveal>
+      <h2><em>Hạng mục</em> thực hiện</h2>
+      <p class="lead">{s.intro}</p>
       {cats.length > 0 && (
         <>
           <h3 class="sub-h">Sản phẩm sử dụng</h3>
@@ -40,35 +38,47 @@ const url = solutionUrl(solution.id);
         </>
       )}
     </div>
+    <ul class="ticks scope" data-reveal>{s.scope.map((x) => <li>{x}</li>)}</ul>
   </div></section>
 
-  <section class="band"><div class="wrap">
-    <SectionHead eyebrow="Cách HANAM làm việc" title="Quy trình triển khai" />
+  <section class="band tint lines"><div class="wrap">
+    <SectionHead pre="Quy trình" title="triển khai" lead="Một đầu mối chịu trách nhiệm xuyên suốt dự án." />
     <Process />
   </div></section>
 
-  {/* Công trình (nếu có) + giải pháp khác chung 1 khối: giữ số khối lẻ để nền xen kẽ đúng (xem layout.css). */}
-  <section class="band"><div class="wrap">
-    {projects.length > 0 && (
-      <>
-        <SectionHead title="Công trình đã thực hiện" link={{ href: '/du-an', label: 'Xem tất cả dự án' }} />
-        <Gallery items={projects} filter />
-      </>
-    )}
-    <div class:list={{ 'gap-lg': projects.length > 0 }}>
-      <SectionHead title="Giải pháp khác" />
-      <SolutionCards items={others} />
-    </div>
+  {projects.length > 0 && (
+    <section class="band"><div class="wrap">
+      <SectionHead pre="Công trình" title="đã thực hiện" link={{ href: '/du-an', label: 'Xem tất cả dự án' }} />
+      <Gallery items={projects} filter />
+    </div></section>
+  )}
+
+  <section class="band tint"><div class="wrap">
+    <SectionHead pre="Giải pháp" title="khác" link={{ href: '/giai-phap', label: 'Tất cả giải pháp' }} />
+    <SolutionCards items={others} />
   </div></section>
 
   {projects.length > 0 && <Lightbox />}
 </Base>
 
 <style>
-  :global(.sol-hero) {
-    width: 100%;
-    aspect-ratio: 4/3;
-    object-fit: cover;
-    border-radius: var(--r);
+  .scope {
+    margin: 0;
+    padding: 28px 32px;
+    border-radius: var(--r-lg);
+    background: var(--tint);
+    font-size: 16.5px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .scope li + li {
+    border-top: 1px solid var(--line);
+  }
+  .scope li {
+    padding-block: 14px;
+  }
+  .scope li::before {
+    top: 17px;
+    background-color: var(--card);
   }
 </style>

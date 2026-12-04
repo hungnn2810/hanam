@@ -1,74 +1,80 @@
-/* Thành phần dùng chung ở nhiều nơi (nút, thẻ, lưới, chip, bảng…). Thành phần chỉ dùng một chỗ đặt CSS trong file .astro của nó. */
+/* Thành phần dùng ở nhiều nơi (nút, link, thẻ, chip, bảng…). Thành phần chỉ dùng một chỗ đặt CSS trong file .astro của nó. */
+
+/* nhãn nhỏ trên tiêu đề: chữ xanh ngọc, không in hoa */
 .eyebrow {
   display: block;
   margin: 0 0 12px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
-  letter-spacing: 0.01em;
-  color: var(--brandTxt);
+  color: var(--teal);
 }
+
+/* nút viên thuốc xanh ngọc (Aquatech "Explore Our Solutions") */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   min-height: 48px;
-  padding: 0 22px;
-  border-radius: var(--r-sm);
-  border: 1px solid transparent;
-  font: 600 16px var(--sans);
+  padding: 0 30px;
+  border-radius: var(--r-pill);
+  border: 1.5px solid transparent;
+  font: 600 15.5px var(--sans);
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
   transition:
-    background-color 0.2s,
-    border-color 0.2s,
-    color 0.2s;
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+.btn svg {
+  width: 18px;
+  height: 18px;
 }
 .btn.lg {
-  min-height: 52px;
-  padding: 0 28px;
+  min-height: 54px;
+  padding: 0 34px;
 }
 .btn.pri {
-  background: var(--brand);
+  background: var(--teal);
   color: #fff;
 }
 .btn.pri:hover {
-  background: var(--brandDk);
+  background: var(--teal-dk);
+}
+.btn.line {
+  background: transparent;
+  color: var(--teal);
+  border-color: currentColor;
+}
+.btn.line:hover {
+  background: var(--teal50);
 }
 .btn.light {
   background: #fff;
   color: var(--navy);
 }
 .btn.light:hover {
-  background: #e8eef6;
-}
-.btn.line {
-  background: transparent;
-  color: var(--ink);
-  border-color: var(--line2);
-}
-.btn.line:hover {
-  border-color: var(--brand);
-  color: var(--brandTxt);
+  background: #e3f4f9;
 }
 .btn.ghost {
   background: transparent;
   color: #fff;
-  border-color: rgba(255, 255, 255, 0.4);
+  border-color: rgba(255, 255, 255, 0.55);
 }
 .btn.ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
   border-color: #fff;
-  background: rgba(255, 255, 255, 0.08);
 }
 .cta-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 14px 24px;
 }
 .link {
-  color: var(--brandTxt);
+  color: var(--teal);
   font-weight: 500;
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -77,100 +83,103 @@
 .link:hover {
   text-decoration-thickness: 2px;
 }
+/* "Tìm hiểu thêm ›" (Aquatech "Learn More >") */
+.more,
 .arrow-link {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  color: var(--brandTxt);
-  font-weight: 500;
+  gap: 4px;
+  color: var(--teal);
+  font-weight: 600;
+  font-size: 15px;
   text-decoration: none;
   white-space: nowrap;
 }
+.more svg,
 .arrow-link svg {
-  width: 18px;
-  height: 18px;
-  transition: transform 0.2s;
+  width: 16px;
+  height: 16px;
+  stroke-width: 2.2;
+  transition: transform 0.2s var(--ease);
 }
+a.more:hover svg,
 a.arrow-link:hover svg,
-.card:hover .arrow-link svg {
-  transform: translateX(3px);
+a:hover > .more svg,
+.card:hover .more svg {
+  transform: translateX(4px);
 }
+/* nhãn viên nhỏ (Aquatech "Press Release") */
+.tag {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: var(--r-pill);
+  background: var(--teal);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+.tag.soft {
+  background: var(--teal50);
+  color: var(--teal);
+}
+
+/* mép dưới lượn sóng cho ảnh/khung ảnh (Aquatech) */
+.wave {
+  -webkit-mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - 30px) no-repeat,
+    var(--wave) bottom / 100% 31px no-repeat;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - 30px) no-repeat,
+    var(--wave) bottom / 100% 31px no-repeat;
+}
+
+/* thẻ: nền trắng, bóng mềm, không viền; hover nhấc nhẹ */
 .card {
   display: flex;
   flex-direction: column;
   background: var(--card);
-  border: 1px solid var(--line);
   border-radius: var(--r);
   overflow: hidden;
   text-decoration: none;
   color: inherit;
   box-shadow: var(--shadow);
   transition:
-    box-shadow 0.25s var(--ease),
-    transform 0.25s var(--ease),
-    border-color 0.25s;
+    box-shadow 0.3s var(--ease),
+    transform 0.3s var(--ease),
+    opacity 0.8s var(--ease),
+    translate 0.8s var(--ease);
 }
 a.card:hover {
   box-shadow: var(--shadow-h);
-  transform: translateY(-3px);
-  border-color: var(--line2);
-}
-a.card:hover h3 {
-  color: var(--brandTxt);
-}
-.card .im {
-  background: #fff;
-  aspect-ratio: 4/3;
-  display: grid;
-  place-items: center;
-  padding: 24px;
-  overflow: hidden;
-}
-.card .im img {
-  max-height: 100%;
-  width: auto;
-  object-fit: contain;
-}
-.card .im.cov {
-  padding: 0;
-}
-.card .im.cov img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  transform: translateY(-4px);
 }
 .card .b {
-  padding: 20px 20px 24px;
+  padding: 22px 24px 26px;
   display: flex;
   flex-direction: column;
   flex: 1;
-  border-top: 1px solid var(--line);
 }
 .card h3 {
-  margin: 0 0 6px;
-  transition: color 0.2s;
+  margin: 0 0 8px;
 }
 .card p {
   margin: 0;
   font-size: 15px;
   color: var(--mute);
 }
-.card small {
-  color: var(--brandTxt);
-  font-weight: 500;
-  margin-bottom: 6px;
-}
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: var(--gap);
 }
 @media (max-width: 600px) {
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: 14px;
   }
 }
+/* danh sách có dấu tích xanh ngọc */
 .ticks {
   list-style: none;
   margin: 16px 0 0;
@@ -178,23 +187,19 @@ a.card:hover h3 {
 }
 .ticks li {
   position: relative;
-  padding: 10px 0 10px 32px;
-  border-bottom: 1px solid var(--line);
-}
-.ticks li:last-child {
-  border-bottom: 0;
+  padding: 9px 0 9px 32px;
 }
 .ticks li::before {
   content: "";
   position: absolute;
   left: 0;
-  top: 14px;
+  top: 13px;
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: var(--brand50)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231557b0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
-    center/12px no-repeat;
+  background: var(--teal50)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a7d9c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
+    center/11px no-repeat;
 }
 
 /* chip: chuyển nhóm / lọc */
@@ -203,18 +208,15 @@ a.card:hover h3 {
   flex-wrap: wrap;
   gap: 8px;
 }
-.phead .chips {
-  margin-top: 28px;
-}
 .chips a,
 .chips button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   min-height: 40px;
-  padding: 0 16px;
+  padding: 0 18px;
   border: 1px solid var(--line2);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: var(--card);
   color: var(--ink);
   font: 500 15px var(--sans);
@@ -227,36 +229,31 @@ a.card:hover h3 {
 }
 .chips a:hover,
 .chips button:hover {
-  border-color: var(--brand);
-  color: var(--brandTxt);
+  border-color: var(--teal);
+  color: var(--teal);
 }
-.chips .on {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--bg);
-}
+.chips .on,
 .chips .on:hover {
-  color: var(--bg);
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
 }
 .chips span {
   font-size: 13px;
-  color: var(--mute);
+  opacity: 0.7;
 }
 .chips.filter {
-  margin-bottom: 32px;
+  margin-bottom: 36px;
 }
 @media (max-width: 600px) {
-  .chips.filter,
-  .phead .chips {
+  .chips.filter {
     flex-wrap: nowrap;
     overflow-x: auto;
     scrollbar-width: none;
-    margin-left: calc(-1 * var(--pad));
-    margin-right: calc(-1 * var(--pad));
+    margin-inline: calc(-1 * var(--pad));
     padding: 0 var(--pad);
   }
-  .chips a,
-  .chips button {
+  .chips.filter > * {
     flex: none;
   }
 }
@@ -278,6 +275,7 @@ a.card:hover h3 {
 .info dd {
   margin: 0;
   font-weight: 500;
+  color: var(--ink);
 }
 @media (max-width: 560px) {
   .info {
@@ -290,45 +288,42 @@ a.card:hover h3 {
   gap: 4px 10px;
   font-size: 14px;
   color: var(--mute);
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 .crumb a {
   text-decoration: none;
-  color: var(--mute);
+  color: inherit;
 }
 .crumb a:hover {
-  color: var(--brandTxt);
   text-decoration: underline;
 }
 .crumb [aria-current] {
   color: var(--ink);
 }
 .crumb span[aria-hidden] {
-  color: var(--line2);
+  opacity: 0.5;
 }
+/* bảng thông số: đường kẻ mảnh, nhãn trái – giá trị phải */
 .specs {
   width: 100%;
   border-collapse: collapse;
-  margin: 28px 0;
-  font-size: 15px;
+  margin: 20px 0;
+  font-size: 15.5px;
 }
 .specs th,
 .specs td {
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
+  padding: 13px 0;
   vertical-align: top;
   text-align: left;
-}
-.specs tr:first-child th,
-.specs tr:first-child td {
-  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 .specs th {
   font-weight: 400;
   color: var(--mute);
-  width: 38%;
+  width: 40%;
   padding-right: 16px;
 }
 .specs td {
-  font-weight: 500;
+  font-weight: 600;
+  color: var(--ink);
 }

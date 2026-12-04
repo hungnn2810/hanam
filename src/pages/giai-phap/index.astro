@@ -5,15 +5,17 @@ import SectionHead from '@/components/ui/SectionHead.astro';
 import SolutionCards from '@/components/sections/SolutionCards.astro';
 import Process from '@/components/sections/Process.astro';
 import { breadcrumbLd } from '@/lib/catalog';
+import banner from '@/assets/img/w7.jpg';
 const lead = 'Không chỉ cung cấp thiết bị – HANAM có xưởng cơ khí chế tạo và đội thi công riêng để thiết kế, sản xuất, lắp đặt và bảo trì trọn gói.';
 ---
 <Base title="Giải pháp" description={lead} jsonLd={[breadcrumbLd(Astro.site!, [['Trang chủ', '/'], ['Giải pháp', '/giai-phap']])]}>
-  <PageHead title="Giải pháp" lead={lead} />
+  <PageHead title="Giải pháp" lead={lead} image={banner} />
   <section class="band"><div class="wrap">
+    <SectionHead pre="Giải pháp trọn gói" title="cho ngành nước" />
     <SolutionCards />
-    <div class="gap-lg">
-      <SectionHead eyebrow="Cách HANAM làm việc" title="Quy trình triển khai" lead="Một đầu mối chịu trách nhiệm xuyên suốt – từ phòng kỹ thuật, xưởng cơ khí đến đội thi công và bảo hành." />
-      <Process />
-    </div>
+  </div></section>
+  <section class="band tint lines"><div class="wrap">
+    <SectionHead pre="Quy trình" title="triển khai" lead="Một đầu mối chịu trách nhiệm xuyên suốt – từ phòng kỹ thuật, xưởng cơ khí đến đội thi công và bảo hành." />
+    <Process />
   </div></section>
 </Base>

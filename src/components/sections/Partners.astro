@@ -29,7 +29,7 @@ const logos = partnerList.map(([file, name]) => {
   return { src, name, h };
 });
 ---
-<div class="marquee" style={`--n:${logos.length}`}>
+<div class="marquee" data-loop style={`--n:${logos.length}`}>
   {[0, 1].map((copy) => (
     <ul class="marquee-track" aria-hidden={copy === 1 ? 'true' : undefined} aria-label={copy === 0 ? 'Logo đối tác' : undefined}>
       {logos.map((l) => (
@@ -57,7 +57,8 @@ const logos = partnerList.map(([file, name]) => {
     flex-shrink: 0;
     animation: marquee calc(var(--n) * 2.8s) linear infinite;
   }
-  .marquee:hover .marquee-track {
+  .marquee:hover .marquee-track,
+  .marquee[data-off] .marquee-track {
     animation-play-state: paused;
   }
   .marquee-track li {

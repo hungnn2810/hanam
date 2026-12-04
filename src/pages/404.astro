@@ -6,7 +6,7 @@ import Base from '@/layouts/Base.astro';
     <p class="code">404</p>
     <h1>Không tìm thấy trang</h1>
     <p class="lead">Trang bạn tìm không tồn tại hoặc đã được chuyển.</p>
-    <div class="cta-row center"><a class="btn pri" href="/">Về trang chủ</a><a class="link" href="/san-pham">Xem sản phẩm</a></div>
+    <div class="cta-row center"><a class="btn pri" href="/">Về trang chủ</a><a class="btn line" href="/san-pham">Xem sản phẩm<svg class="i" aria-hidden="true"><use href="#next"/></svg></a></div>
   </div></section>
 </Base>
 
@@ -18,10 +18,14 @@ import Base from '@/layouts/Base.astro';
     text-align: center;
   }
   .notfound .code {
-    font-size: 80px;
+    font-size: clamp(96px, 16vw, 168px);
     font-weight: 600;
     line-height: 1;
-    color: var(--brandTxt);
+    letter-spacing: -0.05em;
+    background: linear-gradient(120deg, var(--ink), var(--teal-hi));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
     margin-bottom: 12px;
   }
   .cta-row.center {

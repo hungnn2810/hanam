@@ -5,13 +5,18 @@ import { z } from 'astro/zod';
 // Nhóm sản phẩm (tab lọc). Thứ tự hiển thị theo `order`.
 const categories = defineCollection({
   loader: file('src/content/categories.yaml'),
-  schema: z.object({
+  schema: ({ image }) =>
+    z.object({
     name: z.string(),
+    /** Ảnh cảnh cho đầu trang nhóm và mega menu. */
+    banner: image(),
     order: z.number(),
     /** Đoạn giới thiệu đầu trang nhóm (cũng dùng làm meta description). */
     intro: z.string(),
     /** Mô tả một dòng trong mega menu. */
     tagline: z.string(),
+    /** Id biểu tượng nét mảnh trong components/layout/Icons.astro (cột "Sản phẩm" trang chủ). */
+    icon: z.string().default("drop"),
   }),
 });
 
@@ -50,6 +55,8 @@ const products = defineCollection({
       order: z.number().default(100),
       /** Ảnh tạm, chờ khách gửi ảnh thật. */
       tempImage: z.boolean().default(false),
+      /** Tài liệu tải về (catalogue, hướng dẫn, chứng nhận) – file đặt trong public/tai-lieu/. Rỗng = ẩn tab Tài liệu. */
+      docs: z.array(z.object({ label: z.string(), file: z.string() })).default([]),
     }),
 });
 

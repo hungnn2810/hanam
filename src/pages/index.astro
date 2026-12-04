@@ -1,16 +1,18 @@
 ---
-// Trang chủ: 7 khối, mỗi khối một ý, dẫn sang trang con (định luật Hick – ít lựa chọn, rõ hướng đi).
+// Trang chủ theo nhịp Aquatech: hero đường cong S → sản phẩm (cột icon) → về HANAM + số liệu (nền xanh nhạt) →
+// giải pháp (ảnh mép sóng) → dự án (thẻ mép sóng, nền xanh nhạt) → chứng nhận & đối tác.
 import Base from '@/layouts/Base.astro';
 import Hero from '@/components/sections/Hero.astro';
-import Stats from '@/components/sections/Stats.astro';
 import SectionHead from '@/components/ui/SectionHead.astro';
-import CategoryCards from '@/components/sections/CategoryCards.astro';
+import CategoryColumns from '@/components/sections/CategoryColumns.astro';
 import SolutionCards from '@/components/sections/SolutionCards.astro';
+import Stats from '@/components/sections/Stats.astro';
 import Gallery from '@/components/sections/Gallery.astro';
 import Certificates from '@/components/sections/Certificates.astro';
 import Partners from '@/components/sections/Partners.astro';
 import Lightbox from '@/components/ui/Lightbox.astro';
 import { getProjects } from '@/lib/catalog';
+import { site } from '@/config/site';
 
 // Dự án tiêu biểu: ảnh đầu mỗi nhóm trước, bổ sung cho đủ 6.
 const projects = await getProjects();
@@ -19,28 +21,62 @@ const featured = [...firsts, ...projects.filter((p) => !firsts.includes(p))].sli
 ---
 <Base>
   <Hero />
-  <Stats />
 
   <section class="band"><div class="wrap">
-    <SectionHead eyebrow="Sản phẩm" title="Thiết bị và vật tư cho ngành nước" lead="Năm nhóm sản phẩm cho ngành nước, phòng thí nghiệm và công nghiệp." link={{ href: '/san-pham', label: 'Tất cả sản phẩm' }} />
-    <CategoryCards />
+    <SectionHead title="Sản phẩm" lead="Năm nhóm thiết bị và vật tư cho nhà máy nước, phòng thí nghiệm và công nghiệp." link={{ href: '/san-pham', label: 'Tất cả sản phẩm' }} />
+    <CategoryColumns />
+  </div></section>
+
+  <section class="band tint lines"><div class="wrap about">
+    <div class="about__txt" data-reveal>
+      <h2>Về HANAM</h2>
+      <p>{site.name} đồng hành cùng các nhà máy nước, đơn vị cấp thoát nước và doanh nghiệp công nghiệp từ năm {site.foundingYear}.</p>
+      <p>Chúng tôi sản xuất, cung cấp thiết bị và thi công trọn gói – từ đồng hồ nước, van, hóa chất đến hệ thống xử lý nước và phòng thí nghiệm.</p>
+      <p>Hệ thống quản lý theo tiêu chuẩn ISO, cam kết “{site.slogan}”.</p>
+      <a class="more" href="/gioi-thieu">Tìm hiểu về HANAM<svg class="i" aria-hidden="true"><use href="#next"/></svg></a>
+    </div>
+    <Stats />
   </div></section>
 
   <section class="band"><div class="wrap">
-    <SectionHead eyebrow="Giải pháp" title="Trọn gói từ khảo sát đến bàn giao" lead="Xưởng cơ khí và đội thi công riêng – một đầu mối từ khảo sát, thiết kế đến lắp đặt, bảo hành." link={{ href: '/giai-phap', label: 'Tất cả giải pháp' }} />
+    <SectionHead pre="Giải pháp trọn gói" title="cho ngành nước" lead="Xưởng cơ khí và đội thi công riêng – một đầu mối từ khảo sát, thiết kế, chế tạo đến lắp đặt và bảo hành." link={{ href: '/giai-phap', label: 'Tất cả giải pháp' }} />
     <SolutionCards />
   </div></section>
 
-  <section class="band"><div class="wrap">
-    <SectionHead eyebrow="Dự án" title="Công trình đã thực hiện" lead="Hình ảnh thực tế từ xưởng sản xuất và công trình đã bàn giao." link={{ href: '/du-an', label: 'Xem tất cả dự án' }} />
+  <section class="band tint"><div class="wrap">
+    <SectionHead title="Dự án đã thực hiện" lead="Hình ảnh thực tế từ xưởng sản xuất và công trình đã bàn giao." link={{ href: '/du-an', label: 'Xem tất cả' }} />
     <Gallery items={featured} />
   </div></section>
 
   <section class="band"><div class="wrap">
-    <SectionHead eyebrow="Uy tín" title="Chứng nhận & đối tác" lead="Quản lý theo tiêu chuẩn ISO, đồng hành cùng các thương hiệu và đơn vị cấp nước uy tín." link={{ href: '/gioi-thieu', label: 'Về HANAM' }} />
+    <SectionHead pre="Chứng nhận" title="& đối tác" lead="Quản lý theo tiêu chuẩn ISO, đồng hành cùng các thương hiệu và đơn vị cấp nước uy tín." link={{ href: '/gioi-thieu#chung-nhan', label: 'Hồ sơ năng lực' }} />
     <Certificates />
-    <div class="gap-lg"><Partners /></div>
+    <div class="gap-lg">
+      <p class="partners-title">Đối tác &amp; khách hàng tiêu biểu</p>
+      <Partners />
+    </div>
   </div></section>
 
   <Lightbox />
 </Base>
+
+<style>
+  .about {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(40px, 7vw, 112px);
+    align-items: center;
+  }
+  @media (max-width: 860px) {
+    .about {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .partners-title {
+    margin: 0 0 24px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--mute);
+  }
+</style>

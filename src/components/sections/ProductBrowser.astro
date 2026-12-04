@@ -1,0 +1,236 @@
+---
+// Danh mục sản phẩm (Bermad "product finder"): cột trái = ô tìm + danh sách nhóm (link thật tới trang nhóm, có số lượng)
+// + hộp tư vấn; cột phải = số kết quả + lưới thẻ. Ô tìm lọc ngay trên trang (bỏ dấu tiếng Việt); không JS vẫn đủ danh sách.
+import ProductCard from '@/components/ui/ProductCard.astro';
+import { getCategories, getProducts, categoryUrl, type Product } from '@/lib/catalog';
+import { site } from '@/config/site';
+interface Props {
+  items: Product[];
+  /** id nhóm đang xem; bỏ trống = "Tất cả sản phẩm". */
+  current?: string;
+}
+const { items, current } = Astro.props;
+const all = await getProducts();
+const cats = await getCategories();
+const catName = new Map(cats.map((c) => [c.id, c.data.name]));
+const count = (id: string) => all.filter((p) => p.data.category.id === id).length;
+const hot = site.hotlines[0];
+---
+<div class="pb">
+  <aside class="pb__side">
+    <label class="search">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span class="sr">Tìm sản phẩm</span>
+      <input type="search" class="pb__q" placeholder="Tìm sản phẩm, thương hiệu…" autocomplete="off" />
+    </label>
+    <nav class="pb__cats" aria-label="Nhóm sản phẩm">
+      <h2>Nhóm sản phẩm</h2>
+      <ul>
+        <li><a href="/san-pham" aria-current={!current ? 'page' : undefined}>Tất cả sản phẩm<span>{all.length}</span></a></li>
+        {cats.map((c) => (
+          <li><a href={categoryUrl(c.id)} aria-current={current === c.id ? 'page' : undefined}><svg class="i" aria-hidden="true"><use href={`#${c.data.icon}`}/></svg>{c.data.name}<span>{count(c.id)}</span></a></li>
+        ))}
+      </ul>
+    </nav>
+    <div class="pb__help">
+      <p>Chưa tìm thấy sản phẩm phù hợp?</p>
+      <a class="more" href={`tel:${hot.tel}`}>Gọi tư vấn {hot.label}<svg class="i" aria-hidden="true"><use href="#next"/></svg></a>
+    </div>
+  </aside>
+
+  <div class="pb__main">
+    <p class="pb__found" aria-live="polite">Hiển thị <b>{items.length}</b> sản phẩm</p>
+    <div class="pb__grid">
+      {items.map((p) => <ProductCard product={p} category={current ? undefined : catName.get(p.data.category.id)} />)}
+    </div>
+    <p class="pb__empty" hidden>Không tìm thấy sản phẩm phù hợp. Gọi {hot.label} để được tư vấn trực tiếp.</p>
+  </div>
+</div>
+
+<script>
+  // Bỏ dấu tiếng Việt để gõ "dong ho" vẫn ra "đồng hồ".
+  const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
+  document.querySelectorAll<HTMLElement>('.pb').forEach((pb) => {
+    const q = pb.querySelector<HTMLInputElement>('.pb__q')!;
+    const found = pb.querySelector('.pb__found b')!;
+    const empty = pb.querySelector<HTMLElement>('.pb__empty')!;
+    const cards = [...pb.querySelectorAll<HTMLElement>('.pc')];
+    const keys = cards.map((c) => norm(c.dataset.q ?? ''));
+    q.addEventListener('input', () => {
+      const term = norm(q.value.trim());
+      let n = 0;
+      cards.forEach((c, i) => {
+        c.hidden = !!term && !keys[i].includes(term);
+        if (!c.hidden) n++;
+      });
+      found.textContent = String(n);
+      empty.hidden = n > 0;
+    });
+  });
+</script>
+
+<style>
+  .pb {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: clamp(32px, 4vw, 56px);
+    align-items: start;
+  }
+  .pb__side {
+    position: sticky;
+    top: calc(var(--hd-h) + 24px);
+    display: grid;
+    gap: 28px;
+  }
+  .search {
+    position: relative;
+    display: block;
+  }
+  .search svg {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    translate: 0 -50%;
+    width: 19px;
+    height: 19px;
+    color: var(--teal);
+    pointer-events: none;
+  }
+  .search input {
+    width: 100%;
+    min-height: 50px;
+    padding: 0 18px 0 48px;
+    border: 1px solid var(--line2);
+    border-radius: var(--r-pill);
+    background: var(--card);
+    color: var(--ink);
+    font: 400 15.5px var(--sans);
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .search input:focus {
+    outline: none;
+    border-color: var(--teal);
+    box-shadow: 0 0 0 4px var(--teal50);
+  }
+  .pb__cats h2 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--mute);
+    letter-spacing: 0;
+  }
+  .pb__cats ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .pb__cats a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 0 14px;
+    border-radius: var(--r-sm);
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: none;
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+  }
+  .pb__cats a:hover {
+    background: var(--tint);
+    color: var(--teal);
+  }
+  .pb__cats a[aria-current] {
+    background: var(--tint);
+    color: var(--teal);
+    font-weight: 600;
+    box-shadow: inset 3px 0 0 var(--teal-hi);
+  }
+  .pb__cats svg {
+    width: 22px;
+    height: 22px;
+    color: var(--teal);
+    stroke-width: 1.4;
+  }
+  .pb__cats span {
+    margin-left: auto;
+    font-size: 13.5px;
+    color: var(--mute);
+  }
+  .pb__help {
+    padding: 22px;
+    border-radius: var(--r);
+    background: var(--tint);
+  }
+  .pb__help p {
+    margin: 0 0 8px;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .pb__found {
+    margin: 0 0 20px;
+    font-size: 15px;
+    color: var(--mute);
+  }
+  .pb__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: var(--gap);
+  }
+  .pb__empty {
+    padding: 48px 0;
+    text-align: center;
+    color: var(--mute);
+  }
+  @media (max-width: 900px) {
+    .pb {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .pb__side {
+      position: static;
+      gap: 16px;
+    }
+    /* mobile: nhóm thành hàng chip cuộn ngang, ẩn hộp tư vấn */
+    .pb__cats h2,
+    .pb__help,
+    .pb__cats svg {
+      display: none;
+    }
+    .pb__cats ul {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-inline: calc(-1 * var(--pad));
+      padding: 0 var(--pad);
+    }
+    .pb__cats li {
+      flex: none;
+    }
+    .pb__cats a {
+      min-height: 40px;
+      border: 1px solid var(--line2);
+      border-radius: var(--r-pill);
+      white-space: nowrap;
+    }
+    .pb__cats a[aria-current] {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+      box-shadow: none;
+    }
+    .pb__cats a[aria-current] span {
+      color: rgba(255, 255, 255, 0.8);
+    }
+  }
+  @media (max-width: 600px) {
+    .pb__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+  }
+</style>

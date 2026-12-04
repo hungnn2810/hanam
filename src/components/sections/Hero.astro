@@ -1,17 +1,23 @@
 ---
+// Hero trang chủ (Aquatech): bên trái nền trắng với tiêu đề nét mảnh + dòng phụ xanh ngọc; ảnh công trình tràn
+// sang mép phải, ranh giới là một đường cong chữ S lớn. Mobile: ảnh trên (mép dưới lượn sóng), chữ dưới.
 import { Image } from 'astro:assets';
 import hero from '@/assets/img/hero.jpg';
-import { site } from '@/config/site';
 ---
 <section class="hero" id="top">
-  <Image src={hero} alt="Lắp đặt silo, bồn bể tại công trình" widths={[640, 960, 1400]} sizes="100vw" loading="eager" fetchpriority="high" />
-  <div class="in">
-    <span class="hero-pill"><svg class="i" aria-hidden="true"><use href="#badge"/></svg>Từ năm {site.foundingYear} · ISO 9001 · 14001 · 45001</span>
-    <h1>Thiết bị &amp; giải pháp cho ngành nước</h1>
-    <p>Hơn {site.yearsExperience} năm sản xuất, cung cấp và lắp đặt đồng hồ nước DAEHAN, van công nghiệp, hóa chất xử lý nước và phòng thí nghiệm.</p>
-    <div class="cta-row">
-      <a class="btn pri lg" href="/san-pham">Xem sản phẩm</a>
-      <a class="btn ghost lg" href={`tel:${site.hotlines[0].tel}`}><svg class="i"><use href="#phone"/></svg>{site.hotlines[0].label}</a>
+  <div class="hero__media">
+    <Image src={hero} alt="Lắp đặt silo, bồn bể tại công trình" widths={[640, 960, 1400, 1800]} sizes="(max-width:860px) 100vw, 62vw" loading="eager" fetchpriority="high" />
+    <svg class="hero__curve" viewBox="0 0 240 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h170C40 260 250 560 120 1000H0z"/></svg>
+  </div>
+  <div class="hero__in">
+    <div class="hero__txt">
+      <h1>Thiết bị &amp; giải pháp cho ngành nước</h1>
+      <p class="hero__sub">Một đầu mối từ khảo sát, cung cấp thiết bị đến thi công, bàn giao</p>
+      <p>Sản xuất, cung cấp và lắp đặt đồng hồ nước DAEHAN, van công nghiệp, hóa chất xử lý nước và thiết bị phòng thí nghiệm cho nhà máy nước và khu công nghiệp.</p>
+      <div class="cta-row">
+        <a class="btn pri lg" href="/san-pham">Xem sản phẩm</a>
+        <a class="more" href="/giai-phap">Giải pháp trọn gói<svg class="i" aria-hidden="true"><use href="#next"/></svg></a>
+      </div>
     </div>
   </div>
 </section>
@@ -19,74 +25,98 @@ import { site } from '@/config/site';
 <style>
   .hero {
     position: relative;
-    min-height: min(72dvh, 620px);
-    display: grid;
-    align-items: center;
-    color: #fff;
-    background: var(--navy);
+    isolation: isolate;
+    padding: 0 var(--pad);
+    background: var(--bg);
     overflow: hidden;
   }
-  .hero > :global(img) {
+  .hero__media {
     position: absolute;
-    inset: 0;
+    z-index: -1;
+    inset: 0 0 0 auto;
+    width: 62%;
+    background: var(--tint);
+  }
+  .hero__media :global(img) {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    animation: hero-zoom 2.4s var(--ease) both;
   }
-  .hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: linear-gradient(
-      90deg,
-      rgba(10, 26, 44, 0.88) 0%,
-      rgba(10, 26, 44, 0.7) 50%,
-      rgba(10, 26, 44, 0.3) 100%
-    );
-  }
-  .hero .in {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: clamp(64px, 8vw, 112px) var(--pad);
-  }
-  .hero-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 20px;
-    padding: 6px 14px 6px 10px;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(6px);
-    font-size: 14px;
-    font-weight: 500;
-    color: #e3ebf4;
-  }
-  .hero-pill svg {
-    width: 18px;
-    height: 18px;
-    color: #9cc2f2;
-  }
-  .hero h1 {
-    max-width: 14ch;
-    margin-bottom: 20px;
-    font-size: clamp(34px, 4.4vw, 56px);
-  }
-  /* điện thoại: cao theo nội dung, không chiếm cả màn hình – thấy được phần tiếp theo */
-  @media (max-width: 700px) {
-    .hero {
-      min-height: 0;
+  @keyframes hero-zoom {
+    from {
+      transform: scale(1.06);
     }
   }
-  .hero p {
-    font-size: clamp(17px, 1.5vw, 19px);
-    max-width: 50ch;
-    color: #d4deea;
+  /* đường cong chữ S: tô màu nền trang đè lên mép trái ảnh */
+  .hero__curve {
+    position: absolute;
+    left: -1px;
+    top: 0;
+    height: 100%;
+    width: clamp(120px, 14vw, 240px);
+    fill: var(--bg);
+  }
+  .hero__in {
+    max-width: var(--max);
+    margin: 0 auto;
+    min-height: clamp(560px, calc(100svh - var(--hd-h)), 820px);
+    display: flex;
+    align-items: center;
+  }
+  .hero__txt {
+    max-width: 520px;
+    padding: 56px 0 72px;
+  }
+  .hero h1 {
+    font-size: clamp(38px, 1.5rem + 3vw, 64px);
+    line-height: 1.1;
+    margin-bottom: 28px;
+  }
+  .hero__sub {
+    margin: 0 0 16px;
+    font-size: clamp(20px, 1rem + 0.6vw, 26px);
+    line-height: 1.35;
+    color: var(--teal-hi);
+  }
+  .hero__txt > p:not(.hero__sub) {
+    font-size: 17px;
     margin-bottom: 36px;
+  }
+  @media (max-width: 1100px) {
+    .hero__media {
+      width: 54%;
+    }
+    .hero__txt {
+      max-width: 44%;
+    }
+  }
+  @media (max-width: 860px) {
+    .hero {
+      padding: 0;
+    }
+    .hero__media {
+      position: relative;
+      inset: auto;
+      width: 100%;
+      height: clamp(260px, 62vw, 440px);
+      -webkit-mask:
+        linear-gradient(#000 0 0) top / 100% calc(100% - 44px) no-repeat,
+        var(--wave) bottom / 100% 45px no-repeat;
+      mask:
+        linear-gradient(#000 0 0) top / 100% calc(100% - 44px) no-repeat,
+        var(--wave) bottom / 100% 45px no-repeat;
+    }
+    .hero__curve {
+      display: none;
+    }
+    .hero__in {
+      min-height: 0;
+      padding: 0 var(--pad);
+    }
+    .hero__txt {
+      max-width: none;
+      padding: 24px 0 56px;
+    }
   }
 </style>

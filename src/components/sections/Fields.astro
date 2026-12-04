@@ -10,11 +10,11 @@ const fields = [
 const { id } = Astro.props as { id?: string };
 ---
 <section class="band" id={id}><div class="wrap">
-  <SectionHead title="Lĩnh vực hoạt động" />
+  <SectionHead pre="Lĩnh vực" title="hoạt động" />
   <div class="fields">
     {fields.map((f) => (
-      <div class="field">
-        <Image src={f.img} alt={f.alt} widths={[480, 720]} sizes="(max-width:860px) 92vw, 580px" />
+      <div class="field" data-reveal>
+        <Image class="wave" src={f.img} alt={f.alt} widths={[480, 720]} sizes="(max-width:860px) 92vw, 580px" />
         <h3>{f.title}</h3>
         <ul class="ticks">{f.items.map((x) => <li>{x}</li>)}</ul>
       </div>
@@ -32,7 +32,7 @@ const { id } = Astro.props as { id?: string };
     width: 100%;
     aspect-ratio: 16/9;
     object-fit: cover;
-    border-radius: var(--r);
+    border-radius: var(--r-lg) var(--r-lg) 0 0;
     margin-bottom: 24px;
   }
   @media (max-width: 860px) {

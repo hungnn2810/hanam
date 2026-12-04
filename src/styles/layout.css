@@ -1,29 +1,56 @@
-/* Bố cục dùng chung: khung trang, dải nền, lưới 2 cột, tiêu đề khối. */
+/* Bố cục dùng chung: khung trang, khối, lưới 2 cột, tiêu đề khối.
+   Khối mặc định nền trắng; .tint = nền xanh rất nhạt (Aquatech); .dark = nền xanh đậm.
+   Gán nền bằng tay theo nội dung – không tự xen kẽ. Hai khối trắng liền nhau vẫn tách rõ nhờ khoảng trắng lớn. */
 .wrap {
-  max-width: 1200px;
+  max-width: var(--max);
   margin: 0 auto;
 }
-/* Khoảng trên/dưới mỗi khối: 48px (mobile) → 88px (desktop) – khoảng cách giữa 2 khối ~130 / ~210px,
-   ngang Tingee/MISA/Base (đo 12/2026). */
 .band {
-  padding: clamp(48px, 6vw, 88px) var(--pad);
+  padding: clamp(64px, 8vw, 120px) var(--pad);
 }
-/* Nền xen kẽ trắng/xám TỰ ĐỘNG, đếm từ khối .band cuối lên: khối cuối luôn trắng (footer xám).
-   Không gán màu bằng tay. Trang có đầu trang xám (.phead) cần số .band lẻ để khối đầu là trắng –
-   chạy `npm run check:bands` sau khi build để kiểm tra. */
-main > .band:nth-last-child(even of .band) {
-  background: var(--bg2);
+.band.tight {
+  padding-top: clamp(32px, 4vw, 56px);
+}
+/* hai khối trắng liền nhau: bỏ bớt khoảng trên của khối sau */
+.band:not(.tint, .dark) + .band:not(.tint, .dark) {
+  padding-top: 0;
+}
+.band.tint {
+  background: var(--tint);
+}
+/* nền xanh nhạt có hoa văn đường cong mảnh (Aquatech dùng bản đồ nét mảnh) */
+.band.tint.lines {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300' fill='none' stroke='%2385c6d8' stroke-opacity='.35'%3E%3Cpath d='M0 220C120 160 220 260 340 200S520 120 600 160M0 250C130 190 230 290 350 230S530 150 600 190M0 280C140 220 240 320 360 260S540 180 600 220'/%3E%3C/svg%3E")
+      right bottom / 900px auto no-repeat,
+    var(--tint);
+}
+.band.dark {
+  background: var(--navy);
+  color: #c7d6e8;
+}
+.band.dark :is(h2, h3) {
+  color: #fff;
+}
+.band.dark h2 em {
+  color: #5fd0ec;
+}
+.band.dark .lead {
+  color: #b5c7dc;
+}
+.band.dark :is(.eyebrow, .more) {
+  color: #5fd0ec;
 }
 .lead {
   font-size: clamp(17px, 1rem + 0.3vw, 19px);
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--text2);
-  max-width: 60ch;
+  max-width: 62ch;
 }
 .two {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(32px, 6vw, 80px);
+  gap: clamp(32px, 6vw, 96px);
   align-items: start;
 }
 .two.center-y {
@@ -35,33 +62,36 @@ main > .band:nth-last-child(even of .band) {
   }
 }
 .gap-lg {
-  margin-top: clamp(40px, 5vw, 64px);
+  margin-top: clamp(56px, 6vw, 88px);
 }
 .sub-h {
-  margin-top: 32px;
-  font-size: 16px;
+  margin: 32px 0 12px;
+  font-size: 15px;
+  font-weight: 600;
   color: var(--mute);
-  font-weight: 500;
 }
 
-/* tiêu đề khối: H2 + một câu mô tả; link "xem tất cả" canh phải */
+/* tiêu đề khối (Aquatech): H2 nét mảnh; mô tả bên dưới; link "Xem tất cả ›" canh phải */
 .head {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 16px 40px;
-  margin-bottom: clamp(28px, 3.5vw, 40px);
+  gap: 16px 48px;
+  margin-bottom: clamp(36px, 4vw, 56px);
 }
 .head h2 {
   margin: 0;
 }
 .head .lead {
-  margin: 12px 0 0;
+  margin: 16px 0 0;
 }
 .head.center {
   flex-direction: column;
   align-items: center;
   text-align: center;
+}
+.head.center .lead {
+  margin-inline: auto;
 }
 @media (max-width: 700px) {
   .head {

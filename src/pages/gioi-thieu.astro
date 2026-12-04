@@ -11,6 +11,7 @@ import Lightbox from '@/components/ui/Lightbox.astro';
 import SectionHead from '@/components/ui/SectionHead.astro';
 import { breadcrumbLd } from '@/lib/catalog';
 import { site } from '@/config/site';
+import banner from '@/assets/img/w3.jpg';
 
 const toc = [
   ['loi-ngo', 'Lời ngỏ'],
@@ -23,7 +24,7 @@ const toc = [
 const lead = `${site.name} – hơn ${site.yearsExperience} năm sản xuất, cung cấp và lắp đặt thiết bị ngành nước, nội thất phòng thí nghiệm, điện điều khiển và hóa chất công nghiệp.`;
 ---
 <Base title="Giới thiệu" description={lead} jsonLd={[breadcrumbLd(Astro.site!, [['Trang chủ', '/'], ['Giới thiệu', '/gioi-thieu']])]}>
-  <PageHead title="Giới thiệu HANAM" lead={lead} />
+  <PageHead title="Giới thiệu HANAM" lead={lead} image={banner} />
   <nav class="toc" aria-label="Mục lục trang"><div class="wrap">
     {toc.map(([id, n]) => <a href={`#${id}`}>{n}</a>)}
   </div></nav>
@@ -32,18 +33,18 @@ const lead = `${site.name} – hơn ${site.yearsExperience} năm sản xuất, c
   <Values id="dinh-huong" />
   <Fields id="linh-vuc" />
 
-  <section class="band" id="to-chuc"><div class="wrap">
-    <SectionHead eyebrow="Con người" title="Sơ đồ tổ chức" lead="Đội ngũ giàu kinh nghiệm, tận tâm và trách nhiệm, đặt lợi ích khách hàng lên hàng đầu." />
+  <section class="band tint" id="to-chuc"><div class="wrap">
+    <SectionHead pre="Sơ đồ" title="tổ chức" lead="Đội ngũ giàu kinh nghiệm, tận tâm và trách nhiệm, đặt lợi ích khách hàng lên hàng đầu." />
     <OrgChart />
   </div></section>
 
   <section class="band" id="chung-nhan"><div class="wrap">
-    <SectionHead eyebrow="Năng lực" title="Chứng nhận & hồ sơ năng lực" lead="Hệ thống quản lý chất lượng, môi trường, an toàn theo tiêu chuẩn ISO và chứng chỉ năng lực hoạt động xây dựng." />
+    <SectionHead pre="Chứng nhận" title="& hồ sơ năng lực" lead="Hệ thống quản lý chất lượng, môi trường, an toàn theo tiêu chuẩn ISO và chứng chỉ năng lực hoạt động xây dựng." />
     <Certificates />
   </div></section>
 
   <section class="band" id="doi-tac"><div class="wrap">
-    <SectionHead title="Đối tác tiêu biểu" />
+    <SectionHead pre="Đối tác" title="tiêu biểu" />
     <Partners />
   </div></section>
 
@@ -65,11 +66,11 @@ const lead = `${site.name} – hơn ${site.yearsExperience} năm sản xuất, c
 
 <style>
   .toc {
+    margin-top: 16px;
     position: sticky;
     top: var(--hd-h);
     z-index: calc(var(--z-header) - 1);
-    background: color-mix(in srgb, var(--bg) 94%, transparent);
-    backdrop-filter: blur(10px);
+    background: var(--bg); /* nền đặc thay vì kính mờ: blur khi cuộn tốn GPU trên máy yếu */
     border-bottom: 1px solid var(--line);
     padding: 0 var(--pad);
   }
@@ -96,10 +97,10 @@ const lead = `${site.name} – hơn ${site.yearsExperience} năm sản xuất, c
     color: var(--ink);
   }
   .toc a.on {
-    color: var(--brandTxt);
-    border-bottom-color: var(--brand);
+    color: var(--teal);
+    border-bottom-color: var(--teal-hi);
   }
   :global(html:has(.toc)) {
-    scroll-padding-top: 136px;
+    scroll-padding-top: calc(var(--hd-h) + 80px);
   }
 </style>

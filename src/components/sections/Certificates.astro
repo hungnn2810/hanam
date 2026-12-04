@@ -30,7 +30,7 @@ const certs = await Promise.all(
     padding: 0;
     cursor: zoom-in;
     color: inherit;
-    font: 500 15px var(--sans);
+    font: 600 15px var(--sans);
     text-align: left;
   }
   .certs :global(img) {
@@ -39,7 +39,8 @@ const certs = await Promise.all(
     object-fit: cover;
     border: 1px solid var(--line);
     border-radius: var(--r-sm);
-    margin-bottom: 12px;
+    margin-bottom: 14px;
+    background: #fff;
     box-shadow: var(--shadow);
     transition:
       box-shadow 0.25s,
@@ -47,7 +48,7 @@ const certs = await Promise.all(
   }
   .certs button:hover :global(img) {
     box-shadow: var(--shadow-h);
-    transform: translateY(-2px);
+    transform: translateY(-4px);
   }
   @media (max-width: 760px) {
     .certs {

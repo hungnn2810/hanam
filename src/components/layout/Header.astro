@@ -1,98 +1,139 @@
 ---
-// Header: logo trái · menu giữa (dropdown mở khi bấm, panel có icon + mô tả) · hotline phải.
+// Header (Aquatech): nền trắng dính đầu trang, logo trái · menu + số hotline + nút "Liên hệ" xanh ngọc bên phải.
+// Mega menu (Bermad): panel trải ngang ngay dưới header – Sản phẩm = 5 cột (ảnh nhóm + sản phẩm), Giải pháp = 3 thẻ ảnh,
+// Giới thiệu = ảnh + danh sách mục. Mở khi bấm (không mở khi rê chuột – tránh mở nhầm), Esc để đóng.
 // Mobile (≤1024px): nút ☰ mở menu xổ xuống ngay dưới header, nhóm con dạng <details>.
 import { Image } from 'astro:assets';
 import logo from '@/assets/img/logo.png';
+import office from '@/assets/img/office.jpg';
 import { nav, site } from '@/config/site';
-import { getCategories, getSolutions, categoryUrl, solutionUrl } from '@/lib/catalog';
+import { getCategories, getProducts, getSolutions, categoryUrl, productUrl, solutionUrl } from '@/lib/catalog';
 
-type Item = { href: string; label: string; desc: string; icon: string };
-type Group = { items: Item[]; wide?: boolean; cta: { href: string; label: string } };
+const cats = await getCategories();
+const products = await getProducts();
+const sols = await getSolutions();
 
-const catIcon: Record<string, string> = {
-  'dong-ho-nuoc': 'gauge',
-  'van-cong-nghiep': 'valve',
-  'thiet-bi-phong-thi-nghiem': 'flask',
-  'vat-tu-nganh-nuoc': 'pipe',
-  'hoa-chat': 'drop',
-};
-const solIcon: Record<string, string> = { 'xu-ly-nuoc': 'filter', 'phong-thi-nghiem': 'beaker', 'co-khi-dien': 'cog' };
+const about = [
+  { href: '/gioi-thieu#loi-ngo', label: 'Về HANAM', desc: 'Thư ngỏ và chặng đường từ năm 2010', icon: 'building' },
+  { href: '/gioi-thieu#dinh-huong', label: 'Tầm nhìn & giá trị', desc: 'Sứ mệnh, tầm nhìn, giá trị cốt lõi', icon: 'compass' },
+  { href: '/gioi-thieu#linh-vuc', label: 'Lĩnh vực hoạt động', desc: 'Thiết bị, hóa chất, thi công, cơ khí', icon: 'layers' },
+  { href: '/gioi-thieu#to-chuc', label: 'Sơ đồ tổ chức', desc: 'Ban lãnh đạo và các phòng ban', icon: 'tree' },
+  { href: '/gioi-thieu#chung-nhan', label: 'Chứng nhận & hồ sơ', desc: 'ISO, chứng chỉ năng lực xây dựng', icon: 'badge' },
+  { href: '/gioi-thieu#doi-tac', label: 'Đối tác tiêu biểu', desc: 'Khách hàng và nhà cung cấp', icon: 'handshake' },
+];
+const catCols = cats.map((c) => {
+  const items = products.filter((p) => p.data.category.id === c.id);
+  return { c, items: items.slice(0, 4), more: Math.max(items.length - 4, 0), count: items.length };
+});
 
-const groups: Record<string, Group> = {
-  about: {
-    wide: true,
-    items: [
-      { href: '/gioi-thieu#loi-ngo', label: 'Về HANAM', desc: 'Thư ngỏ và chặng đường từ năm 2010', icon: 'building' },
-      { href: '/gioi-thieu#dinh-huong', label: 'Tầm nhìn & giá trị', desc: 'Sứ mệnh, tầm nhìn, giá trị cốt lõi', icon: 'compass' },
-      { href: '/gioi-thieu#linh-vuc', label: 'Lĩnh vực hoạt động', desc: 'Thiết bị, hóa chất, thi công, cơ khí', icon: 'layers' },
-      { href: '/gioi-thieu#to-chuc', label: 'Sơ đồ tổ chức', desc: 'Ban lãnh đạo và các phòng ban', icon: 'tree' },
-      { href: '/gioi-thieu#chung-nhan', label: 'Chứng nhận & hồ sơ', desc: 'ISO, chứng chỉ năng lực xây dựng', icon: 'badge' },
-      { href: '/gioi-thieu#doi-tac', label: 'Đối tác tiêu biểu', desc: 'Khách hàng và nhà cung cấp', icon: 'handshake' },
-    ],
-    cta: { href: '/gioi-thieu', label: 'Xem hồ sơ năng lực' },
-  },
-  categories: {
-    wide: true,
-    items: (await getCategories()).map((c) => ({ href: categoryUrl(c.id), label: c.data.name, desc: c.data.tagline, icon: catIcon[c.id] ?? 'layers' })),
-    cta: { href: '/san-pham', label: 'Xem tất cả sản phẩm' },
-  },
-  solutions: {
-    items: (await getSolutions()).map((s) => ({ href: solutionUrl(s.id), label: s.data.name, desc: s.data.tagline, icon: solIcon[s.id] ?? 'layers' })),
-    cta: { href: '/du-an', label: 'Xem dự án đã thực hiện' },
-  },
+// Danh sách đơn giản cho menu mobile.
+const mobileItems: Record<string, { items: { href: string; label: string }[]; all: { href: string; label: string } }> = {
+  about: { items: about, all: { href: '/gioi-thieu', label: 'Xem hồ sơ năng lực' } },
+  categories: { items: cats.map((c) => ({ href: categoryUrl(c.id), label: c.data.name })), all: { href: '/san-pham', label: 'Xem tất cả sản phẩm' } },
+  solutions: { items: sols.map((s) => ({ href: solutionUrl(s.id), label: s.data.name })), all: { href: '/du-an', label: 'Xem dự án đã thực hiện' } },
 };
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const active = (href: string) => path === href || path.startsWith(href + '/');
 const current = (href: string) => (path === href ? 'page' : undefined);
+const menu = nav.filter((n) => n.href !== '/lien-he');
 const hot = site.hotlines[0];
 ---
 <header class="site-header" id="hd">
   <div class="nav">
     <a href="/" class="nav__logo" aria-label="HANAM – Trang chủ">
-      <Image src={logo} alt="HANAM Since 2010" height={40} densities={[1, 2]} loading="eager" />
+      <Image src={logo} alt="HANAM Since 2010" height={44} densities={[1, 2]} loading="eager" />
     </a>
 
     <nav class="nav__links" aria-label="Menu chính">
       <ul>
-        {nav.map((n) => {
-          const g = 'sub' in n ? groups[n.sub] : undefined;
-          return (
-            <li>
-              {g ? (
-                <details class="nav__dropdown">
-                  <summary class:list={['nav__link', { 'is-active': active(n.href) }]}>
-                    {n.label}<svg class="nav__caret" aria-hidden="true"><use href="#chev"/></svg>
-                  </summary>
-                  <div class:list={['nav__panel', { 'nav__panel--wide': g.wide }]}>
-                    <ul class="nav__menu">
-                      {g.items.map((it) => (
-                        <li>
-                          <a class="nav__item" href={it.href} aria-current={current(it.href)}>
-                            <span class="nav__item-icon"><svg class="i" aria-hidden="true"><use href={`#${it.icon}`}/></svg></span>
-                            <span class="nav__item-text">
-                              <span class="nav__item-label">{it.label}</span>
-                              <span class="nav__item-desc">{it.desc}</span>
-                            </span>
+        {menu.map((n) => (
+          <li>
+            {'sub' in n ? (
+              <details class="nav__dropdown">
+                <summary class:list={['nav__link', { 'is-active': active(n.href) }]}>
+                  {n.label}<svg class="nav__caret" aria-hidden="true"><use href="#chev"/></svg>
+                </summary>
+                <div class:list={['nav__panel', `nav__panel--${n.sub}`]}>
+                  {n.sub === 'categories' && (
+                    <>
+                      <div class="mega-cats">
+                        {catCols.map(({ c, items, more, count }) => (
+                          <div class="mega-cat">
+                            <a class="mega-cat__head" href={categoryUrl(c.id)} aria-current={current(categoryUrl(c.id))}>
+                              <Image src={c.data.banner} alt="" widths={[220, 440]} sizes="200px" loading="lazy" />
+                              <span class="mega-cat__name">{c.data.name}</span>
+                              <span class="mega-cat__count">{count} sản phẩm</span>
+                            </a>
+                            <ul>
+                              {items.map((p) => <li><a href={productUrl(p)} aria-current={current(productUrl(p))}>{p.data.name}</a></li>)}
+                              {more > 0 && <li><a class="mega-more" href={categoryUrl(c.id)}>+ {more} sản phẩm khác</a></li>}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+                      <div class="nav__panel-foot">
+                        <span>{products.length} sản phẩm · {cats.length} nhóm · tư vấn kỹ thuật miễn phí</span>
+                        <a class="arrow-link" href="/san-pham">Xem tất cả sản phẩm<svg class="i" aria-hidden="true"><use href="#next"/></svg></a>
+                      </div>
+                    </>
+                  )}
+                  {n.sub === 'solutions' && (
+                    <>
+                      <div class="mega-sols">
+                        {sols.map((s) => (
+                          <a class="mega-sol" href={solutionUrl(s.id)} aria-current={current(solutionUrl(s.id))}>
+                            <Image src={s.data.image} alt="" widths={[320, 640]} sizes="320px" loading="lazy" />
+                            <span class="mega-sol__name">{s.data.name}</span>
+                            <span class="mega-sol__desc">{s.data.tagline}</span>
                           </a>
-                        </li>
-                      ))}
-                    </ul>
-                    <a class="nav__panel-cta" href={g.cta.href}>{g.cta.label}<svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
-                  </div>
-                </details>
-              ) : (
-                <a class:list={['nav__link', { 'is-active': active(n.href) }]} href={n.href} aria-current={current(n.href)}>{n.label}</a>
-              )}
-            </li>
-          );
-        })}
+                        ))}
+                      </div>
+                      <div class="nav__panel-foot">
+                        <span>Khảo sát · thiết kế · chế tạo · lắp đặt · bảo hành</span>
+                        <a class="arrow-link" href="/du-an">Xem dự án đã thực hiện<svg class="i" aria-hidden="true"><use href="#next"/></svg></a>
+                      </div>
+                    </>
+                  )}
+                  {n.sub === 'about' && (
+                    <div class="mega-about">
+                      <a class="mega-about__feat" href="/gioi-thieu">
+                        <Image src={office} alt="" widths={[320, 640]} sizes="300px" loading="lazy" />
+                        <span class="mega-about__txt">
+                          <b>Hơn {site.yearsExperience} năm đồng hành cùng ngành nước</b>
+                          <span class="arrow-link">Xem hồ sơ năng lực<svg class="i" aria-hidden="true"><use href="#next"/></svg></span>
+                        </span>
+                      </a>
+                      <ul class="nav__menu">
+                        {about.map((it) => (
+                          <li>
+                            <a class="nav__item" href={it.href}>
+                              <span class="nav__item-icon"><svg class="i" aria-hidden="true"><use href={`#${it.icon}`}/></svg></span>
+                              <span class="nav__item-text">
+                                <span class="nav__item-label">{it.label}</span>
+                                <span class="nav__item-desc">{it.desc}</span>
+                              </span>
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              </details>
+            ) : (
+              <a class:list={['nav__link', { 'is-active': active(n.href) }]} href={n.href} aria-current={current(n.href)}>{n.label}</a>
+            )}
+          </li>
+        ))}
       </ul>
     </nav>
 
     <div class="nav__actions">
-      {site.zalo && <a class="nbtn nbtn--sec nav__zalo" href={site.zalo} target="_blank" rel="noopener">Zalo</a>}
-      <a class="nbtn" href={`tel:${hot.tel}`}><svg class="i" aria-hidden="true"><use href="#phone"/></svg><span>{hot.label}</span></a>
+      <a class="nav__hot" href={`tel:${hot.tel}`}><svg class="i" aria-hidden="true"><use href="#phone"/></svg>{hot.label}</a>
+      {site.zalo && <a class="nbtn nbtn--line nav__zalo" href={site.zalo} target="_blank" rel="noopener">Zalo</a>}
+      <a class="nbtn nbtn--icon nav__call" href={`tel:${hot.tel}`} aria-label={`Gọi ${hot.label}`}><svg class="i" aria-hidden="true"><use href="#phone"/></svg></a>
+      <a class:list={['nbtn', { 'is-active': active('/lien-he') }]} href="/lien-he" aria-current={current('/lien-he')}>Liên hệ</a>
       <button type="button" class="nav__toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Mở menu">
         <svg class="i nav__toggle-open" aria-hidden="true"><use href="#list"/></svg>
         <svg class="i nav__toggle-close" aria-hidden="true"><use href="#x"/></svg>
@@ -103,13 +144,13 @@ const hot = site.hotlines[0];
   <nav id="mobile-menu" class="mobile-menu" aria-label="Menu chính" hidden>
     <div class="mobile-menu__in">
       {nav.map((n) => {
-        const g = 'sub' in n ? groups[n.sub] : undefined;
+        const g = 'sub' in n ? mobileItems[n.sub] : undefined;
         return g ? (
           <details class="mobile-menu__group" open={active(n.href)}>
             <summary class="mobile-menu__title">{n.label}<svg class="i mobile-menu__caret" aria-hidden="true"><use href="#chev"/></svg></summary>
             <div class="mobile-menu__body">
               {g.items.map((it) => <a href={it.href} aria-current={current(it.href)}>{it.label}</a>)}
-              <a class="mobile-menu__all" href={g.cta.href}>{g.cta.label}</a>
+              <a class="mobile-menu__all" href={g.all.href}>{g.all.label}</a>
             </div>
           </details>
         ) : (
@@ -117,39 +158,41 @@ const hot = site.hotlines[0];
         );
       })}
       <div class="mobile-menu__actions">
-        {site.zalo && <a class="nbtn nbtn--sec" href={site.zalo} target="_blank" rel="noopener">Chat Zalo</a>}
-        <a class="nbtn" href={`tel:${hot.tel}`}><svg class="i" aria-hidden="true"><use href="#phone"/></svg>{hot.label}</a>
+        {site.hotlines.map((h) => <a class="nbtn nbtn--line" href={`tel:${h.tel}`}><svg class="i" aria-hidden="true"><use href="#phone"/></svg>{h.label}</a>)}
+        {site.zalo && <a class="nbtn nbtn--line" href={site.zalo} target="_blank" rel="noopener">Chat Zalo</a>}
+        <a class="nbtn" href={`mailto:${site.email}`}><svg class="i" aria-hidden="true"><use href="#mail"/></svg>Gửi email</a>
       </div>
     </div>
   </nav>
 </header>
 
 <style>
+  /* ---------- header: trắng, dính đầu trang ---------- */
   .site-header {
     position: sticky;
     top: 0;
     z-index: var(--z-header);
-    background: color-mix(in srgb, var(--bg) 92%, transparent);
-    backdrop-filter: saturate(1.4) blur(12px);
-    -webkit-backdrop-filter: saturate(1.4) blur(12px);
-    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+    transition: box-shadow 0.25s var(--ease);
+  }
+  :global(html.scrolled) .site-header {
+    box-shadow: 0 10px 30px -20px rgba(27, 58, 112, 0.45);
   }
   .nav {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    display: flex;
     align-items: center;
     gap: 24px;
-    max-width: 1240px;
+    max-width: calc(var(--max) + 2 * var(--pad));
     margin: 0 auto;
     padding: 0 var(--pad);
     height: var(--hd-h);
   }
   .nav__logo {
-    justify-self: start;
     display: flex;
+    margin-right: auto;
   }
   .nav__logo :global(img) {
-    height: 38px;
+    height: 46px;
     width: auto;
   }
   :global(:root[data-theme="dark"]) .nav__logo :global(img) {
@@ -167,92 +210,77 @@ const hot = site.hotlines[0];
     margin: 0;
     padding: 0;
   }
-  .nav__links li {
-    position: relative;
-  }
-  .nav__dropdown {
-    position: relative;
-  }
   .nav__link {
     position: relative;
     display: flex;
     align-items: center;
-    gap: 6px;
-    height: 38px;
-    padding: 0 12px;
-    border-radius: 10px;
-    font-size: 15px;
-    font-weight: 500;
-    color: var(--mute);
+    gap: 4px;
+    height: var(--hd-h);
+    padding: 0 14px;
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--ink);
     text-decoration: none;
     white-space: nowrap;
     cursor: pointer;
     list-style: none;
     user-select: none;
-    transition:
-      color 0.15s var(--ease),
-      background-color 0.15s var(--ease);
+    transition: color 0.15s var(--ease);
   }
   .nav__link::-webkit-details-marker {
     display: none;
   }
   .nav__link:hover,
-  .nav__dropdown[open] > .nav__link {
-    color: var(--ink);
-    background: var(--hover);
-  }
+  .nav__dropdown[open] > .nav__link,
   .nav__link.is-active {
-    color: var(--brandTxt);
-    font-weight: 600;
+    color: var(--teal);
   }
-  .nav__link.is-active::after {
+  /* vạch xanh ngọc dưới mục đang mở/đang xem */
+  .nav__link::after {
     content: "";
     position: absolute;
-    left: 12px;
-    right: 12px;
-    bottom: calc((38px - var(--hd-h)) / 2);
-    height: 2px;
-    border-radius: 2px;
-    background: var(--brand);
+    left: 14px;
+    right: 14px;
+    bottom: 0;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background: var(--teal-hi);
+    scale: 0 1;
+    transition: scale 0.25s var(--ease);
+  }
+  .nav__link.is-active::after,
+  .nav__dropdown[open]:not([data-closing]) > .nav__link::after {
+    scale: 1 1;
   }
   .nav__caret {
-    width: 14px;
-    height: 14px;
+    width: 15px;
+    height: 15px;
     fill: none;
     stroke: currentColor;
     stroke-width: 2.25;
     stroke-linecap: round;
     stroke-linejoin: round;
-    opacity: 0.7;
-    transition:
-      rotate 0.2s var(--ease),
-      opacity 0.15s;
-  }
-  .nav__link:hover .nav__caret,
-  .nav__dropdown[open] .nav__caret,
-  .nav__link.is-active .nav__caret {
-    opacity: 1;
+    transition: rotate 0.2s var(--ease);
   }
   .nav__dropdown[open]:not([data-closing]) .nav__caret {
     rotate: 180deg;
   }
 
+  /* ---------- mega panel: trải ngang toàn màn hình ngay dưới header ---------- */
   .nav__panel {
+    --side: max(var(--pad), (100vw - var(--max)) / 2);
     position: absolute;
     z-index: 60;
-    top: calc(100% + 10px);
-    left: 50%;
-    translate: calc(-50% + var(--dx, 0px)) 0;
-    width: max-content;
-    min-width: 300px;
-    max-width: min(340px, 100vw - 32px);
-    padding: 8px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    box-shadow: var(--shadow-lg);
-    transform-origin: 50% 0;
-    animation: nav-in 0.2s var(--ease);
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: calc(100dvh - var(--hd-h));
+    overflow-y: auto;
+    padding: 36px var(--side) 0;
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 30px 50px -30px rgba(27, 58, 112, 0.4);
+    animation: nav-in 0.24s var(--ease);
   }
   .nav__dropdown[data-closing] .nav__panel {
     animation: nav-out 0.14s var(--ease) forwards;
@@ -261,126 +289,250 @@ const hot = site.hotlines[0];
   @keyframes nav-in {
     from {
       opacity: 0;
-      transform: translateY(-6px) scale(0.98);
+      transform: translateY(-10px);
     }
   }
   @keyframes nav-out {
     to {
       opacity: 0;
-      transform: translateY(-4px) scale(0.98);
+      transform: translateY(-6px);
     }
   }
-  .nav__panel--wide {
-    width: min(680px, 100vw - 32px);
-    max-width: none;
+  .nav__panel :global(img) {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+    border-radius: var(--r-sm);
+    transition: transform 0.5s var(--ease);
+  }
+  .nav__panel a {
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  /* Sản phẩm: 5 cột */
+  .mega-cats {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 28px;
+  }
+  .mega-cat__head {
+    display: grid;
+    gap: 2px;
+    margin-bottom: 12px;
+  }
+  .mega-cat__head :global(img) {
+    aspect-ratio: 16/10;
+    margin-bottom: 12px;
+  }
+  .mega-cat__head:hover :global(img) {
+    transform: scale(1.03);
+  }
+  .mega-cat__name {
+    font-weight: 600;
+    font-size: 16px;
+  }
+  .mega-cat__head:hover .mega-cat__name,
+  .mega-cat__head[aria-current] .mega-cat__name {
+    color: var(--teal);
+  }
+  .mega-cat__count {
+    font-size: 13.5px;
+    color: var(--mute);
+  }
+  .mega-cat ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+  }
+  .mega-cat li a {
+    display: block;
+    padding: 5px 0;
+    font-size: 14.5px;
+    line-height: 1.45;
+    color: var(--text2);
+  }
+  .mega-cat li a:hover,
+  .mega-cat li a[aria-current] {
+    color: var(--teal);
+  }
+  .mega-cat .mega-more {
+    color: var(--teal);
+    font-weight: 600;
+  }
+
+  /* Giải pháp: 3 thẻ ảnh */
+  .mega-sols {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
+  .mega-sol {
+    display: grid;
+    gap: 4px;
+    align-content: start;
+  }
+  .mega-sol :global(img) {
+    aspect-ratio: 16/9;
+    margin-bottom: 12px;
+  }
+  .mega-sol:hover :global(img) {
+    transform: scale(1.03);
+  }
+  .mega-sol__name {
+    font-weight: 600;
+    font-size: 17px;
+  }
+  .mega-sol:hover .mega-sol__name,
+  .mega-sol[aria-current] .mega-sol__name {
+    color: var(--teal);
+  }
+  .mega-sol__desc {
+    font-size: 14.5px;
+    color: var(--mute);
+  }
+
+  .nav__panel-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
+    margin: 32px calc(-1 * var(--side)) 0;
+    padding: 18px var(--side);
+    background: var(--tint);
+    font-size: 14.5px;
+    color: var(--mute);
+  }
+
+  /* Giới thiệu: ảnh + 6 mục */
+  .mega-about {
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: 40px;
+    padding-bottom: 36px;
+  }
+  .mega-about__feat {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: var(--r-sm);
+    isolation: isolate;
+  }
+  .mega-about__feat :global(img) {
+    height: 100%;
+    min-height: 240px;
+    border-radius: 0;
+  }
+  .mega-about__feat:hover :global(img) {
+    transform: scale(1.03);
+  }
+  .mega-about__txt {
+    position: absolute;
+    inset: auto 0 0;
+    display: grid;
+    gap: 8px;
+    padding: 56px 22px 22px;
+    background: linear-gradient(transparent, rgba(15, 42, 82, 0.9));
+    color: #fff;
+    font-size: 17px;
+    line-height: 1.35;
+  }
+  .mega-about__txt b {
+    color: #fff;
+    font-weight: 500;
+  }
+  .mega-about__txt .arrow-link {
+    color: #8fe0f3;
   }
   .nav__menu {
     display: grid;
-    gap: 2px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    gap: 6px 24px;
     list-style: none;
     margin: 0;
     padding: 0;
   }
-  .nav__panel--wide .nav__menu {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 8px;
-  }
   .nav__item {
     display: flex;
     align-items: flex-start;
-    gap: 12px;
-    padding: 10px 12px;
-    border-radius: 14px;
-    text-decoration: none;
-    color: var(--ink);
+    gap: 14px;
+    padding: 14px;
+    border-radius: var(--r-sm);
     transition: background-color 0.15s var(--ease);
   }
   .nav__item:hover {
-    background: var(--subtle);
-  }
-  .nav__item[aria-current="page"] {
-    background: var(--brand50);
+    background: var(--tint);
   }
   .nav__item-icon {
     display: grid;
     place-items: center;
     flex: none;
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
-    background: var(--brand50);
-    color: var(--brandTxt);
-    transition:
-      background-color 0.15s var(--ease),
-      color 0.15s var(--ease);
+    width: 40px;
+    height: 40px;
+    color: var(--teal);
   }
   .nav__item-icon svg {
-    width: 18px;
-    height: 18px;
-  }
-  .nav__item:hover .nav__item-icon,
-  .nav__item[aria-current="page"] .nav__item-icon {
-    background: var(--brand);
-    color: #fff;
+    width: 30px;
+    height: 30px;
+    stroke-width: 1.3;
   }
   .nav__item-text {
     display: grid;
     gap: 2px;
-    padding-top: 1px;
   }
   .nav__item-label {
-    font-size: 14.5px;
+    font-size: 15.5px;
     font-weight: 600;
     line-height: 1.35;
   }
+  .nav__item:hover .nav__item-label {
+    color: var(--teal);
+  }
   .nav__item-desc {
-    font-size: 13px;
+    font-size: 13.5px;
     line-height: 1.45;
     color: var(--mute);
   }
-  .nav__panel-cta {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    margin-top: 8px;
-    padding: 12px;
-    border-radius: 14px;
-    background: var(--subtle);
-    color: var(--brandTxt);
-    font-size: 14.5px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: background-color 0.15s var(--ease);
-  }
-  .nav__panel-cta svg {
-    width: 16px;
-    height: 16px;
-    transition: transform 0.15s var(--ease);
-  }
-  .nav__panel-cta:hover {
-    background: var(--brand50);
-  }
-  .nav__panel-cta:hover svg {
-    transform: translateX(3px);
-  }
 
+  /* ---------- nút bên phải ---------- */
   .nav__actions {
-    justify-self: end;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
+    margin-left: 8px;
+  }
+  .nav__hot {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-right: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .nav__hot svg {
+    width: 18px;
+    height: 18px;
+    color: var(--teal);
+  }
+  .nav__hot:hover {
+    color: var(--teal);
   }
   .nbtn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    height: 40px;
-    padding: 0 16px;
-    border-radius: 10px;
-    border: 1px solid transparent;
-    background: var(--brand);
+    height: 42px;
+    padding: 0 24px;
+    border-radius: var(--r-pill);
+    border: 1.5px solid var(--teal);
+    background: var(--teal);
     color: #fff;
     font-size: 15px;
     font-weight: 600;
@@ -392,29 +544,36 @@ const hot = site.hotlines[0];
       color 0.15s var(--ease);
   }
   .nbtn:hover {
-    background: var(--brandDk);
+    background: var(--teal-dk);
+    border-color: var(--teal-dk);
   }
   .nbtn svg {
     width: 17px;
     height: 17px;
   }
-  .nbtn--sec {
-    background: var(--card);
-    color: var(--ink);
-    border-color: var(--line2);
+  .nbtn--line,
+  .nbtn--icon {
+    background: transparent;
+    color: var(--teal);
   }
-  .nbtn--sec:hover {
-    background: var(--hover);
+  .nbtn--line:hover,
+  .nbtn--icon:hover {
+    background: var(--teal50);
+    color: var(--teal);
+  }
+  .nbtn--icon {
+    width: 42px;
+    padding: 0;
   }
   .nav__toggle {
     display: none;
     place-items: center;
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
     padding: 0;
-    border: 1px solid var(--line2);
-    border-radius: 10px;
-    background: var(--card);
+    border: 0;
+    border-radius: 50%;
+    background: var(--tint);
     color: var(--ink);
     cursor: pointer;
   }
@@ -427,7 +586,7 @@ const hot = site.hotlines[0];
     display: none;
   }
 
-  /* menu mobile: xổ xuống ngay dưới header */
+  /* ---------- menu mobile ---------- */
   .mobile-menu {
     max-height: calc(100dvh - var(--hd-h));
     overflow-y: auto;
@@ -444,7 +603,7 @@ const hot = site.hotlines[0];
   }
   .mobile-menu__in {
     display: grid;
-    padding: 8px var(--pad) 24px;
+    padding: 8px var(--pad) 28px;
   }
   .mobile-menu a {
     display: flex;
@@ -453,12 +612,13 @@ const hot = site.hotlines[0];
     text-decoration: none;
     color: var(--ink);
   }
-  .mobile-menu__top {
-    min-height: 52px;
-    font-size: 16px;
+  .mobile-menu__top,
+  .mobile-menu__title {
+    min-height: 56px;
+    font-size: 17px;
     font-weight: 600;
-    border-bottom: 1px solid var(--line);
   }
+  .mobile-menu__top,
   .mobile-menu__group {
     border-bottom: 1px solid var(--line);
   }
@@ -466,9 +626,6 @@ const hot = site.hotlines[0];
     display: flex;
     align-items: center;
     justify-content: space-between;
-    min-height: 52px;
-    font-size: 16px;
-    font-weight: 600;
     cursor: pointer;
     list-style: none;
     color: var(--ink);
@@ -477,9 +634,9 @@ const hot = site.hotlines[0];
     display: none;
   }
   .mobile-menu__caret {
-    width: 16px;
-    height: 16px;
-    color: var(--mute);
+    width: 18px;
+    height: 18px;
+    color: var(--teal);
     transition: rotate 0.2s var(--ease);
   }
   .mobile-menu__group[open] .mobile-menu__caret {
@@ -497,52 +654,50 @@ const hot = site.hotlines[0];
   }
   .mobile-menu__body {
     display: grid;
-    padding-bottom: 8px;
+    padding-bottom: 10px;
   }
   .mobile-menu__body a {
     min-height: 44px;
-    padding-left: 12px;
-    font-size: 15px;
-    color: var(--mute);
+    padding-left: 14px;
+    font-size: 15.5px;
+    color: var(--text2);
     border-radius: 8px;
   }
   .mobile-menu__body a:hover {
-    color: var(--ink);
-    background: var(--subtle);
+    background: var(--tint);
   }
   .mobile-menu__body .mobile-menu__all {
-    color: var(--brandTxt);
+    color: var(--teal);
     font-weight: 600;
   }
   .mobile-menu a[aria-current="page"] {
-    color: var(--brandTxt);
+    color: var(--teal);
     font-weight: 600;
-    background: var(--brand50);
-    box-shadow: inset 3px 0 0 var(--brand);
-    border-radius: 0 8px 8px 0;
   }
   .mobile-menu__actions {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
     gap: 10px;
-    margin-top: 20px;
+    margin-top: 24px;
   }
   .mobile-menu__actions .nbtn {
-    height: 46px;
-    color: #fff;
+    height: 48px;
   }
-  .mobile-menu__actions .nbtn--sec {
-    color: var(--ink);
-  }
-  @media (max-width: 1180px) {
+
+  @media (max-width: 1240px) {
+    .nav__hot,
     .nav__zalo {
       display: none;
     }
+    .nav__link {
+      padding: 0 10px;
+    }
+    .nav__link::after {
+      left: 10px;
+      right: 10px;
+    }
   }
   @media (max-width: 1024px) {
-    .nav {
-      grid-template-columns: auto minmax(0, 1fr);
-    }
     .nav__links {
       display: none;
     }
@@ -554,16 +709,15 @@ const hot = site.hotlines[0];
     .mobile-menu {
       display: none !important;
     }
+    .nav__call {
+      display: none;
+    }
   }
   @media (max-width: 600px) {
     .nav__logo :global(img) {
-      height: 34px;
+      height: 38px;
     }
-    .nav__actions > .nbtn {
-      width: 40px;
-      padding: 0;
-    }
-    .nav__actions > .nbtn span {
+    .nav__actions > .nbtn:not(.nbtn--icon) {
       display: none;
     }
   }

@@ -1,33 +1,104 @@
 ---
-// Đầu trang con: breadcrumb + H1 + mô tả. `crumbs` không gồm "Trang chủ" (tự thêm) và trang hiện tại (= title).
+// Đầu trang con (Aquatech): ảnh rộng gần tràn màn hình, bo mềm, lớp phủ xanh đậm bên trái; breadcrumb,
+// tiêu đề nét mảnh và mô tả chữ trắng. Không có ảnh: khối nền xanh nhạt, chữ xanh đậm.
+// `crumbs` không gồm "Trang chủ" (tự thêm) và trang hiện tại (= title). <slot /> đặt ngay dưới (vd. chip nhóm).
+import { Image } from 'astro:assets';
 interface Props {
   title: string;
   lead?: string;
   crumbs?: [name: string, href: string][];
+  image?: ImageMetadata;
+  /** Chữ alt cho ảnh (mặc định ảnh trang trí, alt rỗng). */
+  alt?: string;
 }
-const { title, lead, crumbs = [] } = Astro.props;
+const { title, lead, crumbs = [], image, alt = '' } = Astro.props;
+const hasSlot = Astro.slots.has('default');
 ---
-<section class="phead"><div class="wrap">
-  <nav class="crumb" aria-label="Breadcrumb">
-    <a href="/">Trang chủ</a>
-    {crumbs.map(([n, h]) => <><span aria-hidden="true">/</span><a href={h}>{n}</a></>)}
-    <span aria-hidden="true">/</span><span aria-current="page">{title}</span>
-  </nav>
-  <h1>{title}</h1>
-  {lead && <p class="lead">{lead}</p>}
-  <slot />
-</div></section>
+<section class:list={['phead', { 'phead--img': image }]}>
+  <div class="phead__in">
+    {image && <Image class="phead__img" src={image} alt={alt} widths={[640, 1000, 1400, 1920]} sizes="100vw" loading="eager" fetchpriority="high" />}
+    <div class="phead__txt">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="/">Trang chủ</a>
+        {crumbs.map(([n, h]) => <><span aria-hidden="true">/</span><a href={h}>{n}</a></>)}
+        <span aria-hidden="true">/</span><span aria-current="page">{title}</span>
+      </nav>
+      <h1>{title}</h1>
+      {lead && <p class="lead">{lead}</p>}
+    </div>
+  </div>
+  {hasSlot && <div class="phead__extra"><slot /></div>}
+</section>
 
 <style>
   .phead {
-    background: var(--bg2);
-    padding: clamp(28px, 3.5vw, 40px) var(--pad) clamp(40px, 5vw, 56px);
+    padding: 12px clamp(12px, 1.5vw, 24px) 0;
+  }
+  .phead__in {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: flex-end;
+    min-height: clamp(300px, 34vw, 480px);
+    padding: 48px max(var(--pad), (100% - var(--max)) / 2);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    background: var(--tint);
+  }
+  .phead--img .phead__in {
+    background: var(--navy);
+  }
+  .phead__in > :global(.phead__img) {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: ph-zoom 2.4s var(--ease) both;
+  }
+  @keyframes ph-zoom {
+    from {
+      transform: scale(1.05);
+    }
+  }
+  .phead--img .phead__in::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(90deg, rgba(12, 34, 68, 0.82) 0%, rgba(12, 34, 68, 0.55) 45%, rgba(12, 34, 68, 0.05) 80%),
+      linear-gradient(0deg, rgba(12, 34, 68, 0.35), transparent 50%);
+  }
+  .phead__txt {
+    max-width: 640px;
   }
   .phead h1 {
     margin: 0 0 16px;
-    max-width: 20ch;
   }
   .phead .lead {
     margin: 0;
+  }
+  .phead--img :is(h1, .lead, .crumb, .crumb [aria-current]) {
+    color: #fff;
+  }
+  .phead--img .lead {
+    color: #dbe7f3;
+  }
+  .phead--img .crumb {
+    color: #c3d4e6;
+  }
+  .phead__extra {
+    max-width: var(--max);
+    margin: 32px auto 0;
+    padding: 0 max(0px, var(--pad) - clamp(12px, 1.5vw, 24px));
+  }
+  @media (max-width: 600px) {
+    .phead__in {
+      min-height: 320px;
+      padding: 32px 20px;
+      border-radius: var(--r);
+    }
   }
 </style>
