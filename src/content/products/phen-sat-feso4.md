@@ -2,7 +2,6 @@
 name: "Phèn sắt FeSO₄"
 category: hoa-chat
 image: ../../assets/img/bags.jpg
-cover: true
 order: 150
 summary: "Dạng bột mịn, tan tốt trong nước."
 specs:

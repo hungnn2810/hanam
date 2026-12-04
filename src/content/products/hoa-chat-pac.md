@@ -2,7 +2,6 @@
 name: "Hóa chất keo tụ PAC"
 category: hoa-chat
 image: ../../assets/img/pac.jpg
-cover: true
 order: 140
 summary: "Bột mịn màu vàng nhạt, làm trong nước."
 specs:

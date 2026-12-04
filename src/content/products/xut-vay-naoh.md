@@ -2,7 +2,6 @@
 name: "Xút vảy NaOH 99%"
 category: hoa-chat
 image: ../../assets/img/bags.jpg
-cover: true
 tempImage: true # TODO: chờ khách gửi ảnh thật
 order: 180
 summary: "Tinh thể màu trắng, điều chỉnh pH."

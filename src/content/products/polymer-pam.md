@@ -2,7 +2,6 @@
 name: "Polymer trợ keo tụ PAM"
 category: hoa-chat
 image: ../../assets/img/lab-chem.jpg
-cover: true
 tempImage: true # TODO: chờ khách gửi ảnh thật
 order: 170
 summary: "Hạt nhỏ tơi mịn màu trắng."

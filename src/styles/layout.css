@@ -82,6 +82,10 @@
 .head h2 {
   margin: 0;
 }
+/* link "Tất cả …" không được co lại (chữ nowrap sẽ tràn khỏi màn hình ở khổ 768px) – phần chữ bên trái co thay */
+.head > .more {
+  flex: none;
+}
 .head .lead {
   margin: 16px 0 0;
 }

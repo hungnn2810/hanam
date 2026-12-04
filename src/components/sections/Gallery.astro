@@ -18,7 +18,7 @@ const list = await Promise.all(items.map(async (i) => ({ ...i, full: (await getI
       {groups.map((g) => <button type="button" data-g={g} aria-pressed="false">{g}</button>)}
     </div>
   )}
-  {filter && <p class="count" aria-live="polite">Hiển thị {items.length} công trình</p>}
+  {filter && <p class="count" aria-live="polite" data-reveal>Hiển thị {items.length} công trình</p>}
   <div class="gal">
     {list.map((i) => (
       <figure class="pj" data-group={i.data.group} data-reveal>
