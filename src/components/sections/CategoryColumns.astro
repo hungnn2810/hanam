@@ -1,5 +1,5 @@
 ---
-// Cột nhóm sản phẩm (Aquatech "What We Do"): icon nét mảnh xanh ngọc · tên nhóm · mô tả ngắn ·
+// Cột nhóm sản phẩm (Aquatech "What We Do"): icon nét mảnh xanh logo · tên nhóm · mô tả ngắn ·
 // danh sách sản phẩm tiêu biểu dạng link "Tên ›". Không ảnh – gọn, dễ quét.
 import { getCategories, getProducts, categoryUrl, productUrl } from '@/lib/catalog';
 const products = await getProducts();
@@ -47,7 +47,7 @@ const cats = (await getCategories()).map((c) => {
     width: 44px;
     height: 44px;
     margin-bottom: 18px;
-    color: var(--teal);
+    color: var(--accent);
     stroke-width: 1.2;
   }
   .col h3 {
@@ -58,7 +58,7 @@ const cats = (await getCategories()).map((c) => {
     text-decoration: none;
   }
   .col h3 a:hover {
-    color: var(--teal);
+    color: var(--accent);
   }
   .col > p {
     font-size: 15px;
@@ -82,6 +82,6 @@ const cats = (await getCategories()).map((c) => {
     color: var(--mute);
   }
   .all:hover {
-    color: var(--teal);
+    color: var(--accent);
   }
 </style>

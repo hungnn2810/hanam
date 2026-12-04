@@ -67,7 +67,7 @@ Quy ước:
 - Phần tử do component con tạo ra (`<Image>`, nội dung Markdown, `<html>`/`<body>`) phải bọc `:global(...)` trong selector.
 - Thêm khối mới: tạo `components/sections/TenKhoi.astro` gồm markup + `<style>` của nó; thêm trang mới: tạo file trong `pages/`.
 - Nền khối gán bằng tay: `<section class="band">` trắng, `band tint` xanh nhạt, `band tint lines` xanh nhạt có hoa văn đường sóng, `band dark` navy. Xếp xen kẽ trắng/xanh nhạt, không để 2 khối xanh nhạt liền nhau (2 khối trắng liền nhau tự bỏ khoảng trên). `PageHead` có `image` là ảnh bo góc có lớp phủ navy và chữ trắng; không ảnh thì là nền xanh nhạt.
-- Tiêu đề khối: `<SectionHead pre="Giải pháp" title="liên quan" />` – phần `pre` tô xanh ngọc (Aquatech). Nhóm sản phẩm có trường `icon` trong `src/content/categories.yaml` (id biểu tượng trong `Icons.astro`).
+- Tiêu đề khối: `<SectionHead pre="Giải pháp" title="liên quan" />` – phần `pre` tô xanh logo. Nhóm sản phẩm có trường `icon` trong `src/content/categories.yaml` (id biểu tượng trong `Icons.astro`).
 - Hiện dần khi cuộn tới: thẻ `.card`, tiêu đề khối và mọi phần tử có `data-reveal` (danh sách trong `src/styles/base.css` và `REVEAL` trong `src/scripts/site.ts` phải khớp nhau). Tắt khi người dùng bật giảm chuyển động.
 
 ## Hướng thiết kế (v2 – 12/2026)
@@ -76,10 +76,10 @@ Làm lại toàn bộ giao diện theo 2 website cùng ngành (đã xem trang ch
 
 | Lấy từ | Áp dụng |
 |---|---|
-| [Aquatech](https://www.aquatech.com/) – **hướng chính** | Nền trắng xen xanh nhạt `--tint` + hoa văn đường sóng, tiêu đề chữ mảnh (400) xanh đậm `--ink` có phần nhấn xanh ngọc, nút viên thuốc xanh ngọc `--teal`, ảnh đầu trang chủ cắt đường cong S, ảnh/thẻ mép dưới gợn sóng (`.wave`), cột sản phẩm có icon, số liệu lớn + đường kẻ mảnh + nhãn, liên kết "… ›", footer trắng nhiều cột |
+| [Aquatech](https://www.aquatech.com/) – **hướng chính** | Nền trắng xen xanh nhạt `--tint` + hoa văn đường sóng, tiêu đề chữ mảnh (400) xanh đậm `--ink` có phần nhấn xanh logo, nút viên thuốc `--fill`, ảnh đầu trang chủ cắt đường cong S, ảnh/thẻ mép dưới gợn sóng (`.wave`), cột sản phẩm có icon, số liệu lớn + đường kẻ mảnh + nhãn, liên kết "… ›", footer trắng nhiều cột |
 | [Bermad](https://www.bermad.com/) | Menu lớn (mega menu) toàn chiều rộng dưới header, trang sản phẩm có cột lọc bên trái (ô tìm + danh mục có số lượng, `ProductBrowser`) |
 
-Font Plus Jakarta Sans. Màu nhấn xanh ngọc: `--teal` (#0a7d9c, đủ tương phản 4.5:1) cho chữ nhỏ và nút, `--teal-hi` (#0f9fc4) chỉ cho chữ lớn và đường kẻ. Không dùng: băng chuyền (carousel) cho nội dung chính, số đếm tăng, widget trợ năng, bong bóng chat, tiêu đề in hoa, form đăng ký bản tin, dải kêu gọi cuối trang. Logo đối tác giữ dạng chạy vô tận (marquee).
+Font Plus Jakarta Sans. Mọi màu xanh cùng sắc độ logo HANAM (#0548b6, hue ≈ 218°): `--accent` cho chữ, link, icon; `--fill` / `--fill-dk` cho nền đặc có chữ trắng (nút, chip đang chọn); `--accent-hi` chỉ cho chữ lớn và đường kẻ. Không pha xanh ngọc. Không dùng: băng chuyền (carousel) cho nội dung chính, số đếm tăng, widget trợ năng, bong bóng chat, tiêu đề in hoa, form đăng ký bản tin, dải kêu gọi cuối trang. Logo đối tác giữ dạng chạy vô tận (marquee).
 
 ## Kích thước & khoảng cách
 

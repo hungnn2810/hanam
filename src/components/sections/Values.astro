@@ -7,7 +7,7 @@ const values = [
 ];
 const { id } = Astro.props as { id?: string };
 ---
-<section class="band tint lines" id={id}><div class="wrap">
+<section class="band tint" id={id}><div class="wrap">
   <SectionHead pre="Tầm nhìn, sứ mệnh" title="và giá trị cốt lõi" lead="Kết nối giá trị – Kiến tạo thịnh vượng." />
   <div class="vals">
     {values.map((v) => (
@@ -31,14 +31,14 @@ const { id } = Astro.props as { id?: string };
     width: 48px;
     height: 48px;
     margin-bottom: 18px;
-    color: var(--teal);
+    color: var(--accent);
     stroke-width: 1.2;
   }
   .val h3 {
     font-size: 24px;
     font-weight: 400;
     padding-bottom: 14px;
-    border-bottom: 2px solid var(--teal-hi);
+    border-bottom: 2px solid var(--accent-hi);
   }
   .val p {
     margin: 12px 0 0;

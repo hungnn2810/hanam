@@ -1,5 +1,5 @@
 ---
-// Header (Aquatech): nền trắng dính đầu trang, logo trái · menu + số hotline + nút "Liên hệ" xanh ngọc bên phải.
+// Header (Aquatech): nền trắng dính đầu trang, logo trái · menu + số hotline + nút "Liên hệ" xanh logo bên phải.
 // Mega menu (Bermad): panel trải ngang ngay dưới header – Sản phẩm = 5 cột (ảnh nhóm + sản phẩm), Giải pháp = 3 thẻ ảnh,
 // Giới thiệu = ảnh + danh sách mục. Mở khi bấm (không mở khi rê chuột – tránh mở nhầm), Esc để đóng.
 // Mobile (≤1024px): nút ☰ mở menu xổ xuống ngay dưới header, nhóm con dạng <details>.
@@ -143,10 +143,10 @@ const hot = site.hotlines[0];
 
   <nav id="mobile-menu" class="mobile-menu" aria-label="Menu chính" hidden>
     <div class="mobile-menu__in">
-      {nav.map((n) => {
+      {nav.map((n, i) => {
         const g = 'sub' in n ? mobileItems[n.sub] : undefined;
         return g ? (
-          <details class="mobile-menu__group" open={active(n.href)}>
+          <details class="mobile-menu__group" open={active(n.href)} style={`--i:${i}`}>
             <summary class="mobile-menu__title">{n.label}<svg class="i mobile-menu__caret" aria-hidden="true"><use href="#chev"/></svg></summary>
             <div class="mobile-menu__body">
               {g.items.map((it) => <a href={it.href} aria-current={current(it.href)}>{it.label}</a>)}
@@ -154,10 +154,10 @@ const hot = site.hotlines[0];
             </div>
           </details>
         ) : (
-          <a class="mobile-menu__top" href={n.href} aria-current={current(n.href)}>{n.label}</a>
+          <a class="mobile-menu__top" href={n.href} aria-current={current(n.href)} style={`--i:${i}`}>{n.label}</a>
         );
       })}
-      <div class="mobile-menu__actions">
+      <div class="mobile-menu__actions" style={`--i:${nav.length}`}>
         {site.hotlines.map((h) => <a class="nbtn nbtn--line" href={`tel:${h.tel}`}><svg class="i" aria-hidden="true"><use href="#phone"/></svg>{h.label}</a>)}
         {site.zalo && <a class="nbtn nbtn--line" href={site.zalo} target="_blank" rel="noopener">Chat Zalo</a>}
         <a class="nbtn" href={`mailto:${site.email}`}><svg class="i" aria-hidden="true"><use href="#mail"/></svg>Gửi email</a>
@@ -233,9 +233,9 @@ const hot = site.hotlines[0];
   .nav__link:hover,
   .nav__dropdown[open] > .nav__link,
   .nav__link.is-active {
-    color: var(--teal);
+    color: var(--accent);
   }
-  /* vạch xanh ngọc dưới mục đang mở/đang xem */
+  /* vạch xanh logo dưới mục đang mở/đang xem */
   .nav__link::after {
     content: "";
     position: absolute;
@@ -244,7 +244,7 @@ const hot = site.hotlines[0];
     bottom: 0;
     height: 3px;
     border-radius: 3px 3px 0 0;
-    background: var(--teal-hi);
+    background: var(--accent-hi);
     scale: 0 1;
     transition: scale 0.25s var(--ease);
   }
@@ -334,7 +334,7 @@ const hot = site.hotlines[0];
   }
   .mega-cat__head:hover .mega-cat__name,
   .mega-cat__head[aria-current] .mega-cat__name {
-    color: var(--teal);
+    color: var(--accent);
   }
   .mega-cat__count {
     font-size: 13.5px;
@@ -355,10 +355,10 @@ const hot = site.hotlines[0];
   }
   .mega-cat li a:hover,
   .mega-cat li a[aria-current] {
-    color: var(--teal);
+    color: var(--accent);
   }
   .mega-cat .mega-more {
-    color: var(--teal);
+    color: var(--accent);
     font-weight: 600;
   }
 
@@ -386,7 +386,7 @@ const hot = site.hotlines[0];
   }
   .mega-sol:hover .mega-sol__name,
   .mega-sol[aria-current] .mega-sol__name {
-    color: var(--teal);
+    color: var(--accent);
   }
   .mega-sol__desc {
     font-size: 14.5px;
@@ -472,7 +472,7 @@ const hot = site.hotlines[0];
     flex: none;
     width: 40px;
     height: 40px;
-    color: var(--teal);
+    color: var(--accent);
   }
   .nav__item-icon svg {
     width: 30px;
@@ -489,7 +489,7 @@ const hot = site.hotlines[0];
     line-height: 1.35;
   }
   .nav__item:hover .nav__item-label {
-    color: var(--teal);
+    color: var(--accent);
   }
   .nav__item-desc {
     font-size: 13.5px;
@@ -518,10 +518,10 @@ const hot = site.hotlines[0];
   .nav__hot svg {
     width: 18px;
     height: 18px;
-    color: var(--teal);
+    color: var(--accent);
   }
   .nav__hot:hover {
-    color: var(--teal);
+    color: var(--accent);
   }
   .nbtn {
     display: inline-flex;
@@ -531,8 +531,8 @@ const hot = site.hotlines[0];
     height: 42px;
     padding: 0 24px;
     border-radius: var(--r-pill);
-    border: 1.5px solid var(--teal);
-    background: var(--teal);
+    border: 1.5px solid var(--fill);
+    background: var(--fill);
     color: #fff;
     font-size: 15px;
     font-weight: 600;
@@ -544,8 +544,8 @@ const hot = site.hotlines[0];
       color 0.15s var(--ease);
   }
   .nbtn:hover {
-    background: var(--teal-dk);
-    border-color: var(--teal-dk);
+    background: var(--fill-dk);
+    border-color: var(--fill-dk);
   }
   .nbtn svg {
     width: 17px;
@@ -554,12 +554,12 @@ const hot = site.hotlines[0];
   .nbtn--line,
   .nbtn--icon {
     background: transparent;
-    color: var(--teal);
+    color: var(--accent);
   }
   .nbtn--line:hover,
   .nbtn--icon:hover {
-    background: var(--teal50);
-    color: var(--teal);
+    background: var(--accent50);
+    color: var(--accent);
   }
   .nbtn--icon {
     width: 42px;
@@ -586,24 +586,46 @@ const hot = site.hotlines[0];
     display: none;
   }
 
-  /* ---------- menu mobile ---------- */
+  /* ---------- menu mobile ----------
+     Tấm phủ trắng kín phần dưới header, không đường kẻ: các mục tách nhau bằng khoảng trắng,
+     rê/chạm hiện nền xanh nhạt bo tròn; nhóm đang mở nằm trong khối nền --tint. Mở/đóng trượt + mờ dần,
+     các mục hiện lần lượt (stagger) rất nhẹ. */
   .mobile-menu {
-    max-height: calc(100dvh - var(--hd-h));
+    height: calc(100dvh - var(--hd-h));
     overflow-y: auto;
     overscroll-behavior: contain;
-    border-top: 1px solid var(--line);
     background: var(--bg);
-    animation: mm-in 0.22s var(--ease);
+    animation: mm-in 0.28s var(--ease);
+  }
+  .mobile-menu[data-closing] {
+    animation: mm-out 0.2s var(--ease) forwards;
   }
   @keyframes mm-in {
     from {
+      opacity: 0;
+      transform: translateY(-12px);
+    }
+  }
+  @keyframes mm-out {
+    to {
       opacity: 0;
       transform: translateY(-8px);
     }
   }
   .mobile-menu__in {
     display: grid;
-    padding: 8px var(--pad) 28px;
+    gap: 4px;
+    padding: 12px calc(var(--pad) - 14px) 32px;
+  }
+  .mobile-menu__in > * {
+    animation: mm-item 0.36s var(--ease) both;
+    animation-delay: calc(var(--i, 0) * 35ms + 40ms);
+  }
+  @keyframes mm-item {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
   }
   .mobile-menu a {
     display: flex;
@@ -614,13 +636,26 @@ const hot = site.hotlines[0];
   }
   .mobile-menu__top,
   .mobile-menu__title {
-    min-height: 56px;
+    min-height: 54px;
+    padding: 0 14px;
+    border-radius: 14px;
     font-size: 17px;
     font-weight: 600;
+    transition: background-color 0.2s var(--ease);
   }
-  .mobile-menu__top,
+  .mobile-menu__top:hover,
+  .mobile-menu__title:hover {
+    background: var(--hover);
+  }
   .mobile-menu__group {
-    border-bottom: 1px solid var(--line);
+    border-radius: 16px;
+    transition: background-color 0.25s var(--ease);
+  }
+  .mobile-menu__group[open] {
+    background: var(--tint);
+  }
+  .mobile-menu__group[open] .mobile-menu__title:hover {
+    background: transparent;
   }
   .mobile-menu__title {
     display: flex;
@@ -636,52 +671,60 @@ const hot = site.hotlines[0];
   .mobile-menu__caret {
     width: 18px;
     height: 18px;
-    color: var(--teal);
-    transition: rotate 0.2s var(--ease);
+    color: var(--accent);
+    transition: rotate 0.25s var(--ease);
   }
   .mobile-menu__group[open] .mobile-menu__caret {
     rotate: 180deg;
   }
   .mobile-menu__group::details-content {
     height: 0;
+    opacity: 0;
     overflow: clip;
     transition:
-      height 0.25s var(--ease),
-      content-visibility 0.25s allow-discrete;
+      height 0.3s var(--ease),
+      opacity 0.3s var(--ease),
+      content-visibility 0.3s allow-discrete;
   }
   .mobile-menu__group[open]::details-content {
     height: auto;
+    opacity: 1;
   }
   .mobile-menu__body {
     display: grid;
-    padding-bottom: 10px;
+    padding: 0 6px 10px;
   }
   .mobile-menu__body a {
     min-height: 44px;
-    padding-left: 14px;
+    padding: 0 12px;
     font-size: 15.5px;
     color: var(--text2);
-    border-radius: 8px;
+    border-radius: 10px;
+    transition: background-color 0.2s var(--ease);
   }
   .mobile-menu__body a:hover {
-    background: var(--tint);
+    background: var(--bg);
   }
   .mobile-menu__body .mobile-menu__all {
-    color: var(--teal);
+    color: var(--accent);
     font-weight: 600;
   }
   .mobile-menu a[aria-current="page"] {
-    color: var(--teal);
+    color: var(--accent);
     font-weight: 600;
   }
   .mobile-menu__actions {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
     gap: 10px;
-    margin-top: 24px;
+    margin: 24px 14px 0;
   }
   .mobile-menu__actions .nbtn {
     height: 48px;
+    color: #fff;
+  }
+  .mobile-menu__actions .nbtn--line {
+    color: var(--accent);
   }
 
   @media (max-width: 1240px) {
@@ -724,6 +767,8 @@ const hot = site.hotlines[0];
   @media (prefers-reduced-motion: reduce) {
     .nav__panel,
     .mobile-menu,
+    .mobile-menu[data-closing],
+    .mobile-menu__in > *,
     .nav__dropdown[data-closing] .nav__panel {
       animation: none;
     }

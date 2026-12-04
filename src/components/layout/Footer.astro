@@ -36,7 +36,7 @@ const cols = [
     <div class="foot-contact">
       <h2>Liên hệ</h2>
       <ul>
-        {site.hotlines.map((h) => <li><svg class="i" aria-hidden="true"><use href="#phone"/></svg><a href={`tel:${h.tel}`}>{h.label}</a></li>)}
+        <li class="tels"><svg class="i" aria-hidden="true"><use href="#phone"/></svg><span>{site.hotlines.map((h) => <a href={`tel:${h.tel}`}>{h.label}</a>)}</span></li>
         <li><svg class="i" aria-hidden="true"><use href="#mail"/></svg><a href={`mailto:${site.email}`}>{site.emailLabel}</a></li>
         {site.zalo && <li><span class="zl" aria-hidden="true">Z</span><a href={site.zalo} target="_blank" rel="noopener">Chat Zalo</a></li>}
         {offices.map((o) => <li><svg class="i" aria-hidden="true"><use href="#pin"/></svg><span><b>{o.label}</b><br>{o.address}</span></li>)}
@@ -66,6 +66,7 @@ const cols = [
 <style>
   .foot {
     position: relative;
+    --wave-line: light-dark(rgb(5 72 182 / 0.2), rgb(122 167 255 / 0.24)); /* màu sóng mảnh: xanh logo, nền tối dùng xanh sáng */
     padding: 88px var(--pad) 0;
     font-size: 15px;
     color: var(--text2);
@@ -78,8 +79,8 @@ const cols = [
     right: 0;
     top: 0;
     height: 56px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 56' preserveAspectRatio='none' fill='none' stroke='%230f9fc4' stroke-opacity='.25'%3E%3Cpath d='M0 20C200 52 400 0 600 26S1000 50 1200 14M0 30C200 62 400 10 600 36S1000 60 1200 24'/%3E%3C/svg%3E")
-      center / 100% 100% no-repeat;
+    background: var(--wave-line);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 56' preserveAspectRatio='none' fill='none' stroke='%23000'%3E%3Cpath d='M0 20C200 52 400 0 600 26S1000 50 1200 14M0 30C200 62 400 10 600 36S1000 60 1200 24'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
     pointer-events: none;
   }
   /* khối cuối trang nền xanh nhạt: nền xanh đó "chảy" xuống thành mép lượn sóng (cùng đường cong với sóng mảnh),
@@ -96,8 +97,8 @@ const cols = [
     right: 0;
     top: 12px;
     height: 56px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 56' preserveAspectRatio='none' fill='none' stroke='%230f9fc4' stroke-opacity='.25'%3E%3Cpath vector-effect='non-scaling-stroke' d='M0 20C200 52 400 0 600 26S1000 50 1200 14'/%3E%3C/svg%3E")
-      center / 100% 100% no-repeat;
+    background: var(--wave-line);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 56' preserveAspectRatio='none' fill='none' stroke='%23000'%3E%3Cpath vector-effect='non-scaling-stroke' d='M0 20C200 52 400 0 600 26S1000 50 1200 14'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
     pointer-events: none;
   }
   .foot-in {
@@ -126,7 +127,7 @@ const cols = [
     text-decoration: none;
   }
   .foot a:hover {
-    color: var(--teal);
+    color: var(--accent);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
@@ -163,11 +164,25 @@ const cols = [
     width: 18px;
     height: 18px;
     margin-top: 3px;
-    color: var(--teal);
+    color: var(--accent);
   }
   .foot-contact a {
     font-weight: 600;
     color: var(--ink);
+  }
+  /* 2 số hotline chung 1 hàng, ngăn bằng chấm giữa; hẹp quá thì tự xuống dòng */
+  .tels span {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 0;
+  }
+  .tels a:not(:last-child)::after {
+    content: "·";
+    margin: 0 10px;
+    color: var(--mute);
+    font-weight: 400;
+    display: inline-block;
+    text-decoration: none;
   }
   .foot-contact b {
     font-weight: 600;

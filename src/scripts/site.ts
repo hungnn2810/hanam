@@ -46,12 +46,29 @@ document.addEventListener('click', (e) => {
 });
 
 /* ---------- menu mobile ---------- */
+let closeTimer = 0;
 const setMobile = (open: boolean) => {
   if (!toggle || !mobile) return;
   toggle.setAttribute('aria-expanded', String(open));
   toggle.setAttribute('aria-label', open ? 'Đóng menu' : 'Mở menu');
-  mobile.hidden = !open;
   document.documentElement.classList.toggle('menu-open', open);
+  clearTimeout(closeTimer);
+  if (open) {
+    mobile.removeAttribute('data-closing');
+    mobile.hidden = false;
+  } else if (!mobile.hidden) {
+    // đóng: mờ dần (mm-out, 0.2s) rồi mới ẩn. Hẹn giờ thay vì chờ animationend để không bao giờ kẹt
+    // (tab nền / trình duyệt dừng hiệu ứng thì animationend không tới). Giảm chuyển động → ẩn ngay.
+    const hide = () => {
+      mobile.removeAttribute('data-closing');
+      mobile.hidden = true;
+    };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !mobile.getClientRects().length) hide();
+    else {
+      mobile.setAttribute('data-closing', '');
+      closeTimer = window.setTimeout(hide, 200);
+    }
+  }
 };
 toggle?.addEventListener('click', () => setMobile(toggle.getAttribute('aria-expanded') !== 'true'));
 mobile?.addEventListener('click', (e) => {

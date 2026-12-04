@@ -17,7 +17,7 @@ Kỹ thuật, cấu trúc thư mục, quy ước code, token màu: xem `README.m
 ## Nội dung & thương hiệu
 
 - Site giới thiệu, KHÔNG bán hàng: không giỏ hàng, không giá, không dùng chữ "báo giá". Form là liên hệ – tư vấn – hợp tác.
-- Dùng màu thương hiệu HANAM (xanh/navy/xanh ngọc trong `src/styles/tokens.css`), không dùng màu KZTEK cho site này.
+- Dùng màu thương hiệu HANAM (xanh hoàng gia #0548b6 đo từ logo + navy, trong `src/styles/tokens.css`; đã bỏ xanh ngọc vì lệch logo), không dùng màu KZTEK cho site này.
 - Nút Zalo đang ẩn (`site.zalo = null`) chờ HANAM xác nhận số – không phải lỗi.
 
 ## Hướng thiết kế (v2, 12/2026)
@@ -25,6 +25,7 @@ Kỹ thuật, cấu trúc thư mục, quy ước code, token màu: xem `README.m
 - Tham khảo chính: aquatech.com (chủ dự án thích nhất). Phụ: bermad.com, chỉ lấy mega menu và cột lọc sản phẩm.
 - Đã bỏ hẳn arad.co.il – không dùng lại: số đếm tăng, dòng thời gian vòng tròn, huy hiệu "since" tròn, vòng trang trí.
 - Giữ: logo đối tác chạy vô tận (marquee).
+- Hoa văn đường ống (`.band.tint.lines`, `public/bg-pipes.svg`) chỉ dùng MỘT chỗ: khối "Về HANAM" trang chủ. Không thêm vào khối khác (chủ dự án đã bỏ ở Tầm nhìn, Giải pháp, Giải pháp liên quan).
 - Không dùng: carousel cho nội dung chính, widget trợ năng, bong bóng chat, tiêu đề in hoa, form đăng ký bản tin, dải kêu gọi (CTA band) cuối trang.
 - "Về HANAM" ở trang chủ: không ảnh; số liệu kiểu Aquatech = số lớn → đường kẻ mảnh → nhãn.
 - Footer: chỉ 2 đường sóng mảnh làm ranh giới, không thêm đường kẻ thẳng. Nếu khối cuối trang nền xanh nhạt thì nền xanh đó chảy thành mép sóng + 1 sóng mảnh song song (không để nền xanh dừng cụt bằng đường thẳng).

@@ -31,24 +31,24 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: rgb(15 159 196 / 0.2); /* đúng nét bản đồ Aquatech: #0F9FC4, opacity .2, 1px */
+  background: light-dark(rgb(5 72 182 / 0.14), rgb(122 167 255 / 0.13)); /* nét 1px xanh logo; độ đậm tương đương bản đồ Aquatech (#0F9FC4 · .2) */
   mask: url('/bg-pipes.svg') center / cover no-repeat;
 }
 .band.dark {
   background: var(--navy);
-  color: #c7d6e8;
+  color: #c7d3ea;
 }
 .band.dark :is(h2, h3) {
   color: #fff;
 }
 .band.dark h2 em {
-  color: #5fd0ec;
+  color: #8fb4ff;
 }
 .band.dark .lead {
-  color: #b5c7dc;
+  color: #b3c3df;
 }
 .band.dark :is(.eyebrow, .more) {
-  color: #5fd0ec;
+  color: #8fb4ff;
 }
 .lead {
   font-size: clamp(17px, 1rem + 0.3vw, 19px);

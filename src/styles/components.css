@@ -1,15 +1,15 @@
 /* Thành phần dùng ở nhiều nơi (nút, link, thẻ, chip, bảng…). Thành phần chỉ dùng một chỗ đặt CSS trong file .astro của nó. */
 
-/* nhãn nhỏ trên tiêu đề: chữ xanh ngọc, không in hoa */
+/* nhãn nhỏ trên tiêu đề: chữ xanh logo, không in hoa */
 .eyebrow {
   display: block;
   margin: 0 0 12px;
   font-size: 15px;
   font-weight: 600;
-  color: var(--teal);
+  color: var(--accent);
 }
 
-/* nút viên thuốc xanh ngọc (Aquatech "Explore Our Solutions") */
+/* nút viên thuốc xanh logo (Aquatech "Explore Our Solutions") */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -37,26 +37,26 @@
   padding: 0 34px;
 }
 .btn.pri {
-  background: var(--teal);
+  background: var(--fill);
   color: #fff;
 }
 .btn.pri:hover {
-  background: var(--teal-dk);
+  background: var(--fill-dk);
 }
 .btn.line {
   background: transparent;
-  color: var(--teal);
+  color: var(--accent);
   border-color: currentColor;
 }
 .btn.line:hover {
-  background: var(--teal50);
+  background: var(--accent50);
 }
 .btn.light {
   background: #fff;
   color: var(--navy);
 }
 .btn.light:hover {
-  background: #e3f4f9;
+  background: #e5eefc;
 }
 .btn.ghost {
   background: transparent;
@@ -74,7 +74,7 @@
   gap: 14px 24px;
 }
 .link {
-  color: var(--teal);
+  color: var(--accent);
   font-weight: 500;
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -89,7 +89,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: var(--teal);
+  color: var(--accent);
   font-weight: 600;
   font-size: 15px;
   text-decoration: none;
@@ -113,15 +113,15 @@ a:hover > .more svg,
   display: inline-block;
   padding: 3px 12px;
   border-radius: var(--r-pill);
-  background: var(--teal);
+  background: var(--fill);
   color: #fff;
   font-size: 12.5px;
   font-weight: 600;
   line-height: 1.6;
 }
 .tag.soft {
-  background: var(--teal50);
-  color: var(--teal);
+  background: var(--accent50);
+  color: var(--accent);
 }
 
 /* mép dưới lượn sóng cho ảnh/khung ảnh (Aquatech) */
@@ -179,7 +179,7 @@ a.card:hover {
     gap: 14px;
   }
 }
-/* danh sách có dấu tích xanh ngọc */
+/* danh sách có dấu tích xanh logo */
 .ticks {
   list-style: none;
   margin: 16px 0 0;
@@ -197,8 +197,8 @@ a.card:hover {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: var(--teal50)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a7d9c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
+  background: var(--accent50)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232e6ae0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
     center/11px no-repeat;
 }
 
@@ -229,13 +229,13 @@ a.card:hover {
 }
 .chips a:hover,
 .chips button:hover {
-  border-color: var(--teal);
-  color: var(--teal);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 .chips .on,
 .chips .on:hover {
-  background: var(--teal);
-  border-color: var(--teal);
+  background: var(--fill);
+  border-color: var(--fill);
   color: #fff;
 }
 .chips span {

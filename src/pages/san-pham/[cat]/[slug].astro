@@ -142,7 +142,7 @@ const jsonLd = [
     aspect-ratio: 1;
     padding: 48px 48px 72px;
     border-radius: var(--r-lg) var(--r-lg) 0 0;
-    background: light-dark(#f2fafc, #e4eef3); /* nền tối vẫn để ô ảnh sáng: ảnh sản phẩm nền trắng + multiply sẽ bị tối đen trên nền tối */
+    background: light-dark(#f3f7fd, #e6edf7); /* nền tối vẫn để ô ảnh sáng: ảnh sản phẩm nền trắng + multiply sẽ bị tối đen trên nền tối */
     overflow: hidden;
   }
   .pd-img :global(img) {
@@ -177,7 +177,7 @@ const jsonLd = [
     text-decoration: none;
   }
   .tags a:hover {
-    background: var(--teal-dk);
+    background: var(--fill-dk);
   }
   .pd h1 {
     font-size: clamp(32px, 1.4rem + 2vw, 50px);
@@ -186,7 +186,7 @@ const jsonLd = [
   .pd-sum {
     font-size: clamp(18px, 1rem + 0.4vw, 21px);
     line-height: 1.5;
-    color: var(--teal-hi);
+    color: var(--accent-hi);
     margin-bottom: 28px;
   }
   .pd-h {
@@ -235,12 +235,12 @@ const jsonLd = [
     text-decoration: none;
   }
   .docs a:hover {
-    color: var(--teal);
+    color: var(--accent);
   }
   .docs svg {
     width: 22px;
     height: 22px;
-    color: var(--teal);
+    color: var(--accent);
   }
   .docs small {
     margin-left: auto;
@@ -275,13 +275,13 @@ const jsonLd = [
       color: #fff;
     }
     .mbar a:first-child {
-      background: var(--teal);
+      background: var(--fill);
     }
     .mbar a.za {
       background: #0068ff;
     }
     .mbar a.em {
-      color: var(--teal);
+      color: var(--accent);
       border: 1.5px solid currentColor;
     }
     :global(body:has(.mbar) .float) {
