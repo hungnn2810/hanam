@@ -82,6 +82,24 @@ const cols = [
       center / 100% 100% no-repeat;
     pointer-events: none;
   }
+  /* khối cuối trang nền xanh nhạt: nền xanh đó "chảy" xuống thành mép lượn sóng (cùng đường cong với sóng mảnh),
+     kèm một sóng mảnh song song bên dưới – thay cho cảnh nền xanh dừng cụt bằng đường thẳng rồi mới tới sóng. */
+  :global(main:has(> section.band.tint:last-of-type)) + .foot::before {
+    background: var(--tint);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 56' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1200V14C1000 50 800 52 600 26S200 52 0 20Z'/%3E%3C/svg%3E")
+      center / 100% 100% no-repeat;
+  }
+  :global(main:has(> section.band.tint:last-of-type)) + .foot::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 12px;
+    height: 56px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 56' preserveAspectRatio='none' fill='none' stroke='%230f9fc4' stroke-opacity='.25'%3E%3Cpath vector-effect='non-scaling-stroke' d='M0 20C200 52 400 0 600 26S1000 50 1200 14'/%3E%3C/svg%3E")
+      center / 100% 100% no-repeat;
+    pointer-events: none;
+  }
   .foot-in {
     display: grid;
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
