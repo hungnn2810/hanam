@@ -57,7 +57,7 @@ const cols = [
       <strong>{T.site.name.toUpperCase()}</strong>
       {F.taxId} {site.taxId} · {F.legalRep}: {site.legalRep} · {F.headOffice}: {T.site.headOffice}
     </address>
-    <span>{F.rights(year)}</span>
+    <span>{F.rights(year)} · <a href={href(lang, 'privacy')}>{F.privacy}</a></span>
   </div>
 </footer>
 

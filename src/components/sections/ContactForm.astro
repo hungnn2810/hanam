@@ -10,7 +10,7 @@
 // Chưa có access key (PUBLIC_WEB3FORMS_KEY) thì nút Gửi mở ứng dụng email với nội dung soạn sẵn.
 // Chữ hiển thị bằng JS (thông báo, email soạn sẵn) truyền qua data-* để script dùng chung cho cả 2 ngôn ngữ.
 import { site } from '@/config/site';
-import { langOf, t } from '@/i18n';
+import { langOf, t, href } from '@/i18n';
 
 const lang = langOf(Astro.url);
 const F = t(lang).form;
@@ -54,6 +54,7 @@ const hotline = site.hotlines[0];
     <textarea id="qf-msg" name="message" rows="5" maxlength="3000" aria-describedby="qf-msg-hint"></textarea>
   </div>
 
+  <p class="qf-consent">{F.consent} <a href={href(lang, 'privacy')}>{F.consentLink}</a>.</p>
   <div class="qf-actions">
     <button class="btn pri lg" type="submit">{F.submit} <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button>
     <p class="qf-note">{F.urgent} <a href={`tel:${hotline.tel}`}>{hotline.label}</a></p>
@@ -276,6 +277,14 @@ const hotline = site.hotlines[0];
   .qf-actions .btn[disabled] {
     opacity: 0.6;
     cursor: progress;
+  }
+  .qf-consent {
+    margin: -8px 0 0;
+    font-size: 13.5px;
+    color: var(--mute);
+  }
+  .qf-consent a {
+    color: var(--accent);
   }
   .qf-note {
     margin: 0;

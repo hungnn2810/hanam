@@ -25,7 +25,7 @@ const cats = allCats
 const projects = allProjects.filter((p) => s.groups.includes(p.group));
 const alt = (await counterpart('sol', s.id, lang === 'vi' ? 'en' : 'vi')) ?? paths.solutions[lang === 'vi' ? 'en' : 'vi'];
 ---
-<Base title={s.name} description={s.intro} image={s.image} alt={alt} jsonLd={[breadcrumbLd(Astro.site!, [[T.common.home, href(lang, 'home')], [S.title, href(lang, 'solutions')], [s.name, s.url]])]}>
+<Base title={s.name} description={s.desc} image={s.image} alt={alt} jsonLd={[breadcrumbLd(Astro.site!, [[T.common.home, href(lang, 'home')], [S.title, href(lang, 'solutions')], [s.name, s.url]])]}>
   <PageHead title={s.name} crumbs={[[S.title, href(lang, 'solutions')]]} lead={s.short} image={s.image} alt={s.name} />
 
   <section class="band"><div class="wrap two">

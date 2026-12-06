@@ -27,6 +27,9 @@ const other = lang === 'vi' ? 'en' : 'vi';
 const T = t(lang);
 const { title, description = T.site.description, image = heroImg, jsonLd = [], alt = altPath(Astro.url.pathname) } = Astro.props;
 const fullTitle = title ? `${title} | HANAM` : T.site.titleDefault;
+// Mô tả trang nên dài 50–160 ký tự (Google cắt phần thừa). Cảnh báo lúc build để sửa nội dung, không tự cắt chữ.
+const descLen = [...description].length;
+if (descLen < 50 || descLen > 160) console.warn(`[meta description] ${Astro.url.pathname}: ${descLen} ký tự (nên 50–160)`);
 const self = Astro.url.pathname.replace(/(.)\/$/, '$1');
 const canonical = new URL(self, Astro.site);
 // hreflang: cặp trang vi ↔ en + x-default (bản tiếng Việt). Trang 404 không khai báo.

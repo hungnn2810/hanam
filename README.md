@@ -21,7 +21,8 @@ npm run preview   # xem bản build
 | `/giai-phap` → `/giai-phap/<giải-pháp>` | Mảng HANAM tự thiết kế, sản xuất, thi công |
 | `/du-an` | Ảnh công trình, lọc theo nhóm |
 | `/lien-he` | Kênh liên hệ (điện thoại, email, Zalo nếu có, 2 văn phòng) + form "Gửi lời nhắn" (`#gui-loi-nhan`), bản đồ 2 văn phòng |
-| `/en`, `/en/about`, `/en/products/<category>/<product>`, `/en/solutions/<solution>`, `/en/projects`, `/en/contact` | Bản tiếng Anh (Mỹ) của toàn bộ các trang trên, slug tiếng Anh |
+| `/chinh-sach-bao-mat` | Chính sách bảo mật (form thu họ tên, SĐT, email → thông báo theo Nghị định 13/2023/NĐ-CP). Nội dung: `ui.ts → privacyPage`, số tháng lưu: `site.privacyRetentionMonths`. Link ở chân trang và ngay trên nút Gửi của form |
+| `/en`, `/en/about`, `/en/products/<category>/<product>`, `/en/solutions/<solution>`, `/en/projects`, `/en/contact`, `/en/privacy` | Bản tiếng Anh (Mỹ) của toàn bộ các trang trên, slug tiếng Anh |
 
 ## Song ngữ (vi / en)
 
@@ -146,6 +147,13 @@ Nguồn cho thiết kế form:
 
 Build command `npm run build`, output `dist`, Node 22.23.4 trở lên. Biến **build** (Settings → Build → Variables):
 
+- `PUBLIC_WEB3FORMS_KEY` – access key Web3Forms để form gửi thẳng về email (tạo tài khoản tại web3forms.com bằng email nhận thư). Bỏ trống = nút Gửi mở ứng dụng email của khách.
 - `SITE_URL` – URL gốc site đang chạy (canonical, OG, sitemap, robots). Bỏ trống = `https://hanam.pro.vn`. Khi chưa gắn domain thật: `https://hanam.hungnn2810.workers.dev`.
 
 Đổi biến xong phải build lại (Deployments → Retry/Redeploy) vì giá trị được ghi vào HTML lúc build.
+
+Tiêu đề bảo mật (HSTS, nosniff, chống nhúng khung, Referrer-Policy, Content-Security-Policy) và cache dài cho `/_astro/*` khai trong `public/_headers`. Thêm dịch vụ bên ngoài mới (script, iframe, API) thì thêm tên miền vào CSP trong file này, nếu không trình duyệt sẽ chặn.
+
+Khi gắn domain thật: bật **SSL/TLS → Edge Certificates → Always Use HTTPS** trên Cloudflare để `http://` tự chuyển sang `https://` (trên `workers.dev` không tự bật được).
+
+Mô tả trang (meta description) nên 50–160 ký tự; build in cảnh báo `[meta description]` nếu lệch. Nhóm sản phẩm / giải pháp có `intro` dài thì thêm trường `desc` (và `en.desc`).

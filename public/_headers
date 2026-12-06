@@ -1,0 +1,15 @@
+# Tiêu đề HTTP cho Cloudflare (Workers static assets / Pages đọc file này lúc deploy).
+# CSP: site không nạp script bên ngoài; JS của Astro được nhúng thẳng vào HTML nên cần 'unsafe-inline'.
+# Nguồn ngoài được phép: bản đồ Google (iframe trang Liên hệ), Web3Forms (form gửi lời nhắn),
+# Cloudflare Web Analytics (nếu bật trong bảng điều khiển). Thêm dịch vụ mới thì thêm tên miền vào đây.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://api.web3forms.com https://cloudflareinsights.com; frame-src https://www.google.com https://maps.google.com; form-action 'self' https://api.web3forms.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
+
+# Tệp trong /_astro có mã băm trong tên → cache lâu dài.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

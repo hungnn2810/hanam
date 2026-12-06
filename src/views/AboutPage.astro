@@ -19,7 +19,7 @@ const T = t(lang);
 const A = T.aboutPage;
 const lead = A.lead(T.site.name, site.yearsExperience);
 ---
-<Base title={A.title} description={lead} jsonLd={[breadcrumbLd(Astro.site!, [[T.common.home, href(lang, 'home')], [A.title, href(lang, 'about')]])]}>
+<Base title={A.title} description={A.lead(site.shortName, site.yearsExperience)} jsonLd={[breadcrumbLd(Astro.site!, [[T.common.home, href(lang, 'home')], [A.title, href(lang, 'about')]])]}>
   <PageHead title={A.heading} lead={lead} image={banner} />
   <nav class="toc" aria-label={A.tocAria}><div class="wrap">
     {A.toc.map(([id, n]) => <a href={`#${id}`}>{n}</a>)}

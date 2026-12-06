@@ -77,6 +77,7 @@ const vi = {
     legalRep: 'Người đại diện',
     headOffice: 'Trụ sở',
     rights: (y: number) => `© ${y} HANAM. Bảo lưu mọi quyền.`,
+    privacy: 'Chính sách bảo mật',
   },
   hero: {
     alt: 'Lắp đặt silo, bồn bể tại công trình',
@@ -327,12 +328,69 @@ const vi = {
     msgHint: 'Quý khách cần trao đổi điều gì? Ví dụ: sản phẩm, công trình, đề xuất hợp tác.',
     submit: 'Gửi lời nhắn',
     urgent: 'Cần gấp? Gọi',
+    consent: 'Khi gửi, Quý khách đồng ý để HANAM dùng thông tin trên để liên hệ lại, theo',
+    consentLink: 'Chính sách bảo mật',
     ok: 'Đã gửi lời nhắn. HANAM sẽ liên hệ lại với Quý khách. Xin cảm ơn!',
     fail: 'Chưa gửi được. Vui lòng thử lại hoặc gọi {hotline}.',
     about: 'Tôi cần trao đổi về: ',
     mailSubject: 'Liên hệ từ website',
     mailName: 'Họ tên',
     mailPhone: 'Điện thoại',
+  },
+  privacyPage: {
+    title: 'Chính sách bảo mật',
+    lead: 'Cách HANAM thu thập, sử dụng và bảo vệ thông tin cá nhân của Quý khách khi truy cập website và gửi lời nhắn.',
+    desc: 'Chính sách bảo mật của HANAM: thông tin thu thập qua form liên hệ, mục đích sử dụng, thời gian lưu trữ và quyền của Quý khách.',
+    updated: 'Có hiệu lực từ ngày 06/12/2026',
+    contactTitle: 'Liên hệ về dữ liệu cá nhân',
+    sections: (d: { name: string; web: string; email: string; months: number }) => [
+      {
+        h: 'Phạm vi áp dụng',
+        p: [`Chính sách này áp dụng cho website ${d.web} do ${d.name} (“HANAM”, “chúng tôi”) quản lý, được xây dựng theo Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân.`],
+      },
+      {
+        h: 'Thông tin chúng tôi thu thập',
+        p: ['Chúng tôi chỉ thu thập thông tin Quý khách chủ động gửi qua form “Gửi lời nhắn” ở trang Liên hệ:'],
+        li: ['Họ và tên, số điện thoại (bắt buộc);', 'Email và nội dung lời nhắn (tuỳ chọn).'],
+        after: ['Website không dùng cookie quảng cáo hay cookie theo dõi. Khi Quý khách truy cập, máy chủ có thể ghi nhận thông tin kỹ thuật như địa chỉ IP và loại trình duyệt để vận hành và bảo vệ website.'],
+      },
+      {
+        h: 'Mục đích sử dụng',
+        li: ['Liên hệ lại để trả lời câu hỏi, tư vấn sản phẩm và giải pháp kỹ thuật;', 'Trao đổi về cơ hội hợp tác Quý khách đề nghị.'],
+        after: ['HANAM không bán, không cho thuê thông tin của Quý khách và không dùng thông tin này để gửi quảng cáo khi chưa có sự đồng ý của Quý khách.'],
+      },
+      {
+        h: 'Dịch vụ bên ngoài liên quan',
+        p: ['Một số dịch vụ bên ngoài xử lý dữ liệu thay mặt HANAM để website hoạt động:'],
+        li: [
+          'Web3Forms – chuyển lời nhắn từ form thành email gửi tới HANAM;',
+          'Cloudflare – lưu trữ và phân phối website;',
+          'Google Maps – hiển thị bản đồ văn phòng ở trang Liên hệ. Khi bản đồ được tải, Google có thể ghi nhận dữ liệu theo chính sách quyền riêng tư của Google.',
+        ],
+      },
+      {
+        h: 'Thời gian lưu trữ',
+        p: [`Thông tin lời nhắn được lưu tối đa ${d.months} tháng kể từ lần liên hệ cuối, trừ khi pháp luật yêu cầu lưu lâu hơn hoặc Quý khách yêu cầu xoá sớm hơn.`],
+      },
+      {
+        h: 'Quyền của Quý khách',
+        li: [
+          'Biết và yêu cầu xem thông tin HANAM đang lưu về mình;',
+          'Yêu cầu chỉnh sửa thông tin chưa chính xác;',
+          'Yêu cầu xoá thông tin hoặc rút lại sự đồng ý;',
+          'Phản đối việc dùng thông tin vào mục đích khác.',
+        ],
+        after: [`Quý khách gửi yêu cầu tới ${d.email}. HANAM phản hồi trong thời hạn pháp luật quy định.`],
+      },
+      {
+        h: 'Bảo vệ thông tin',
+        p: ['Website dùng kết nối mã hoá HTTPS. Chỉ nhân sự HANAM phụ trách liên hệ khách hàng được truy cập thông tin lời nhắn.'],
+      },
+      {
+        h: 'Thay đổi chính sách',
+        p: ['Khi chính sách thay đổi, HANAM cập nhật nội dung và ngày hiệu lực ở đầu trang này.'],
+      },
+    ],
   },
   notFound: {
     title: 'Không tìm thấy trang',
@@ -347,7 +405,7 @@ const en: typeof vi = {
     name: 'HANAM Investment Joint Stock Company',
     titleDefault: 'HANAM – Water Industry Equipment, DAEHAN Water Meters, Water Treatment Chemicals',
     description:
-      'HANAM manufactures, supplies, and installs water industry equipment, DAEHAN water meters, industrial valves, laboratory furniture and instruments, and industrial chemicals, and builds water treatment systems.',
+      'HANAM manufactures, supplies, and installs water industry equipment: DAEHAN water meters, industrial valves, lab equipment, chemicals, and treatment systems.',
     slogan: 'Quality – Integrity – Sustainable Growth',
     headOffice: 'No. 7, Lane 36, Alley 296 Minh Khai Street, Tuong Mai Ward, Hanoi, Vietnam',
     tradingOffice: 'T2511 Feliz Homes Hoang Mai, 297 Hoang Mai Street, Hoang Van Thu Ward, Hoang Mai District, Hanoi, Vietnam',
@@ -415,6 +473,7 @@ const en: typeof vi = {
     legalRep: 'Legal representative',
     headOffice: 'Head office',
     rights: (y: number) => `© ${y} HANAM. All rights reserved.`,
+    privacy: 'Privacy Policy',
   },
   hero: {
     alt: 'Installing silos and tanks on site',
@@ -669,12 +728,69 @@ const en: typeof vi = {
     msgHint: 'How can we help? For example: a product, a project, or a partnership proposal.',
     submit: 'Send message',
     urgent: 'Need it urgently? Call',
+    consent: 'By sending, you agree that HANAM may use this information to contact you, as described in our',
+    consentLink: 'Privacy Policy',
     ok: 'Your message has been sent. HANAM will get back to you soon. Thank you!',
     fail: 'Your message could not be sent. Please try again or call {hotline}.',
     about: 'I would like to discuss: ',
     mailSubject: 'Inquiry from the website',
     mailName: 'Name',
     mailPhone: 'Phone',
+  },
+  privacyPage: {
+    title: 'Privacy Policy',
+    lead: 'How HANAM collects, uses, and protects your personal information when you visit our website and send us a message.',
+    desc: 'HANAM privacy policy: what we collect through the contact form, how we use it, how long we keep it, and your rights.',
+    updated: 'Effective December 6, 2026',
+    contactTitle: 'Privacy contact',
+    sections: (d: { name: string; web: string; email: string; months: number }) => [
+      {
+        h: 'Scope',
+        p: [`This policy applies to the ${d.web} website operated by ${d.name} (“HANAM,” “we,” or “us”) and follows Vietnam’s Decree 13/2023/ND-CP on personal data protection.`],
+      },
+      {
+        h: 'Information we collect',
+        p: ['We only collect the information you choose to submit through the “Send a message” form on our Contact page:'],
+        li: ['Your name and phone number (required);', 'Your email address and message (optional).'],
+        after: ['We do not use advertising or tracking cookies. When you visit, our servers may log technical data such as your IP address and browser type to operate and protect the website.'],
+      },
+      {
+        h: 'How we use it',
+        li: ['To respond to your questions and advise on products and technical solutions;', 'To discuss partnership opportunities you propose.'],
+        after: ['We do not sell or rent your information, and we do not use it to send you marketing without your consent.'],
+      },
+      {
+        h: 'Third-party services',
+        p: ['A few outside services process data on our behalf to run the website:'],
+        li: [
+          'Web3Forms – forwards form submissions to HANAM by email;',
+          'Cloudflare – hosts and delivers the website;',
+          'Google Maps – displays our office maps on the Contact page. When a map loads, Google may collect data under the Google Privacy Policy.',
+        ],
+      },
+      {
+        h: 'Data retention',
+        p: [`We keep message data for up to ${d.months} months after our last contact with you, unless the law requires us to keep it longer or you ask us to delete it sooner.`],
+      },
+      {
+        h: 'Your rights',
+        li: [
+          'Know what information we hold about you and request a copy;',
+          'Ask us to correct inaccurate information;',
+          'Ask us to delete your information or withdraw your consent;',
+          'Object to your information being used for any other purpose.',
+        ],
+        after: [`Send requests to ${d.email}. We will respond within the time required by law.`],
+      },
+      {
+        h: 'Security',
+        p: ['The website uses encrypted HTTPS connections. Only HANAM staff who handle customer inquiries can access message data.'],
+      },
+      {
+        h: 'Changes to this policy',
+        p: ['If we update this policy, we will revise the content and the effective date at the top of this page.'],
+      },
+    ],
   },
   notFound: {
     title: 'Page not found',

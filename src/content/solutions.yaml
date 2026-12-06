@@ -7,6 +7,7 @@
   short: Thi công, lắp đặt hệ thống xử lý nước cấp, nước thải dân dụng và công nghiệp.
   tagline: Thi công hệ thống xử lý nước cấp, nước thải
   intro: HANAM thi công xây dựng và lắp đặt hệ thống xử lý nước cấp, nước thải dân dụng và công nghiệp – từ bồn bể, tuyến ống, thiết bị định lượng hóa chất đến tủ điện điều khiển và SCADA giám sát nhà máy.
+  desc: "Thi công, lắp đặt hệ thống xử lý nước cấp và nước thải: bồn bể, tuyến ống, định lượng hóa chất, tủ điện điều khiển và SCADA giám sát nhà máy."
   image: ../assets/img/w1.jpg
   scope:
     - Nhà máy nước, trạm xử lý nước cấp
@@ -23,6 +24,7 @@
     short: "Construction and installation of drinking water and wastewater treatment systems for municipal and industrial clients."
     tagline: "Water and wastewater treatment systems"
     intro: "HANAM builds and installs drinking water and wastewater treatment systems for municipal and industrial clients – from tanks, pipelines, and chemical dosing equipment to control panels and plant-wide SCADA monitoring."
+    desc: "Design-build of drinking water and wastewater treatment systems: tanks, pipelines, chemical dosing, control panels, and SCADA plant monitoring."
     scope:
       - "Water treatment plants and stations"
       - "Packaged and composite wastewater treatment modules"
@@ -36,6 +38,7 @@
   short: Thiết kế, sản xuất nội thất phòng thí nghiệm, kho hóa chất; cung cấp thiết bị và hóa chất thí nghiệm.
   tagline: Thiết kế, sản xuất nội thất và kho hóa chất
   intro: HANAM thiết kế, sản xuất nội thất phòng thí nghiệm, phòng làm việc và kho hóa chất, đồng thời cung cấp thiết bị đo, dụng cụ và hóa chất thí nghiệm – giúp phòng thí nghiệm ngành nước đi vào vận hành trọn gói.
+  desc: "Nội thất phòng thí nghiệm và kho hóa chất, thiết bị đo, dụng cụ và hóa chất thí nghiệm – phòng thí nghiệm ngành nước trọn gói từ HANAM."
   image: ../assets/img/lab-room.jpg
   scope:
     - Bàn thí nghiệm trung tâm, bàn áp tường
@@ -51,6 +54,7 @@
     short: "Design and manufacture of laboratory furniture and chemical storage, plus lab instruments and chemicals."
     tagline: "Lab furniture and chemical storage, designed and built"
     intro: "HANAM designs and manufactures furniture for laboratories, offices, and chemical storage rooms, and supplies measuring instruments, labware, and laboratory chemicals – delivering turnkey labs for the water industry."
+    desc: "Laboratory and chemical storage furniture, measuring instruments, labware, and lab chemicals – turnkey laboratories for the water industry."
     scope:
       - "Island and wall-mounted lab benches"
       - "Chemical cabinets and storage rooms"
@@ -63,6 +67,7 @@
   short: Xưởng cơ khí sản xuất thiết bị ngành nước, bồn bể, thang máng cáp, vỏ tủ điện và tủ điện điều khiển.
   tagline: Bồn bể, thang máng cáp, tủ điện điều khiển
   intro: Xưởng cơ khí chế tạo của HANAM sản xuất thiết bị ngành nước, bồn bể inox, ống thép, thang máng cáp điện và vỏ tủ điện; đội kỹ thuật lắp tủ điện điều khiển, tự động hóa cho trạm bơm và nhà máy nước.
+  desc: "Xưởng cơ khí HANAM chế tạo bồn bể inox, ống thép, thang máng cáp, vỏ tủ điện; lắp tủ điều khiển, tự động hóa cho trạm bơm và nhà máy nước."
   image: ../assets/img/p1.jpg
   scope:
     - Chế tạo bồn chứa inox, bồn bể theo yêu cầu
@@ -78,6 +83,7 @@
     short: "Our machine shop builds water equipment, tanks, cable trays, enclosures, and control panels."
     tagline: "Tanks, cable trays, and control panels"
     intro: "The HANAM machine shop manufactures water equipment, stainless steel tanks, steel pipe, cable trays, and electrical enclosures, while our technical team assembles control panels and automation systems for pumping stations and water treatment plants."
+    desc: "In-house fabrication of stainless steel tanks, steel pipe, cable trays, and enclosures, plus control panels and automation for pumping stations."
     scope:
       - "Custom stainless steel storage tanks"
       - "Large-diameter steel pipe fabrication"

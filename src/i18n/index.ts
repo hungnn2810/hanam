@@ -26,6 +26,7 @@ export const paths = {
   solutions: { vi: '/giai-phap', en: '/en/solutions' },
   projects: { vi: '/du-an', en: '/en/projects' },
   contact: { vi: '/lien-he', en: '/en/contact' },
+  privacy: { vi: '/chinh-sach-bao-mat', en: '/en/privacy' },
 } as const;
 export type PageKey = keyof typeof paths;
 

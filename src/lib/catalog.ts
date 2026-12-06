@@ -14,6 +14,8 @@ export interface Cat {
   name: string;
   tagline: string;
   intro: string;
+  /** Meta description: desc nếu có, không thì intro. */
+  desc: string;
   icon: string;
   banner: ImageMetadata;
 }
@@ -44,6 +46,8 @@ export interface Sol {
   short: string;
   tagline: string;
   intro: string;
+  /** Meta description: desc nếu có, không thì intro. */
+  desc: string;
   scope: string[];
   image: ImageMetadata;
   /** id nhóm sản phẩm liên quan. */
@@ -107,6 +111,7 @@ async function load(lang: Lang): Promise<Catalog> {
         name: en ? d.en!.name : d.name,
         tagline: en ? d.en!.tagline : d.tagline,
         intro: en ? d.en!.intro : d.intro,
+        desc: en ? (d.en!.desc ?? d.en!.intro) : (d.desc ?? d.intro),
         icon: d.icon,
         banner: d.banner,
       };
@@ -156,6 +161,7 @@ async function load(lang: Lang): Promise<Catalog> {
         short: en ? e!.short : d.short,
         tagline: en ? e!.tagline : d.tagline,
         intro: en ? e!.intro : d.intro,
+        desc: en ? (e!.desc ?? e!.intro) : (d.desc ?? d.intro),
         scope: en ? e!.scope : d.scope,
         image: d.image,
         cats: d.products.map((r) => r.id).filter((id) => catById.has(id)),

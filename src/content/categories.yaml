@@ -12,6 +12,7 @@
     name: "Water Meters"
     tagline: "DAEHAN (South Korea), 15–300 mm, remote reading"
     intro: "Non-magnetic electronic water meters by DAEHAN (South Korea), 15–300 mm, from residential to flanged industrial models, plus a smart metering solution for remote meter reading."
+    desc: "Non-magnetic DAEHAN (South Korea) electronic water meters, 15–300 mm, residential to flanged industrial, plus smart metering for remote reading."
 - id: van-cong-nghiep
   name: Van công nghiệp
   icon: valve
@@ -60,3 +61,4 @@
     name: "Chemicals"
     tagline: "PAC, PAM, chlorine, caustic soda, and lab chemicals"
     intro: "Chemicals for drinking water and industrial water treatment – PAC coagulant, PAM flocculant, ferrous sulfate, caustic soda, chlorine, sodium hypochlorite, and salt – as well as laboratory chemicals."
+    desc: "Water treatment chemicals – PAC, PAM, ferrous sulfate, caustic soda, chlorine, sodium hypochlorite, and salt – plus laboratory chemicals."

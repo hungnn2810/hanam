@@ -11,7 +11,7 @@ export const site = {
   partnerCount: 18,
   slogan: 'Chất lượng – Uy tín – Phát triển bền vững',
   description:
-    'HANAM sản xuất, cung cấp và lắp đặt thiết bị ngành nước, đồng hồ nước DAEHAN, van công nghiệp, nội thất & thiết bị phòng thí nghiệm, hóa chất công nghiệp và thi công hệ thống xử lý nước.',
+    'HANAM sản xuất, cung cấp và lắp đặt thiết bị ngành nước: đồng hồ nước DAEHAN, van công nghiệp, thiết bị phòng thí nghiệm, hóa chất và hệ thống xử lý nước.',
   // Địa chỉ theo cơ quan thuế (cập nhật 08/2025, sau sáp nhập phường). Trước đây: P. Mai Động, Q. Hoàng Mai.
   headOffice: 'Số 7 Ngách 36, Ngõ 296 Phố Minh Khai, Phường Tương Mai, Hà Nội',
   // Người đại diện theo pháp luật (tra cứu MST trên thongtincongty.vn, 08/2025).
@@ -33,6 +33,9 @@ export const site = {
   // Link Zalo (vd. 'https://zalo.me/<số>' hoặc link Zalo OA). Để null = ẩn mọi nút Zalo.
   // 12/2026: số hotline 0866 560 866 chưa có tài khoản Zalo → tạm ẩn, chờ HANAM xác nhận.
   zalo: null as string | null,
+  // Thời gian lưu thông tin lời nhắn, ghi ở trang Chính sách bảo mật.
+  // TODO(khách xác nhận): HANAM chốt số tháng thực tế (đang đặt 24).
+  privacyRetentionMonths: 24,
 } as const;
 
 // Hai văn phòng (nhãn + địa chỉ theo ngôn ngữ): xem offices() trong src/i18n/index.ts.

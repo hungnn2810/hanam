@@ -11,14 +11,16 @@ const categories = defineCollection({
     /** Ảnh cảnh cho đầu trang nhóm và mega menu. */
     banner: image(),
     order: z.number(),
-    /** Đoạn giới thiệu đầu trang nhóm (cũng dùng làm meta description). */
+    /** Đoạn giới thiệu đầu trang nhóm (cũng dùng làm meta description nếu không có desc). */
     intro: z.string(),
+    /** Meta description (50–160 ký tự) khi intro quá dài. */
+    desc: z.string().optional(),
     /** Mô tả một dòng trong mega menu. */
     tagline: z.string(),
     /** Id biểu tượng nét mảnh trong components/layout/Icons.astro (cột "Sản phẩm" trang chủ). */
     icon: z.string().default("drop"),
     /** Bản tiếng Anh (Mỹ). slug = URL /en/products/<slug>. Thiếu = nhóm không có trang tiếng Anh. */
-    en: z.object({ slug: z.string(), name: z.string(), tagline: z.string(), intro: z.string() }).optional(),
+    en: z.object({ slug: z.string(), name: z.string(), tagline: z.string(), intro: z.string(), desc: z.string().optional() }).optional(),
   }),
 });
 
@@ -34,6 +36,8 @@ const solutions = defineCollection({
       /** Mô tả một dòng trong mega menu. */
       tagline: z.string(),
       intro: z.string(),
+      /** Meta description (50–160 ký tự). Bỏ trống = dùng intro. */
+      desc: z.string().optional(),
       image: image(),
       scope: z.array(z.string()),
       products: z.array(reference('categories')).default([]),
@@ -41,7 +45,7 @@ const solutions = defineCollection({
       projects: z.array(z.string()).default([]),
       /** Bản tiếng Anh (Mỹ). slug = URL /en/solutions/<slug>. */
       en: z
-        .object({ slug: z.string(), name: z.string(), short: z.string(), tagline: z.string(), intro: z.string(), scope: z.array(z.string()) })
+        .object({ slug: z.string(), name: z.string(), short: z.string(), tagline: z.string(), intro: z.string(), desc: z.string().optional(), scope: z.array(z.string()) })
         .optional(),
     }),
 });

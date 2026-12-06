@@ -21,7 +21,7 @@ const offices = officesOf(lang);
 const mapSrc = (q: string) => `https://www.google.com/maps?q=${encodeURIComponent(q)}&hl=${lang}&output=embed`;
 const dirUrl = (q: string) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}`;
 ---
-<Base title={C.title} description={C.desc(T.site.name, T.site.tradingOffice, site.hotlines.map((h) => h.label).join(' / '))} jsonLd={[breadcrumbLd(Astro.site!, [[T.common.home, href(lang, 'home')], [C.title, href(lang, 'contact')]])]}>
+<Base title={C.title} description={C.desc(site.shortName, T.site.tradingOffice, site.hotlines.map((h) => h.label).join(' / '))} jsonLd={[breadcrumbLd(Astro.site!, [[T.common.home, href(lang, 'home')], [C.title, href(lang, 'contact')]])]}>
   <PageHead title={C.title} lead={C.lead} image={banner} />
 
   {/* 1 khối: kênh liên hệ (trái) + thẻ form (phải); bản đồ 2 văn phòng bên dưới. */}
